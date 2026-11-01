@@ -4,7 +4,19 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "HomePage de Cine Paradiso"
+    return render_template("base.html")
+
+@app.route("/cartelera")
+def cartelera():
+    return render_template("base.html")
+
+@app.route("/proximamente")
+def proximamente():
+    return render_template("base.html")
+
+@app.route("/experiencias")
+def experiencias():
+    return render_template("base.html")
 
 if __name__ == "__main__":
     app.run("127.0.0.1", port=8080,debug=True)

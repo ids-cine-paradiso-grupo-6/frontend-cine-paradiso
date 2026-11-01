@@ -1,0 +1,178 @@
+body {
+    background-color: black;
+    color: #b3b3b3;
+    font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+button {
+    background-color: transparent;
+    border: none;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 19px 32px;
+    position: relative;
+}
+
+header a {
+    color: #b0b0b0;
+    text-decoration: none;
+}
+
+header button {
+    height: 52px;
+    box-sizing: border-box;
+    color: #b0b0b0;
+}
+
+.logo {
+    display: block;
+    height: 52px;
+}
+
+.menu {
+    display: contents;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-self: stretch;
+    margin: -19px 0;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+}
+
+.activo {
+    border-bottom: 2px solid red;
+}
+
+.spacer {
+    flex: 1;
+}
+
+/* esta clase la uso para ponerle un prefix icon a los select y los inputs */
+.campo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    min-width: 0;
+    padding: 0 14px;
+    border: 2px solid grey;
+    box-sizing: border-box;
+}
+
+.campo:has(select) {
+    /* evita que el campo del select se achique cuando falta espacio en la fila,
+       así el texto de la opción elegida no se corta */
+    flex-shrink: 0;
+}
+
+/*tamaño prefix icon*/
+.campo-icono {
+    width: 18px;
+    height: 18px;
+}
+
+.campo input,
+.campo select {
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: #b0b0b0;
+}
+
+.campo input {
+    width: 250px;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.boton-icono {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 12px;
+    border: 1px solid white;
+    cursor: pointer;
+}
+/*cuando el ancho de pantalla es menor a 900 muestro el burger btton*/
+
+.burgerbutton {
+    display: none;
+    font-size: 28px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+    border-top: 1px solid #b3b3b367;
+}
+
+footer .logo {
+    height: 39px;
+}
+
+.grupo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .menu {
+        display: none;
+    }
+
+    .menu.abierto {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 16px 32px;
+        background-color: #111111;
+        z-index: 10;
+    }
+
+    .menu nav {
+        flex-direction: column;
+        margin: 0;
+    }
+
+    .menu .activo {
+        border-bottom: none;
+    }
+
+    .spacer,
+    .campo:has(.buscador),
+    .boton-texto {
+        display: none;
+    }
+
+    .boton-icono {
+        margin-left: auto;
+    }
+
+    .hamburguesa {
+        display: block;
+        order: 99;
+    }
+}

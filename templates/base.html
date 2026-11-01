@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cine Paradiso{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Cine Paradiso" class="logo">
+        </a>
+        <div class="menu" id="menu">
+        <nav>
+            <a href="{{ url_for('cartelera') }}"
+            class="{{ 'activo' if request.endpoint == 'cartelera' }}"
+            >Cartelera</a>
+            <a href="{{ url_for('proximamente') }}"
+            class="{{ 'activo' if request.endpoint == 'proximamente' }}"
+            >proximamente</a>
+            <a href="{{ url_for('experiencias') }}"
+            class="{{ 'activo' if request.endpoint == 'experiencias' }}"
+            >experiencias</a>
+        </nav>
+        <div class="spacer"></div>
+        <div class="campo">
+             <img src="{{ url_for('static', filename='img/lupa.svg') }}" alt="" class="campo-icono">
+             <input class="buscador" placeholder="Buscar Peliculas",>
+        </div>
+        <div class="campo">
+             <img src="{{ url_for('static', filename='img/pin.svg') }}" alt="" class="campo-icono">
+
+            <select name="sucursal" id="sucursal">
+                 <option value="1">Palermo</option>
+        <option value="2">Belgrano</option>
+        <option value="3">Caballito</option>
+            </select>
+
+        </div>
+        </div>
+        <button type="button" class="hamburguesa" id="btn-menu">☰</button>
+       <button type="button" class="boton-icono"  id="btn-login" aria-label="Iniciar sesión">
+    <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
+    <span class="boton-texto">Iniciar sesión</span>
+</button>
+
+    </header>
+    {% block content %}{% endblock %}
+
+    {% block scripts %}{% endblock %}
+<footer>
+    <div class="grupo">
+
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Cine Paradiso" class="logo">
+              <span style="padding-bottom: 8px;">el ritual del cine desde 1988</span>
+    
+    </div>
+
+              <span>© 2026 Cine Paradiso</span>
+
+</footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
