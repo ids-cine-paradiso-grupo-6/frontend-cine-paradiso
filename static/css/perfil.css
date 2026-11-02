@@ -1,0 +1,163 @@
+/*estilos solo de la pagina de perfil, lo demas viene de common.css*/
+.perfil {
+    padding: 32px;
+}
+
+.perfil h1 {
+    margin: 0 0 8px;
+    font-size: 56px;
+    color: #ffffff;
+}
+
+.perfil h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 24px;
+    font-size: 32px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.perfil h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+/*el boton primario en el form ocupa todo el ancho, aca le doy padding para que no quede pegado al texto*/
+.perfil .boton-primario {
+    padding: 0 28px;
+}
+
+.perfil-usuario {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 104px;
+    height: 104px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #d4a843;
+    color: #111111;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.separador {
+    margin: 48px 0;
+    border: none;
+    border-top: 1px solid #333333;
+}
+
+.entradas {
+    margin-bottom: 64px;
+}
+
+.badge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #e50914;
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.tarjeta-entrada {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+    border: 1px solid #333333;
+    background-color: #111111;
+}
+
+.entrada-datos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.entrada-datos strong {
+    color: #ffffff;
+}
+
+/*por ahora un cuadrado gris hasta que tengamos los afiches*/
+.poster {
+    width: 112px;
+    height: 125px;
+    flex-shrink: 0;
+    background-color: #333333;
+}
+
+.poster-chico {
+    width: 72px;
+    height: 86px;
+}
+
+.vistas {
+    display: flex;
+    gap: 20px;
+}
+
+/*flex 1 para que las 3 peliculas ocupen lo mismo*/
+.vista {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 18px;
+    border-top: 1px solid #333333;
+}
+
+.vista-datos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.estrella {
+    width: 22px;
+    height: 22px;
+}
+
+/*en pantallas chicas paso todo a una sola columna*/
+@media (max-width: 900px) {
+    .vistas {
+        flex-direction: column;
+    }
+
+    .perfil .fila,
+    .tarjeta-entrada {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .perfil h1 {
+        font-size: 36px;
+    }
+
+    .perfil h2 {
+        font-size: 24px;
+    }
+
+    .avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 20px;
+    }
+}

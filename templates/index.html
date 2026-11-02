@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Cartelera - Cine Paradiso{% endblock %}
+
+{% block content %}
+<main class="contenedor-principal">
+    <!-- SECCIÓN HERO -->
+    <section class="hero-cine">
+        <div class="hero-contenido">
+            <span class="hero-tag">✨ Clásicos restaurados</span>
+            <h1 class="hero-titulo">EL CINE QUE<br>VUELVE A VIVIR.</h1>
+            <p class="hero-descripcion">Historias inolvidables, restauradas en 4K y proyectadas como siempre merecieron ser vistas.</p>
+            
+            <div class="hero-botones">
+                <button type="button" class="boton-primario">
+                    <img src="{{ url_for('static', filename='img/ticket.svg') }}" alt="Ticket" class="icono-svg icono-blanco">
+                    COMPRAR ENTRADAS
+                </button>
+                <button type="button" class="boton-secundario-trailer">
+                    <img src="{{ url_for('static', filename='img/play_arrow.svg') }}" alt="Play" class="icono-svg icono-blanco">
+                    VER TRÁILER
+                </button>
+            </div>
+
+            <div class="hero-detalles-tecnicos">
+                <span>4K RESTAURADO</span> • <span>DOLBY ATMOS</span> • <span>DESDE $7.500</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENCABEZADO Y CALENDARIO DE DÍAS -->
+    <section class="seccion-cartelera-header">
+        <div class="info-titulo-cartelera">
+            <span class="subtitulo-cartelera">EN CARTELERA</span>
+            <h2>Elegí tu próxima historia</h2>
+        </div>
+
+        <div class="calendario-dias">
+            <button type="button" class="dia-card activo">
+                <span class="dia-nombre">HOY</span>
+                <span class="dia-numero">2</span>
+                <span class="dia-mes">NOV</span>
+            </button>
+            <button type="button" class="dia-card"><span class="dia-nombre">MAR</span><span class="dia-numero">3</span><span class="dia-mes">NOV</span></button>
+            <button type="button" class="dia-card"><span class="dia-nombre">MIÉ</span><span class="dia-numero">4</span><span class="dia-mes">NOV</span></button>
+            <button type="button" class="dia-card"><span class="dia-nombre">JUE</span><span class="dia-numero">5</span><span class="dia-mes">NOV</span></button>
+            <button type="button" class="dia-card"><span class="dia-nombre">VIE</span><span class="dia-numero">6</span><span class="dia-mes">NOV</span></button>
+            <button type="button" class="dia-card"><span class="dia-nombre">SÁB</span><span class="dia-numero">7</span><span class="dia-mes">NOV</span></button>
+            <button type="button" class="dia-card"><span class="dia-nombre">DOM</span><span class="dia-numero">8</span><span class="dia-mes">NOV</span></button>
+        </div>
+    </section>
+
+    <!-- FILTROS DE GÉNERO -->
+    <section class="seccion-filtros-genero">
+        <div class="grupo-filtros">
+            <button type="button" class="filtro-btn activo">Todas</button>
+            <button type="button" class="filtro-btn">Drama</button>
+            <button type="button" class="filtro-btn">Comedia</button>
+            <button type="button" class="filtro-btn">Ciencia ficción</button>
+            <button type="button" class="filtro-btn">Terror</button>
+        </div>
+        <button type="button" class="filtro-btn mas-filtros">
+            <img src="{{ url_for('static', filename='img/tune.svg') }}" alt="Filtros" class="icono-svg">
+            Más filtros
+        </button>
+    </section>
+
+    <!-- PESTAÑAS (TABS) -->
+    <section class="seccion-tabs">
+        <div class="tabs-home">
+            <button type="button" class="tab-home activo" onclick="cambiarTab('cartelera', event)">CARTELERA</button>
+            <button type="button" class="tab-home" onclick="cambiarTab('proximos', event)">PRÓXIMOS ESTRENOS</button>
+        </div>
+    </section>
+
+    <!-- PANEL: CARTELERA -->
+    <div id="panel-cartelera" class="contenido-tab activo">
+        <div class="grid-peliculas-figma">
+            <article class="pelicula-card-figma">
+                <div class="pelicula-imagen-container">
+                    <span class="badge-edad">+13</span>
+                    <div class="imagen-placeholder-falsa img-1"></div>
+                    <button class="play-trailer-btn">
+                        <img src="{{ url_for('static', filename='img/play_arrow.svg') }}" alt="Play" class="icono-svg icono-blanco">
+                    </button>
+                </div>
+                <div class="pelicula-footer-info">
+                    <div class="pelicula-datos-principal">
+                        <span class="pelicula-nro">01</span>
+                        <div>
+                            <h3>La noche del cazador</h3>
+                            <p class="genero">Drama · Noir • 1h 33m</p>
+                        </div>
+                    </div>
+                    <div class="pelicula-horarios">
+                        <button class="horario-pill">18:30</button>
+                        <button class="horario-pill">20:45</button>
+                        <button class="horario-pill">23:10</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="pelicula-card-figma">
+                <div class="pelicula-imagen-container">
+                    <span class="badge-edad atp">ATP</span>
+                    <div class="imagen-placeholder-falsa img-2"></div>
+                    <button class="play-trailer-btn">
+                        <img src="{{ url_for('static', filename='img/play_arrow.svg') }}" alt="Play" class="icono-svg icono-blanco">
+                    </button>
+                </div>
+                <div class="pelicula-footer-info">
+                    <div class="pelicula-datos-principal">
+                        <span class="pelicula-nro">02</span>
+                        <div>
+                            <h3>Metrópolis</h3>
+                            <p class="genero">Ciencia ficción • 2h 28m</p>
+                        </div>
+                    </div>
+                    <div class="pelicula-horarios">
+                        <button class="horario-pill">18:30</button>
+                        <button class="horario-pill">20:45</button>
+                        <button class="horario-pill">23:10</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="pelicula-card-figma">
+                <div class="pelicula-imagen-container">
+                    <span class="badge-edad atp">ATP</span>
+                    <div class="imagen-placeholder-falsa img-3"></div>
+                    <button class="play-trailer-btn">
+                        <img src="{{ url_for('static', filename='img/play_arrow.svg') }}" alt="Play" class="icono-svg icono-blanco">
+                    </button>
+                </div>
+                <div class="pelicula-footer-info">
+                    <div class="pelicula-datos-principal">
+                        <span class="pelicula-nro">03</span>
+                        <div>
+                            <h3>Cinema Paradiso</h3>
+                            <p class="genero">Drama · Romance • 2h 35m</p>
+                        </div>
+                    </div>
+                    <div class="pelicula-horarios">
+                        <button class="horario-pill">18:30</button>
+                        <button class="horario-pill">20:45</button>
+                        <button class="horario-pill">23:10</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="pelicula-card-figma">
+                <div class="pelicula-imagen-container">
+                    <span class="badge-edad atp">ATP</span>
+                    <div class="imagen-placeholder-falsa img-4"></div>
+                    <button class="play-trailer-btn">
+                        <img src="{{ url_for('static', filename='img/play_arrow.svg') }}" alt="Play" class="icono-svg icono-blanco">
+                    </button>
+                </div>
+                <div class="pelicula-footer-info">
+                    <div class="pelicula-datos-principal">
+                        <span class="pelicula-nro">04</span>
+                        <div>
+                            <h3>Luces de la ciudad</h3>
+                            <p class="genero">Comedia · Romance • 1h 27m</p>
+                        </div>
+                    </div>
+                    <div class="pelicula-horarios">
+                        <button class="horario-pill">18:30</button>
+                        <button class="horario-pill">20:45</button>
+                        <button class="horario-pill">23:10</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- PANEL: PRÓXIMOS ESTRENOS -->
+    <div id="panel-proximos" class="contenido-tab" style="display: none;">
+        <div class="grid-peliculas-figma">
+            <article class="pelicula-card-figma">
+                <div class="pelicula-imagen-container">
+                    <span class="badge-edad">+16</span>
+                    <div class="imagen-placeholder-falsa img-proximo"></div>
+                </div>
+                <div class="pelicula-footer-info">
+                    <div class="pelicula-datos-principal">
+                        <span class="pelicula-nro">01</span>
+                        <div>
+                            <h3>Dune: Parte 2</h3>
+                            <p class="genero">Estreno próximo mes</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<script>
+function cambiarTab(tabId, event) {
+    document.getElementById('panel-cartelera').style.display = 'none';
+    document.getElementById('panel-proximos').style.display = 'none';
+    document.querySelectorAll('.tab-home').forEach(btn => btn.classList.remove('activo'));
+    document.getElementById('panel-' + tabId).style.display = 'block';
+    event.currentTarget.classList.add('activo');
+}
+</script>
+{% endblock %}

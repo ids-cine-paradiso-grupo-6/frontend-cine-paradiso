@@ -74,14 +74,14 @@
     user-select: none;
 }
 
-.pasos-item--completado {
+.pasos-item-completado {
     background-color: #ffffff;
     border-color: #ffffff;
     color: #111111;
     font-weight: 700;
 }
 
-.pasos-item--actual {
+.pasos-item-actual {
     background-color: #e03228;
     border-color: #e03228;
     color: #ffffff;
