@@ -246,6 +246,38 @@ dialog h1 {
     display: block;
 }
 
+/*si el popup tiene .recuperar muestro solo lo de recuperar contraseña*/
+#panel-recuperar,
+.titulo-recuperar,
+.recuperar .titulo-login,
+.recuperar .encabezado-login,
+.recuperar #panel-login {
+    display: none;
+}
+
+.recuperar #panel-recuperar,
+.recuperar .titulo-recuperar {
+    display: block;
+}
+
+#panel-recuperar h1 {
+    margin-top: 16px;
+}
+
+.mensaje-exito {
+    margin: 0;
+    padding: 14px;
+    border: 1px solid #2e6b45;
+    background-color: #12241a;
+    color: #4ade80;
+    font-size: 13px;
+}
+
+.volver {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
 .formulario {
     display: flex;
     flex-direction: column;

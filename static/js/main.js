@@ -22,8 +22,26 @@ document.querySelectorAll(".ir-registro").forEach((boton) => {
 });
 
 document.querySelectorAll(".ir-login").forEach((boton) => {
-    boton.addEventListener("click", () => popupLogin.classList.remove("registro"));
+    boton.addEventListener("click", () => popupLogin.classList.remove("registro", "recuperar"));
 });
+
+// olvide mi contraseña: muestro recuperar y escondo el mensaje verde por si quedo de antes
+const mensajeRecuperar = document.getElementById("mensaje-recuperar");
+
+document.querySelectorAll(".ir-recuperar").forEach((boton) => {
+    boton.addEventListener("click", () => {
+        popupLogin.classList.add("recuperar");
+        mensajeRecuperar.hidden = true;
+    });
+});
+
+// el submit solo salta si el mail es valido, asi que aca muestro el mensaje verde
+document.getElementById("form-recuperar").addEventListener("submit", () => {
+    mensajeRecuperar.hidden = false;
+});
+
+// cuando cierro el popup lo vuelvo al login asi no abre en recuperar
+popupLogin.addEventListener("close", () => popupLogin.classList.remove("recuperar"));
 
 document.querySelectorAll(".ver-clave").forEach((boton) => {
     boton.addEventListener("click", () => {
