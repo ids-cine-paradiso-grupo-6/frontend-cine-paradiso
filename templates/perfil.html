@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Mi perfil · Cine Paradiso{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/perfil.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="perfil">
+    <div class="fila">
+        <div class="perfil-usuario">
+            <div class="avatar">{{ iniciales }}</div>
+            <div>
+                <h1>{{ usuario.nombre_completo }}</h1>
+                <span>{{ usuario.email }}</span>
+            </div>
+        </div>
+        <button type="button" class="boton-primario">CERRAR SESIÓN</button>
+    </div>
+
+    <hr class="separador">
+
+    <section class="entradas">
+        <h2>Mis entradas activas <span class="badge">{{ entradas|length }}</span></h2>
+        {% for entrada in entradas %}
+        <div class="tarjeta-entrada">
+            <div class="poster"></div>
+            <div class="entrada-datos">
+                <span class="letras-resaltadas">PRÓXIMA FUNCIÓN</span>
+                <h3>{{ entrada.pelicula }}</h3>
+                <span>{{ entrada.fecha }} · {{ entrada.hora }} · {{ entrada.sucursal }}</span>
+                <strong>Butacas {{ entrada.butacas }}</strong>
+            </div>
+            <button type="button" class="boton-primario">VER QR</button>
+        </div>
+        {% endfor %}
+    </section>
+
+    <span class="letras-resaltadas">TU HISTORIA</span>
+    <h2>Vistas recientemente</h2>
+    <div class="vistas">
+        {% for pelicula in vistas %}
+        <div class="vista">
+            <div class="poster poster-chico"></div>
+            <div class="vista-datos">
+                <h3>{{ pelicula.titulo }}</h3>
+                <span>{{ pelicula.generos }}</span>
+            </div>
+            <img src="{{ url_for('static', filename='img/estrella.svg') }}" alt="" class="estrella">
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}
