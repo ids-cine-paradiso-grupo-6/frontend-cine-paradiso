@@ -1,0 +1,22 @@
+<dialog id="popup-login">
+    <div class="fila">
+        <span class="letras-resaltadas titulo-login">BIENVENIDO A PARADISO</span>
+        <span class="letras-resaltadas titulo-recuperar">RECUPERÁ TU CUENTA</span>
+        <button type="button" class="cruz" id="btn-cruz-login" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="encabezado-login">
+        <h1>Volve a vivir el cine</h1>
+        <h5>ingrese para ver tus entradas,puntos e historial</h5>
+        <div class="tabs">
+            <button type="button" class="tab tab-login ir-login">INICIAR SESIÓN</button>
+            <button type="button" class="tab tab-registro ir-registro">REGISTRARME</button>
+        </div>
+    </div>
+
+    {% include "login/inicio_sesion.html" %}
+
+    {% include "login/registro.html" %}
+
+    {% include "login/recuperar.html" %}
+    <button type="button" id="btn-cerrar-login">Cerrar</button>
+</dialog>

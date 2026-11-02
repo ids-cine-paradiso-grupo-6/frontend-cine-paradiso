@@ -1,0 +1,21 @@
+<div id="panel-recuperar">
+    <h1>Restablecé tu contraseña.</h1>
+    <h5>Ingresá el correo de tu cuenta y te enviaremos los próximos pasos.</h5>
+
+    <form class="formulario" id="form-recuperar">
+        <label class="etiqueta" for="recuperar-email">CORREO ELECTRÓNICO</label>
+        <div class="campo">
+            <img src="{{ url_for('static', filename='img/mail.svg') }}" alt="" class="campo-icono">
+            <input type="email" id="recuperar-email" name="email" placeholder="nombre@correo.com" required>
+        </div>
+
+        <p class="mensaje-exito" id="mensaje-recuperar" hidden>✓ Te enviamos un correo con las instrucciones para restablecer tu contraseña.</p>
+
+        <button type="submit" class="boton-primario">
+            <img src="{{ url_for('static', filename='img/mail.svg') }}" alt="" class="campo-icono">
+            ENVIAR INSTRUCCIONES
+        </button>
+
+        <button type="button" class="link-dorado ir-login volver">← Volver al inicio de sesión</button>
+    </form>
+</div>

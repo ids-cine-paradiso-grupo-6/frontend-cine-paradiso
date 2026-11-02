@@ -70,8 +70,7 @@ nav a {
 }
 
 .campo:has(select) {
-    /* evita que el campo del select se achique cuando falta espacio en la fila,
-       así el texto de la opción elegida no se corta */
+    /*que el select no se achique asi no se corta la sucursal*/
     flex-shrink: 0;
 }
 
@@ -175,4 +174,176 @@ footer .logo {
         display: block;
         order: 99;
     }
+}
+dialog {
+    background-color: #111111;
+    color: #b3b3b3;
+    border: 1px solid #333333;
+    padding: 32px;
+    width: 400px;
+    max-width: 90vw;
+}
+
+dialog h1,
+dialog h5 {
+    margin: 0;
+}
+
+dialog h1 {
+    margin-bottom: 8px;
+}
+.fila {
+    display: flex;
+    justify-content: space-between;  
+    align-items: center;       
+}
+.letras-resaltadas{color: goldenrod; font-weight: 600;letter-spacing: 1.6px; font-size: 14px;}
+
+.cruz {
+    font-size: 20px;
+    color: #b3b3b3;
+    cursor: pointer;
+}
+
+
+.tabs {
+    display: flex;
+    margin-top: 24px;
+    border-bottom: 1px solid #333333;
+}
+
+.tab {
+    flex: 1;
+    padding: 16px 0;
+    /*bajo la tab 1px asi la linea roja tapa la gris*/
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #808080;
+    cursor: pointer;
+}
+
+/*por defecto muestro el login, si el popup tiene .registro muestro el registro*/
+.tab-login,
+.registro .tab-registro {
+    color: #ffffff;
+    border-bottom-color: #e50914;
+}
+
+.registro .tab-login {
+    color: #808080;
+    border-bottom-color: transparent;
+}
+
+#panel-registro,
+.registro #panel-login {
+    display: none;
+}
+
+.registro #panel-registro {
+    display: block;
+}
+
+/*si el popup tiene .recuperar muestro solo lo de recuperar contraseña*/
+#panel-recuperar,
+.titulo-recuperar,
+.recuperar .titulo-login,
+.recuperar .encabezado-login,
+.recuperar #panel-login {
+    display: none;
+}
+
+.recuperar #panel-recuperar,
+.recuperar .titulo-recuperar {
+    display: block;
+}
+
+#panel-recuperar h1 {
+    margin-top: 16px;
+}
+
+.mensaje-exito {
+    margin: 0;
+    padding: 14px;
+    border: 1px solid #2e6b45;
+    background-color: #12241a;
+    color: #4ade80;
+    font-size: 13px;
+}
+
+.volver {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.etiqueta {
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.formulario .campo input {
+    flex: 1;
+    width: auto;
+    font-weight: 400;
+}
+
+.ver-clave {
+    display: flex;
+    padding: 0;
+    cursor: pointer;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.link-dorado {
+    padding: 0;
+    color: goldenrod;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.formulario .fila .link-dorado {
+    font-size: 13px;
+}
+
+.boton-primario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    background-color: #e50914;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+}
+
+.pie-form {
+    margin: 8px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #333333;
+    text-align: center;
+    font-size: 14px;
 }
