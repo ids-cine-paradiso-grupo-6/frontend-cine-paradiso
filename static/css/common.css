@@ -70,8 +70,7 @@ nav a {
 }
 
 .campo:has(select) {
-    /* evita que el campo del select se achique cuando falta espacio en la fila,
-       así el texto de la opción elegida no se corta */
+    /*que el select no se achique asi no se corta la sucursal*/
     flex-shrink: 0;
 }
 
@@ -175,4 +174,53 @@ footer .logo {
         display: block;
         order: 99;
     }
+}
+dialog {
+    background-color: #111111;
+    color: #b3b3b3;
+    border: 1px solid #333333;
+    padding: 32px;
+    width: 400px;
+    max-width: 90vw;
+}
+
+dialog h1,
+dialog h5 {
+    margin: 0;
+}
+
+dialog h1 {
+    margin-bottom: 8px;
+}
+.fila {
+    display: flex;
+    justify-content: space-between;  
+    align-items: center;       
+}
+.letras-resaltadas{color: goldenrod; font-weight: 600;letter-spacing: 1.6px; font-size: 14px;}
+
+.cruz {
+    font-size: 20px;
+    color: #b3b3b3;
+    cursor: pointer;
+}
+
+
+.tabs {
+    display: flex;
+    margin-top: 24px;
+    border-bottom: 1px solid #333333;
+}
+
+.tab {
+    flex: 1;
+    padding: 16px 0;
+    /*bajo la tab 1px asi la linea roja tapa la gris*/
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #808080;
+    cursor: pointer;
 }
