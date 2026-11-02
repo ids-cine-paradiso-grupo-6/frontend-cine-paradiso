@@ -28,7 +28,7 @@ def sacar_iniciales(nombre_completo):
 @app.route("/perfil")
 def perfil():
     #datos de prueba hasta que este el back
-    usuario = {"nombre_completo": "Martina Pérez", "email": "martina@correo.com"}
+    usuario = {"nombre_completo": "Emilio Monard", "email": "emilioelpro2005@gmail.com"}
     entradas = [
         {"pelicula": "La noche del cazador", "fecha": "Jue 18 sep", "hora": "20:45", "sucursal": "Palermo", "butacas": "D4 · D5"},
     ]
