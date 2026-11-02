@@ -224,3 +224,73 @@ dialog h1 {
     color: #808080;
     cursor: pointer;
 }
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.etiqueta {
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.formulario .campo input {
+    flex: 1;
+    width: auto;
+    font-weight: 400;
+}
+
+.ver-clave {
+    display: flex;
+    padding: 0;
+    cursor: pointer;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.link-dorado {
+    padding: 0;
+    color: goldenrod;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.formulario .fila .link-dorado {
+    font-size: 13px;
+}
+
+.boton-primario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    background-color: #e50914;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+}
+
+.pie-form {
+    margin: 8px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #333333;
+    text-align: center;
+    font-size: 14px;
+}

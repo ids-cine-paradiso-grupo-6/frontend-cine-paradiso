@@ -15,3 +15,15 @@ document.getElementById("btn-cerrar-login").addEventListener("click", () => {
 document.getElementById("btn-cruz-login").addEventListener("click", () => {
     popupLogin.close();
 });
+
+document.querySelectorAll(".ver-clave").forEach((boton) => {
+    boton.addEventListener("click", () => {
+        const input = boton.parentElement.querySelector("input");
+        input.type = input.type === "password" ? "text" : "password";
+    });
+});
+
+// por ahora no hay back, asi que freno el submit de los forms para que no se recargue la pagina
+document.querySelectorAll(".formulario").forEach((form) => {
+    form.addEventListener("submit", (e) => e.preventDefault());
+});
