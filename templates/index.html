@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Cartelera - Cine Paradiso{% endblock %}
+
+{% block content %}
+<main class="contenedor-principal">
+    <!-- Pestañas / Tabs para alternar vistas en la Home -->
+    <section class="seccion-tabs">
+        <div class="tabs-home">
+            <button type="button" class="tab-home activo" data-target="panel-cartelera">
+                🎬 CARTELERA
+            </button>
+            <button type="button" class="tab-home" data-target="panel-proximos">
+                ⏳ PRÓXIMOS ESTRENOS
+            </button>
+        </div>
+    </section>
+
+    <!-- Panel 1: CARTELERA -->
+    <div id="panel-cartelera" class="contenido-tab activo">
+        <h2 class="titulo-seccion">Películas en Cartelera</h2>
+        <div class="grid-peliculas">
+            <!-- Card Película 1 -->
+            <article class="tarjeta-pelicula">
+                <div class="poster-placeholder">🍿 Poster</div>
+                <div class="info-pelicula">
+                    <h3>Batman</h3>
+                    <p class="genero">Acción / Drama • 175 min</p>
+                    <button type="button" class="boton-primario">Comprar Entradas</button>
+                </div>
+            </article>
+
+            <!-- Card Película 2 -->
+            <article class="tarjeta-pelicula">
+                <div class="poster-placeholder">🍿 Poster</div>
+                <div class="info-pelicula">
+                    <h3>Interstellar</h3>
+                    <p class="genero">Ciencia Ficción • 169 min</p>
+                    <button type="button" class="boton-primario">Comprar Entradas</button>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Panel 2: PRÓXIMOS ESTRENOS -->
+    <div id="panel-proximos" class="contenido-tab">
+        <h2 class="titulo-seccion">Próximos Estrenos</h2>
+        <div class="grid-peliculas">
+            <article class="tarjeta-pelicula">
+                <div class="poster-placeholder">🎬 Próximamente</div>
+                <div class="info-pelicula">
+                    <h3>Dune: Parte 2</h3>
+                    <p class="genero">Estreno: Próximo mes</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+{% endblock %}

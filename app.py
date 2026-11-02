@@ -4,11 +4,11 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return render_template("base.html")
+    return render_template("index.html")
 
 @app.route("/cartelera")
 def cartelera():
-    return render_template("base.html")
+    return render_template("index.html")
 
 @app.route("/proximamente")
 def proximamente():

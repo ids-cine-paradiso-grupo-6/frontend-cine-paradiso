@@ -53,4 +53,20 @@ document.querySelectorAll(".ver-clave").forEach((boton) => {
 // por ahora no hay back, asi que freno el submit de los forms para que no se recargue la pagina
 document.querySelectorAll(".formulario").forEach((form) => {
     form.addEventListener("submit", (e) => e.preventDefault());
+
+});
+
+
+// alternar tabs en la home (Cartelera / Próximos)
+document.querySelectorAll(".tab-home").forEach((tab) => {
+    tab.addEventListener("click", () => {
+        // Sacar clase 'activo' de todos los tabs y contenidos
+        document.querySelectorAll(".tab-home").forEach((t) => t.classList.remove("activo"));
+        document.querySelectorAll(".contenido-tab").forEach((c) => c.classList.remove("activo"));
+
+        // Activar el tab clickeado y su panel correspondiente
+        tab.classList.add("activo");
+        const targetId = tab.getAttribute("data-target");
+        document.getElementById(targetId).classList.add("activo");
+    });
 });
