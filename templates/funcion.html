@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Elegí tus butacas - Cine Paradiso{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/butacas.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="pagina-butacas">
+
+    <!-- Volver a cartelera -->
+    <a href="{{ url_for('cartelera') }}" class="volver">
+        <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="volver-icono">
+        <span>Volver a cartelera</span>
+    </a>
+
+    <!-- Encabezado (título e indicador de pasos) -->
+    <div class="encabezado-compra">
+        <div class="encabezado-compra-titulos">
+            <p class="paso-texto">PASO 2 DE 4</p>
+            <h1 class="encabezado-compra-titulo">Elegí tus butacas</h1>
+        </div>
+
+        <ol class="pasos" aria-label="Pasos de la compra">
+            <li class="pasos-item pasos-item-completado" aria-label="Paso 1 completado">✓</li>
+            <li class="pasos-item pasos-item-actual" aria-current="step">2</li>
+            <li class="pasos-item">3</li>
+            <li class="pasos-item">4</li>
+        </ol>
+    </div>
+
+    <!-- Cuerpo (sala y resumen)-->
+    <form class="compra" action="{{ url_for('servicios') }}">
+        <input type="hidden" name="funcion_id" value="{{ funcion.id }}">
+
+        <!-- Sala -->
+        <div class="sala">
+            <!-- Pantalla -->
+            <div class="pantalla">
+                <div class="pantalla-linea"></div>
+                <p class="pantalla-etiqueta">PANTALLA</p>
+            </div>
+
+            <!-- Mapa de butacas -->
+            <div class="mapa-butacas">
+                {% for fila in filas %}
+                <div class="fila" role="group" aria-label="Fila {{ fila.letra }}">
+                    <span class="fila-letra">{{ fila.letra }}</span>
+                    <div class="fila-butacas">
+                        {% for butaca in fila.butacas %}
+                        <label class="butaca {% if butaca.ocupada %}butaca-ocupada{% endif %}"
+                            title="{{ butaca.codigo }}">
+                            <input class="butaca-input" type="checkbox" name="butacas" value="{{ butaca.codigo }}" {% if
+                                butaca.ocupada %}disabled{% endif %} {% if butaca.codigo in seleccionadas %}checked{%
+                                endif %}>
+                            <img src="{{ url_for('static', filename='img/butaca.svg') }}" alt="{{ butaca.codigo }}"
+                                class="butaca-img">
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <span class="fila-letra" aria-hidden="true">{{ fila.letra }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Leyenda -->
+            <ul class="leyenda" aria-label="Referencias de butacas">
+                <li class="leyenda-item">
+                    <span class="leyenda-muestra leyenda-muestra-disponible"></span>
+                    <span>Disponible</span>
+                </li>
+                <li class="leyenda-item">
+                    <span class="leyenda-muestra leyenda-muestra-seleccionada"></span>
+                    <span>Seleccionada</span>
+                </li>
+                <li class="leyenda-item">
+                    <span class="leyenda-muestra leyenda-muestra-ocupada"></span>
+                    <span>Ocupada</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Resumen -->
+        <aside class="resumen" aria-label="Resumen de la función">
+
+            <p class="resumen-etiqueta">TU FUNCIÓN</p>
+            <h2 class="resumen-titulo">{{ funcion.pelicula }}</h2>
+
+            <!-- Datos de la función -->
+            <dl class="resumen-datos">
+                <div class="dato">
+                    <img src="{{ url_for('static', filename='img/calendario.svg') }}" alt="" class="dato-icono">
+                    <div>
+                        <dt class="dato-nombre">FECHA</dt>
+                        <dd class="dato-valor">{{ funcion.fecha_texto }}</dd>
+                    </div>
+                </div>
+
+                <div class="dato">
+                    <img src="{{ url_for('static', filename='img/reloj.svg') }}" alt="" class="dato-icono">
+                    <div>
+                        <dt class="dato-nombre">HORARIO</dt>
+                        <dd class="dato-valor">
+                            {{ funcion.hora_texto }}
+                            <span class="dato-duracion"> · {{ funcion.duracion_texto }}</span>
+                        </dd>
+                    </div>
+                </div>
+
+                <div class="dato">
+                    <img src="{{ url_for('static', filename='img/pin.svg') }}" alt="" class="dato-icono">
+                    <div>
+                        <dt class="dato-nombre">SEDE Y SALA</dt>
+                        <dd class="dato-valor">{{ funcion.local }} · <span class="dato-sala">{{ funcion.sala }}</span>
+                        </dd>
+                    </div>
+                </div>
+
+                <div class="dato">
+                    <img src="{{ url_for('static', filename='img/pelicula.svg') }}" alt="" class="dato-icono">
+                    <div>
+                        <dt class="dato-nombre">FORMATO</dt>
+                        <dd class="dato-valor">{{ funcion.formato }}</dd>
+                    </div>
+                </div>
+            </dl>
+
+            <!-- Butacas seleccionadas -->
+            <div class="resumen-butacas">
+                <p class="resumen-butacas-titulo">BUTACAS</p>
+                <ul class="nro-posiciones" id="resumen-butacas">
+                    {% for codigo in seleccionadas %}
+                    <li class="nro-posicion">{{ codigo }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Precios -->
+            <div class="resumen-precios">
+                <div class="resumen-linea">
+                    <span>
+                        <span id="resumen-cantidad">{{ seleccionadas | length }}</span> × Entrada general
+                    </span>
+                    <span id="resumen-subtotal">${{ total }}</span>
+                </div>
+
+                <div class="resumen-total">
+                    <span class="resumen-total-etiqueta">TOTAL</span>
+                    <span class="resumen-total-precio" id="resumen-total">${{ total }}</span>
+                </div>
+            </div>
+
+            <!-- Botón continuar -->
+            <button type="submit" class="boton-continuar">
+                CONTINUAR A SERVICIOS
+                <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="boton-continuar-flecha">
+            </button>
+
+            <!-- Seguridad -->
+            <p class="resumen-seguridad">
+                🔒 Compra protegida y pago seguro
+            </p>
+
+        </aside>
+    </form>
+</main>
+{% endblock %}
