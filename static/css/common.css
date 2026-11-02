@@ -225,6 +225,27 @@ dialog h1 {
     cursor: pointer;
 }
 
+/*por defecto muestro el login, si el popup tiene .registro muestro el registro*/
+.tab-login,
+.registro .tab-registro {
+    color: #ffffff;
+    border-bottom-color: #e50914;
+}
+
+.registro .tab-login {
+    color: #808080;
+    border-bottom-color: transparent;
+}
+
+#panel-registro,
+.registro #panel-login {
+    display: none;
+}
+
+.registro #panel-registro {
+    display: block;
+}
+
 .formulario {
     display: flex;
     flex-direction: column;

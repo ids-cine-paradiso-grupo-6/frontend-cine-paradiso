@@ -16,6 +16,15 @@ document.getElementById("btn-cruz-login").addEventListener("click", () => {
     popupLogin.close();
 });
 
+// le pongo o saco la clase registro al popup y el css se encarga de mostrar cada panel
+document.querySelectorAll(".ir-registro").forEach((boton) => {
+    boton.addEventListener("click", () => popupLogin.classList.add("registro"));
+});
+
+document.querySelectorAll(".ir-login").forEach((boton) => {
+    boton.addEventListener("click", () => popupLogin.classList.remove("registro"));
+});
+
 document.querySelectorAll(".ver-clave").forEach((boton) => {
     boton.addEventListener("click", () => {
         const input = boton.parentElement.querySelector("input");
