@@ -184,6 +184,12 @@ dialog {
     max-width: 90vw;
 }
 
+/*el fondo de atras del popup, lo oscurezco y lo hago borroso*/
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
 dialog h1,
 dialog h5 {
     margin: 0;
