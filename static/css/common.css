@@ -1,6 +1,17 @@
+/*colores que se repiten en todas las paginas, si cambio uno aca cambia en todos lados*/
+:root {
+    --rojo: #e50914;
+    --fondo: #111111;
+    --borde: #333333;
+    --texto: #b3b3b3;
+    --texto-apagado: #808080;
+    --blanco: #ffffff;
+    --dorado: goldenrod;
+}
+
 body {
     background-color: black;
-    color: #b3b3b3;
+    color: var(--texto);
     font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -18,14 +29,14 @@ header {
 }
 
 header a {
-    color: #b0b0b0;
+    color: var(--texto);
     text-decoration: none;
 }
 
 header button {
     height: 52px;
     box-sizing: border-box;
-    color: #b0b0b0;
+    color: var(--texto);
 }
 
 .logo {
@@ -87,7 +98,7 @@ nav a {
     border: none;
     outline: none;
     background-color: transparent;
-    color: #b0b0b0;
+    color: var(--texto);
 }
 
 .campo input {
@@ -105,13 +116,12 @@ nav a {
     border: 1px solid white;
     cursor: pointer;
 }
-
 /*cuando el ancho de pantalla es menor a 900 muestro el burger btton*/
 
 .burgerbutton {
     display: none;
     font-size: 28px;
-    color: #ffffff;
+    color: var(--blanco);
     cursor: pointer;
 }
 
@@ -148,7 +158,7 @@ footer .logo {
         left: 0;
         right: 0;
         padding: 16px 32px;
-        background-color: #111111;
+        background-color: var(--fondo);
         z-index: 10;
     }
 
@@ -177,169 +187,12 @@ footer .logo {
     }
 }
 
-/*CAMBIOS ACA*/
-dialog {
-    background-color: #111111;
-    color: #b3b3b3;
-    border: 1px solid #333333;
-    padding: 32px;
-    width: 400px;
-    max-width: 90vw;
-}
-
-/*el fondo de atras del popup, lo oscurezco y lo hago borroso*/
-dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(4px);
-}
-
-dialog h1,
-dialog h5 {
-    margin: 0;
-}
-
-dialog h1 {
-    margin-bottom: 8px;
-}
-
 .fila {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: space-between;  
+    align-items: center;       
 }
-
-.letras-resaltadas {
-    color: goldenrod;
-    font-weight: 600;
-    letter-spacing: 1.6px;
-    font-size: 14px;
-}
-
-.cruz {
-    font-size: 20px;
-    color: #b3b3b3;
-    cursor: pointer;
-}
-
-
-.tabs {
-    display: flex;
-    margin-top: 24px;
-    border-bottom: 1px solid #333333;
-}
-
-.tab {
-    flex: 1;
-    padding: 16px 0;
-    /*bajo la tab 1px asi la linea roja tapa la gris*/
-    margin-bottom: -1px;
-    border-bottom: 2px solid transparent;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: #808080;
-    cursor: pointer;
-}
-
-/*por defecto muestro el login, si el popup tiene .registro muestro el registro*/
-.tab-login,
-.registro .tab-registro {
-    color: #ffffff;
-    border-bottom-color: #e50914;
-}
-
-.registro .tab-login {
-    color: #808080;
-    border-bottom-color: transparent;
-}
-
-#panel-registro,
-.registro #panel-login {
-    display: none;
-}
-
-.registro #panel-registro {
-    display: block;
-}
-
-/*si el popup tiene .recuperar muestro solo lo de recuperar contraseña*/
-#panel-recuperar,
-.titulo-recuperar,
-.recuperar .titulo-login,
-.recuperar .encabezado-login,
-.recuperar #panel-login {
-    display: none;
-}
-
-.recuperar #panel-recuperar,
-.recuperar .titulo-recuperar {
-    display: block;
-}
-
-#panel-recuperar h1 {
-    margin-top: 16px;
-}
-
-.mensaje-exito {
-    margin: 0;
-    padding: 14px;
-    border: 1px solid #2e6b45;
-    background-color: #12241a;
-    color: #4ade80;
-    font-size: 13px;
-}
-
-.volver {
-    margin-top: 8px;
-    font-size: 13px;
-}
-
-.formulario {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 24px;
-}
-
-.etiqueta {
-    margin-top: 6px;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-}
-
-.formulario .campo input {
-    flex: 1;
-    width: auto;
-    font-weight: 400;
-}
-
-.ver-clave {
-    display: flex;
-    padding: 0;
-    cursor: pointer;
-}
-
-.check {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.link-dorado {
-    padding: 0;
-    color: goldenrod;
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.formulario .fila .link-dorado {
-    font-size: 13px;
-}
+.letras-resaltadas{color: var(--dorado); font-weight: 600;letter-spacing: 1.6px; font-size: 14px;}
 
 .boton-primario {
     display: flex;
@@ -347,432 +200,13 @@ dialog h1 {
     align-items: center;
     gap: 10px;
     height: 52px;
-    background-color: #e50914;
-    color: #ffffff;
+    background-color: var(--rojo);
+    color: var(--blanco);
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 1.5px;
     cursor: pointer;
-}
-
-.pie-form {
-    margin: 8px 0 0;
-    padding-top: 20px;
-    border-top: 1px solid #333333;
-    text-align: center;
-    font-size: 14px;
-}
-
-
-
-/* --- HOME & CARTELERA --- */
-.contenedor-principal {
-    padding: 32px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.seccion-tabs {
-    margin-bottom: 24px;
-    border-bottom: 1px solid #333333;
-}
-
-.tabs-home {
-    display: flex;
-    gap: 16px;
-}
-
-.tab-home {
-    padding: 12px 24px;
-    color: #808080;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 1.5px;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    margin-bottom: -1px;
-}
-
-.tab-home.activo {
-    color: #ffffff;
-    border-bottom-color: #e50914;
-}
-
-.contenido-tab {
-    display: none;
-}
-
-.contenido-tab.activo {
-    display: block;
-}
-
-.titulo-seccion {
-    color: #ffffff;
-    margin-bottom: 20px;
-}
-
-/* Grilla de Películas */
-.grid-peliculas {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 24px;
-}
-
-.tarjeta-pelicula {
-    background-color: #111111;
-    border: 1px solid #333333;
-    border-radius: 4px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-.poster-placeholder {
-    height: 280px;
-    background-color: #222222;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #666666;
-}
-
-.info-pelicula {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-}
-
-.info-pelicula h3 {
-    margin: 0;
-    color: #ffffff;
-    font-size: 18px;
-}
-
-.genero {
-    font-size: 12px;
-    color: #808080;
-    margin: 0;
-}
-
-/* --- ESTILOS HOME & CARTELERA --- */
-.hero-cine {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(17, 17, 17, 0.95) 100%), #111111;
-    border: 1px solid #333333;
-    border-radius: 4px;
-    padding: 48px 40px;
-    margin-bottom: 40px;
-}
-
-.hero-tag {
-    color: #e50914;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    display: inline-block;
-    margin-bottom: 12px;
-}
-
-.hero-titulo {
-    color: #ffffff;
-    font-size: 48px;
-    font-weight: 900;
-    line-height: 1.1;
-    margin: 0 0 16px 0;
-    letter-spacing: -1px;
-}
-
-.hero-descripcion {
-    color: #b3b3b3;
-    font-size: 16px;
-    max-width: 550px;
-    margin: 0 0 28px 0;
-}
-
-.hero-botones {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 24px;
-}
-
-.boton-secundario-trailer {
-    background-color: transparent;
-    color: #ffffff;
-    border: 1px solid #444444;
-    padding: 12px 24px;
-    font-weight: 700;
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: background-color 0.2s;
-}
-
-.boton-secundario-trailer:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-.hero-detalles-tecnicos {
-    color: #777777;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    font-weight: 600;
-}
-
-.seccion-cartelera-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.subtitulo-cartelera {
-    color: #e50914;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.seccion-cartelera-header h2 {
-    color: #ffffff;
-    font-size: 24px;
-    margin: 4px 0 0 0;
-}
-
-.calendario-dias {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-}
-
-.dia-card {
-    background-color: #111111;
-    border: 1px solid #333333;
-    border-radius: 4px;
-    padding: 10px 14px;
-    text-align: center;
-    cursor: pointer;
-    color: #808080;
-    display: flex;
-    flex-direction: column;
-    min-width: 55px;
-    transition: all 0.2s;
-}
-
-.dia-card:hover,
-.dia-card.activo {
-    background-color: #1a1a1a;
-    border-color: #e50914;
-    color: #ffffff;
-}
-
-.dia-nombre {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.dia-numero {
-    font-size: 18px;
-    font-weight: 800;
-    margin-top: 2px;
-}
-
-.dia-mes {
-    font-size: 9px;
-    color: #666;
-}
-
-.seccion-filtros-genero {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.grupo-filtros {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.filtro-btn {
-    background-color: #111111;
-    border: 1px solid #333333;
-    color: #b3b3b3;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s;
-}
-
-.filtro-btn:hover,
-.filtro-btn.activo {
-    background-color: #ffffff;
-    color: #000000;
-    border-color: #ffffff;
-}
-
-.grid-peliculas-figma {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 24px;
-    margin-top: 24px;
-}
-
-.pelicula-card-figma {
-    background-color: #111111;
-    border-radius: 4px;
-    overflow: hidden;
-    border: 1px solid #333333;
-    display: flex;
-    flex-direction: column;
-}
-
-.pelicula-imagen-container {
-    position: relative;
-    height: 360px;
-    background-color: #222222;
-    overflow: hidden;
-}
-
-.imagen-placeholder-falsa {
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    filter: brightness(0.85);
-    transition: transform 0.3s;
-}
-
-.pelicula-card-figma:hover .imagen-placeholder-falsa {
-    transform: scale(1.03);
-}
-
-.img-1 {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80');
-}
-
-.img-2 {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80');
-}
-
-.img-3 {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80');
-}
-
-.img-4 {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=600&q=80');
-}
-
-.img-proximo {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80');
-}
-
-.badge-edad {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background-color: rgba(0, 0, 0, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 4px;
-}
-
-.badge-edad.atp {
-    background-color: rgba(255, 255, 255, 0.15);
-}
-
-.play-trailer-btn {
-    position: absolute;
-    bottom: 12px;
-    right: 12px;
-    background-color: #e50914;
-    color: #fff;
-    border: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background-color 0.2s;
-}
-
-.play-trailer-btn:hover {
-    background-color: #f6121d;
-}
-
-.pelicula-footer-info {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.pelicula-datos-principal {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-}
-
-.pelicula-nro {
-    color: #666;
-    font-size: 20px;
-    font-weight: 800;
-    line-height: 1;
-}
-
-.pelicula-datos-principal h3 {
-    color: #fff;
-    font-size: 15px;
-    font-weight: 700;
-    margin: 0 0 4px 0;
-}
-
-.pelicula-horarios {
-    display: flex;
-    gap: 8px;
-    border-top: 1px solid #333333;
-    padding-top: 12px;
-}
-
-.horario-pill {
-    background-color: #1a1a1a;
-    border: 1px solid #333333;
-    color: #ccc;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 6px 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    flex: 1;
-    text-align: center;
-    transition: all 0.2s;
-}
-
-.horario-pill:hover {
-    background-color: #e50914;
-    border-color: #e50914;
-    color: #fff;
 }
 
 /* --- estilos svg--- */
