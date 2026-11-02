@@ -5,11 +5,11 @@ document.getElementById("btn-menu").addEventListener("click", () => {
 const popupLogin = document.getElementById("popup-login");
 
 document.getElementById("btn-login").addEventListener("click", () => {
-    popupLogin.showModal(); 
+    popupLogin.showModal();
 });
 
 document.getElementById("btn-cerrar-login").addEventListener("click", () => {
-    popupLogin.close();       
+    popupLogin.close();
 });
 
 document.getElementById("btn-cruz-login").addEventListener("click", () => {

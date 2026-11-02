@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <mask id="film-cutout">
+      <!-- Todo lo blanco es visible -->
+      <rect width="24" height="24" fill="white" rx="4" />
+      
+      <!-- Líneas divisorias verticales (agujeros que cortan el ícono) -->
+      <rect x="8" y="2" width="1" height="20" fill="black" />
+      <rect x="15" y="2" width="1" height="20" fill="black" />
+      
+      <!-- Perforaciones laterales izquierdas -->
+      <rect x="3" y="4.5" width="3" height="2.5" rx="0.5" fill="black" />
+      <rect x="3" y="8.5" width="3" height="2.5" rx="0.5" fill="black" />
+      <rect x="3" y="12.5" width="3" height="2.5" rx="0.5" fill="black" />
+      <rect x="3" y="16.5" width="3" height="2.5" rx="0.5" fill="black" />
+      
+      <!-- Perforaciones laterales derechas -->
+      <rect x="18" y="4.5" width="3" height="2.5" rx="0.5" fill="black" />
+      <rect x="18" y="8.5" width="3" height="2.5" rx="0.5" fill="black" />
+      <rect x="18" y="12.5" width="3" height="2.5" rx="0.5" fill="black" />
+      <rect x="18" y="16.5" width="3" height="2.5" rx="0.5" fill="black" />
+    </mask>
+  </defs>
+
+  <!-- Cuerpo principal del ícono con la máscara aplicada -->
+  <rect width="24" height="24" rx="4" fill="#E6A13B" mask="url(#film-cutout)" />
+</svg>
