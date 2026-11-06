@@ -50,13 +50,6 @@ document.querySelectorAll(".ver-clave").forEach((boton) => {
     });
 });
 
-// por ahora no hay back, asi que freno el submit de los forms para que no se recargue la pagina
-document.querySelectorAll(".formulario").forEach((form) => {
-    form.addEventListener("submit", (e) => e.preventDefault());
-
-});
-
-
 // alternar tabs en la home (Cartelera / Próximos)
 document.querySelectorAll(".tab-home").forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -70,3 +63,101 @@ document.querySelectorAll(".tab-home").forEach((tab) => {
         document.getElementById(targetId).classList.add("activo");
     });
 });
+document.querySelectorAll(".formulario").forEach((form) => {
+    if (form.id !== "form-login") {
+        form.addEventListener("submit", (e) => e.preventDefault());
+    }
+});
+
+const formLogin = document.getElementById("form-login");
+
+if (formLogin) {
+    formLogin.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+
+    const email = document.getElementById("login-email").value;
+    const password = document.getElementById("login-clave").value;
+
+        try {
+            const response = await fetch("http://127.0.0.1:5000/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ email: email, clave: password })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                console.log("Login exitoso:", data);
+                
+                const token = data.usuario.token_sesion;
+                localStorage.setItem("token_sesion", token);
+
+                const nombre_usuario = data.usuario.nombre;
+                localStorage.setItem("nombre_usuario", nombre_usuario);
+
+                popupLogin.close();
+                formLogin.reset();
+                
+                actualizarInterfazLogin(nombre_usuario);
+            } else {
+                alert(data.error || "Correo o contraseña incorrectos.");
+            }
+        } catch (error) {
+            console.error("Error de red al intentar conectar con el backend:", error);
+            alert("No se pudo conectar con el servidor. Inténtalo de nuevo más tarde.");
+        }
+    });
+}
+
+function actualizarInterfazLogin(nombre) {
+    let boton_miperfil = document.querySelector(".boton-texto");
+    boton_miperfil.innerHTML = "Mi perfil";
+    let boton_logueado = document.getElementById("btn-login");
+    boton_logueado.addEventListener("click", () => {
+        window.location.href = "/perfil";
+    })
+
+}
+   
+document.addEventListener("DOMContentLoaded", () => {
+    const tokenGuardado = localStorage.getItem("token_sesion");
+    const nombreGuardado = localStorage.getItem("nombre_usuario");
+    
+    if (tokenGuardado && nombreGuardado) {
+        actualizarInterfazLogin(nombreGuardado);
+    }
+});
+
+const btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
+
+if (btnCerrarSesion) {
+    btnCerrarSesion.addEventListener("click", async (e) => {
+        e.preventDefault();
+
+        const token = localStorage.getItem("token_sesion");
+
+        try {
+            const response = await fetch("http://127.0.0.1:5000/logout", {
+                method : "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+            localStorage.removeItem("token_sesion");
+            localStorage.removeItem("nombre_usuario");
+            window.location.href = "/";
+        } catch (error) {
+            console.error("Error al intentar cerrar sesión:", error);
+            localStorage.removeItem("token_sesion");
+            localStorage.removeItem("nombre_usuario");
+            window.location.href = "/"; 
+        }
+        
+        
+    });
+}

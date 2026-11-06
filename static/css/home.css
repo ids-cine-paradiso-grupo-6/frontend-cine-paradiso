@@ -324,3 +324,46 @@
     border-color: var(--rojo);
     color: var(--blanco);
 }
+
+/* Clase para ocultar elementos */
+.user-menu-oculto {
+    display: none;
+    position: relative;
+    display: inline-block;
+}
+
+/* Estilo del menú desplegable */
+.dropdown-contenido {
+    display: none; /* Oculto por defecto hasta que se hace clic */
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: #1a1a1a;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.4);
+    z-index: 1000;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+/* Enlaces dentro del menú desplegable */
+.dropdown-contenido a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.dropdown-contenido a:hover {
+    background-color: #333;
+}
+
+/* Estilo especial para la opción de cerrar sesión */
+#opc-cerrar-sesion {
+    color: #ff5e5e;
+    font-weight: bold;
+    border-top: 1px solid #333;
+}
