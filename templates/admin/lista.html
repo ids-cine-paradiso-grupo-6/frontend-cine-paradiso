@@ -1,0 +1,127 @@
+{% extends "admin/base_admin.html" %}
+
+{% block head %}
+    <link href="{{ url_for('static', filename='css/admin/abm.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block contenido %}
+    {% include "admin/mensajes.html" %}
+
+    {% if pestanas %}
+        <ul class="nav nav-tabs abm-pestanas">
+            {% for pestana in pestanas %}
+                <li class="nav-item">
+                    <a
+                        class="nav-link{% if pestana.ruta == ruta %} active{% endif %}"
+                        href="{{ pestana.ruta }}">{{ pestana.titulo }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="abm-barra">
+        <form method="get" class="abm-busqueda">
+            <input
+                type="search"
+                name="q"
+                value="{{ q }}"
+                class="form-control"
+                placeholder="Buscar..."
+                aria-label="Buscar">
+            <button type="submit" class="btn btn-outline-light">Buscar</button>
+        </form>
+
+        <a
+            href="{{ ruta }}/nuevo"
+            class="btn abm-boton-principal">{{ texto_nuevo }}</a>
+    </div>
+
+    <div class="admin-card abm-contenedor-tabla table-responsive">
+        <table class="table abm-tabla">
+            <thead>
+                <tr>
+                    {% for columna in columnas %}
+                        <th>{{ columna }}</th>
+                    {% endfor %}
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for fila in filas %}
+                    <tr>
+                        {% for celda in fila.celdas %}
+                            <td>
+                                {% if celda.tipo == "estado" %}
+                                    {% if celda.valor %}
+                                        <span class="abm-estado abm-estado-si">{{ celda.texto_si }}</span>
+                                    {% else %}
+                                        <span class="abm-estado abm-estado-no">{{ celda.texto_no }}</span>
+                                    {% endif %}
+
+                                {% elif celda.tipo == "pelicula" %}
+                                    <div class="abm-pelicula">
+                                        {% if celda.poster_url %}
+                                            <img
+                                                src="{{ celda.poster_url }}"
+                                                alt="Póster de {{ celda.titulo }}"
+                                                class="abm-poster"
+                                                loading="lazy"
+                                                referrerpolicy="no-referrer">
+                                        {% else %}
+                                            <span class="abm-poster abm-poster-vacio">
+                                                <img
+                                                    src="{{ url_for('static', filename='img/pelicula.svg') }}"
+                                                    alt=""
+                                                    class="abm-poster-icono">
+                                            </span>
+                                        {% endif %}
+                                        <div class="abm-pelicula-textos">
+                                            <strong>{{ celda.titulo }}</strong>
+                                            <span class="abm-pelicula-detalle">{{ celda.detalle }}</span>
+                                        </div>
+                                    </div>
+
+                                {% else %}
+                                    {{ celda }}
+                                {% endif %}
+                            </td>
+                        {% endfor %}
+
+                        <td class="text-end abm-acciones">
+                            <a
+                                href="{{ ruta }}/{{ fila.id }}/editar"
+                                class="btn btn-sm btn-outline-light">Editar</a>
+
+                            {% if texto_eliminar %}
+                                <form
+                                    method="post"
+                                    action="{{ ruta }}/{{ fila.id }}/eliminar"
+                                    class="d-inline"
+                                    data-confirmar="¿{{ texto_eliminar }} {{ articulo }} {{ nombre_singular }} «{{ fila.nombre }}»?">
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-outline-danger">{{ texto_eliminar }}</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="{{ columnas|length + 1 }}" class="abm-vacio">
+                            {% if q %}
+                                No se encontraron resultados para «{{ q }}».
+                            {% else %}
+                                Todavía no hay datos cargados.
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/admin/abm.js') }}"></script>
+{% endblock %}
