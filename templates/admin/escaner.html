@@ -1,0 +1,97 @@
+{% extends "admin/base_admin.html" %}
+
+{% block head %}
+    <link href="{{ url_for('static', filename='css/admin/abm.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/admin/escaner.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block contenido %}
+    {% include "admin/mensajes.html" %}
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <section class="admin-card">
+                <div id="visor-qr" class="escaner-visor">
+                    <div class="escaner-guia" aria-hidden="true">
+                        <span class="escaner-esquina escaner-esquina-sup-izq"></span>
+                        <span class="escaner-esquina escaner-esquina-sup-der"></span>
+                        <span class="escaner-esquina escaner-esquina-inf-izq"></span>
+                        <span class="escaner-esquina escaner-esquina-inf-der"></span>
+                        <img
+                            src="{{ url_for('static', filename='img/qr.svg') }}"
+                            alt=""
+                            class="admin-icono escaner-icono-qr">
+                        <span class="escaner-linea"></span>
+                    </div>
+
+                    <div id="lector-qr"></div>
+                </div>
+
+                <div id="mensaje-camara" class="alert alert-warning" role="alert" hidden></div>
+
+                <button
+                    type="button"
+                    id="boton-camara"
+                    class="btn abm-boton-principal w-100">Activar cámara</button>
+
+                <p class="escaner-separador">O ingresá el código</p>
+
+                <form id="form-escaner" method="post" action="{{ url_for('escaner.escanear_entrada') }}">
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="codigo"
+                            name="codigo"
+                            value="{{ codigo or '' }}"
+                            placeholder="CP-12-34"
+                            maxlength="255"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-label="Código de la entrada"
+                            required>
+                        <button type="submit" class="btn abm-boton-principal">Validar</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <div class="col-lg-6">
+            <section class="admin-card escaner-tarjeta-resultado" aria-live="polite">
+                {% if resultado %}
+                    <div class="escaner-resultado escaner-resultado-{{ resultado.tipo }}">
+                        <span class="escaner-resultado-icono" aria-hidden="true">{{ resultado.icono }}</span>
+                        <h2 class="escaner-resultado-titulo">{{ resultado.titulo }}</h2>
+                        <p class="escaner-resultado-mensaje">{{ resultado.mensaje }}</p>
+
+                        {% if resultado.detalles %}
+                            <dl class="escaner-detalles">
+                                {% for etiqueta, valor in resultado.detalles.items() %}
+                                    <div>
+                                        <dt>{{ etiqueta }}</dt>
+                                        <dd>{{ valor }}</dd>
+                                    </div>
+                                {% endfor %}
+                            </dl>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="escaner-resultado">
+                        <img
+                            src="{{ url_for('static', filename='img/qr.svg') }}"
+                            alt=""
+                            class="admin-icono escaner-icono-qr">
+                        <h2 class="escaner-resultado-titulo">Esperando código</h2>
+                        <p class="escaner-resultado-mensaje">El resultado de la validación aparecerá aquí.</p>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="{{ url_for('static', filename='js/admin/escaner.js') }}"></script>
+{% endblock %}
