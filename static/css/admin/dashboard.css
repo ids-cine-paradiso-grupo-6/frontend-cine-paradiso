@@ -1,0 +1,120 @@
+.dash-periodo {
+    margin-bottom: 1rem;
+    font-size: .8rem;
+    color: var(--cp-texto-suave);
+}
+
+.dash-tarjeta { height: 100%; }
+
+.dash-tarjeta-titulo {
+    margin-bottom: .6rem;
+    font-size: .8rem;
+    color: var(--cp-texto-suave);
+}
+
+.dash-tarjeta-valor {
+    margin-bottom: .3rem;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.dash-tarjeta-detalle {
+    margin: 0;
+    font-size: .75rem;
+    color: var(--cp-texto-suave);
+}
+
+.dash-bloque-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.dash-bloque-titulo {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 400;
+}
+
+.dash-total {
+    display: block;
+    font-size: 1.25rem;
+}
+
+.dash-total-etiqueta {
+    display: block;
+    font-size: .65rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--cp-texto-suave);
+}
+
+.dash-ver-todas {
+    font-size: .8rem;
+    color: var(--cp-texto-suave);
+    text-decoration: none;
+}
+
+.dash-ver-todas:hover { color: var(--cp-texto); }
+
+.dash-leyenda {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: .6rem 1.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: .8rem;
+}
+
+.dash-leyenda li {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.dash-leyenda strong { margin-left: auto; }
+
+.dash-punto {
+    width: .65rem;
+    height: .65rem;
+    flex-shrink: 0;
+}
+
+.dash-top {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dash-top li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .9rem 0;
+    border-top: 1px solid var(--cp-borde);
+}
+
+.dash-top-posicion {
+    width: 2rem;
+    font-size: 1.1rem;
+    color: var(--cp-gris);
+}
+
+.dash-top-textos {
+    display: flex;
+    flex-direction: column;
+    margin-right: auto;
+}
+
+.dash-top-textos span {
+    font-size: .75rem;
+    color: var(--cp-texto-suave);
+}
+
+.dash-sin-datos {
+    color: var(--cp-texto-suave);
+}
