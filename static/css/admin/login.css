@@ -1,0 +1,140 @@
+.login-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.login-tarjeta {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem 1.5rem;
+    background: var(--cp-superficie);
+    border: 1px solid var(--cp-borde);
+}
+
+.login-encabezado {
+    text-align: center;
+}
+
+.login-logo {
+    width: 180px;
+    height: auto;
+    margin-bottom: 1.75rem;
+}
+
+.login-titulo {
+    margin-bottom: 1.5rem;
+    font-size: var(--cp-fs-titulo);
+    font-weight: 400;
+    letter-spacing: -.02em;
+}
+
+.login-etiqueta {
+    display: block;
+    margin-bottom: .5rem;
+    font-size: .7rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cp-texto-suave);
+}
+
+.login-campo {
+    position: relative;
+}
+
+.login-icono {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.login-input {
+    padding: .85rem 3rem;
+    background: var(--cp-superficie);
+    border: 2px solid var(--cp-texto-suave);
+}
+
+.login-input:focus {
+    background: var(--cp-superficie);
+    border-color: var(--cp-texto);
+    box-shadow: none;
+}
+
+.login-ojo {
+    position: absolute;
+    top: 50%;
+    right: .75rem;
+    transform: translateY(-50%);
+    padding: .25rem;
+    line-height: 0;
+    background: none;
+    border: 0;
+}
+
+.login-ojo:hover .admin-icono {
+    opacity: 1;
+}
+
+.login-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    font-size: .85rem;
+}
+
+.login-olvide {
+    font-size: .8rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--cp-dorado);
+}
+
+.login-olvide:hover {
+    color: var(--cp-dorado);
+    text-decoration: underline;
+}
+
+.login-boton {
+    padding: 1rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--cp-rojo);
+    border-radius: 0;
+}
+
+.login-boton:hover {
+    color: #fff;
+    background: var(--cp-rojo);
+    opacity: .9;
+}
+
+.login-boton-icono {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) invert(1);
+}
+
+.login-linea {
+    margin: 1.5rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--cp-borde);
+    opacity: 1;
+}
+
+.login-volver {
+    display: block;
+    margin-top: 1.25rem;
+    font-size: .85rem;
+    text-align: center;
+    color: var(--cp-texto-suave);
+}

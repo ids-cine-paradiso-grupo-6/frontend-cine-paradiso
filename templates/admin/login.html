@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ingresar · Backoffice · Cine Paradiso</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/admin/base.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/admin/login.css') }}" rel="stylesheet">
+</head>
+
+<body class="admin-body login-pagina">
+    <main class="login-tarjeta">
+
+        <header class="login-encabezado">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Cine Paradiso" class="login-logo">
+            <p class="admin-eyebrow">Backoffice</p>
+            <h1 class="login-titulo">Iniciar sesión</h1>
+        </header>
+
+        {% include "admin/mensajes.html" %}
+
+        <form method="post" action="{{ url_for('auth.login') }}">
+
+            <div class="mb-3">
+                <label for="email" class="login-etiqueta">Correo electrónico</label>
+                <div class="login-campo">
+                    <img
+                        src="{{ url_for('static', filename='img/mail.svg') }}"
+                        alt=""
+                        class="admin-icono login-icono">
+                    <input
+                        type="email"
+                        class="form-control login-input"
+                        id="email"
+                        name="email"
+                        value="{{ email or '' }}"
+                        placeholder="nombre@correo.com"
+                        autocomplete="username"
+                        required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="clave" class="login-etiqueta">Contraseña</label>
+                <div class="login-campo">
+                    <img
+                        src="{{ url_for('static', filename='img/candado.svg') }}"
+                        alt=""
+                        class="admin-icono login-icono">
+                    <input
+                        type="password"
+                        class="form-control login-input"
+                        id="clave"
+                        name="clave"
+                        placeholder="Mínimo 6 caracteres"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        id="boton-ver-clave"
+                        class="login-ojo"
+                        aria-label="Mostrar contraseña"
+                        data-icono-ver="{{ url_for('static', filename='img/ojo.svg') }}"
+                        data-icono-ocultar="{{ url_for('static', filename='img/ojo_cerrado.svg') }}">
+                        <img
+                            src="{{ url_for('static', filename='img/ojo.svg') }}"
+                            alt=""
+                            id="icono-ojo"
+                            class="admin-icono">
+                    </button>
+                </div>
+            </div>
+
+            <div class="login-opciones">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="recordarme" name="recordarme">
+                    <label class="form-check-label" for="recordarme">Recordarme</label>
+                </div>
+                <a href="#" class="login-olvide">Olvidé mi contraseña</a>
+            </div>
+
+            <button
+                type="submit"
+                class="btn login-boton w-100 d-flex align-items-center justify-content-center gap-2">
+                <img
+                    src="{{ url_for('static', filename='img/usuario.svg') }}"
+                    alt=""
+                    class="login-boton-icono">
+                Ingresar a mi cuenta
+            </button>
+        </form>
+
+        <hr class="login-linea">
+        <a href="{{ url_for('home') }}" class="login-volver">Volver al sitio</a>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/admin/login.js') }}"></script>
+</body>
+
+</html>
