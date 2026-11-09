@@ -1,0 +1,124 @@
+{% extends "admin/base_admin.html" %}
+
+{% block head %}
+    <link href="{{ url_for('static', filename='css/admin/abm.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block contenido %}
+    {% include "admin/mensajes.html" %}
+
+    <form method="post" class="admin-card abm-formulario">
+        {% for campo in campos %}
+            <div class="mb-3">
+                {% set valor = valores.get(campo.nombre) %}
+
+                {% if campo.tipo == "casilla" %}
+                    <div class="form-check form-switch">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            role="switch"
+                            id="{{ campo.nombre }}"
+                            name="{{ campo.nombre }}"
+                            {% if valor %}checked{% endif %}>
+                        <label class="form-check-label" for="{{ campo.nombre }}">{{ campo.etiqueta }}</label>
+                    </div>
+
+                {% elif campo.tipo == "multiple" %}
+                    <p class="form-label">{{ campo.etiqueta }}</p>
+                    <div class="abm-opciones">
+                        {% for opcion in campo.opciones %}
+                            <div class="form-check">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="{{ campo.nombre }}-{{ opcion.valor }}"
+                                    name="{{ campo.nombre }}"
+                                    value="{{ opcion.valor }}"
+                                    {% if (opcion.valor|string) in (valor or []) %}checked{% endif %}>
+                                <label
+                                    class="form-check-label"
+                                    for="{{ campo.nombre }}-{{ opcion.valor }}">{{ opcion.etiqueta }}</label>
+                            </div>
+                        {% else %}
+                            <span class="abm-sin-opciones">No hay opciones cargadas.</span>
+                        {% endfor %}
+                    </div>
+
+                {% else %}
+                    <label class="form-label" for="{{ campo.nombre }}">
+                        {{ campo.etiqueta }}{% if campo.obligatorio %} *{% endif %}
+                    </label>
+
+                    {% if campo.tipo == "textarea" %}
+                        <textarea
+                            class="form-control"
+                            id="{{ campo.nombre }}"
+                            name="{{ campo.nombre }}"
+                            rows="3">{{ valor or "" }}</textarea>
+
+                    {% elif campo.tipo == "seleccion" or campo.tipo == "seleccion_id" %}
+                        <select
+                            class="form-select"
+                            id="{{ campo.nombre }}"
+                            name="{{ campo.nombre }}"
+                            {% if campo.obligatorio %}required{% endif %}>
+                            {% if campo.tipo == "seleccion_id" %}
+                                <option value="">Elegí una opción</option>
+                            {% endif %}
+                            {% for opcion in campo.opciones %}
+                                {% set esta_elegida = (valor|string) == (opcion.valor|string) %}
+                                <option value="{{ opcion.valor }}" {% if esta_elegida %}selected{% endif %}>{{ opcion.etiqueta }}</option>
+                            {% endfor %}
+                        </select>
+
+                    {% elif campo.tipo == "numero" or campo.tipo == "entero" %}
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="{{ campo.nombre }}"
+                            name="{{ campo.nombre }}"
+                            value="{{ valor if valor is not none else '' }}"
+                            step="{% if campo.tipo == 'entero' %}1{% else %}0.01{% endif %}"
+                            {% if campo.minimo is defined %}min="{{ campo.minimo }}"{% endif %}
+                            {% if campo.maximo is defined %}max="{{ campo.maximo }}"{% endif %}
+                            {% if campo.obligatorio %}required{% endif %}>
+
+                    {% elif campo.tipo == "fechahora" %}
+                        <input
+                            type="datetime-local"
+                            class="form-control"
+                            id="{{ campo.nombre }}"
+                            name="{{ campo.nombre }}"
+                            value="{{ valor or '' }}"
+                            {% if campo.obligatorio %}required{% endif %}>
+
+                    {% elif campo.tipo == "fecha" %}
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="{{ campo.nombre }}"
+                            name="{{ campo.nombre }}"
+                            value="{{ valor or '' }}"
+                            {% if campo.obligatorio %}required{% endif %}>
+
+                    {% else %}
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="{{ campo.nombre }}"
+                            name="{{ campo.nombre }}"
+                            value="{{ valor or '' }}"
+                            {% if campo.max_largo %}maxlength="{{ campo.max_largo }}"{% endif %}
+                            {% if campo.obligatorio %}required{% endif %}>
+                    {% endif %}
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="abm-botones-formulario">
+            <button type="submit" class="btn abm-boton-principal">Guardar</button>
+            <a href="{{ ruta }}" class="btn btn-outline-light">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}

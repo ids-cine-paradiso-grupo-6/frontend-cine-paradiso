@@ -1,0 +1,112 @@
+{% extends "admin/base_admin.html" %}
+
+{% block head %}
+    <link href="{{ url_for('static', filename='css/admin/dashboard.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block contenido %}
+    {% include "admin/mensajes.html" %}
+
+    {% if hay_datos %}
+        <p class="dash-periodo">{{ periodo }}</p>
+
+        <section class="row g-3 mb-3">
+            {% for tarjeta in tarjetas %}
+                <div class="col-6 col-xl-3">
+                    <article class="admin-card dash-tarjeta">
+                        <p class="dash-tarjeta-titulo">{{ tarjeta.titulo }}</p>
+                        <p class="dash-tarjeta-valor">{{ tarjeta.valor }}</p>
+                        {% if tarjeta.detalle %}
+                            <p class="dash-tarjeta-detalle">{{ tarjeta.detalle }}</p>
+                        {% endif %}
+                    </article>
+                </div>
+            {% endfor %}
+        </section>
+
+        <section class="admin-card mb-3">
+            <div class="dash-bloque-encabezado">
+                <div>
+                    <p class="admin-eyebrow">Rendimiento</p>
+                    <h2 class="dash-bloque-titulo">Ventas por día</h2>
+                </div>
+                <div class="text-end">
+                    <strong class="dash-total">{{ total_ventas }}</strong>
+                    <span class="dash-total-etiqueta">Total</span>
+                </div>
+            </div>
+            <div id="grafico-ventas"></div>
+        </section>
+
+        <div class="row g-3 mb-3">
+            <div class="col-lg-6">
+                <section class="admin-card h-100">
+                    <p class="admin-eyebrow">Ventas</p>
+                    <h2 class="dash-bloque-titulo">Por género</h2>
+                    <div id="grafico-generos"></div>
+
+                    <ul class="dash-leyenda">
+                        {% for genero in generos %}
+                            <li>
+                                <span class="dash-punto" style="background: {{ genero.color }}"></span>
+                                <span>{{ genero.nombre }}</span>
+                                <strong>{{ genero.porcentaje }}%</strong>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            </div>
+
+            <div class="col-lg-6">
+                <section class="admin-card h-100">
+                    <p class="admin-eyebrow">Horarios</p>
+                    <h2 class="dash-bloque-titulo">Franjas más vendidas</h2>
+                    <div id="grafico-franjas"></div>
+                </section>
+            </div>
+        </div>
+
+        <section class="admin-card">
+            <div class="dash-bloque-encabezado">
+                <div>
+                    <p class="admin-eyebrow">Top cartelera</p>
+                    <h2 class="dash-bloque-titulo">Películas con mejor rendimiento</h2>
+                </div>
+                <a
+                    href="{{ url_for('peliculas.listar_peliculas') }}"
+                    class="dash-ver-todas">Ver todas →</a>
+            </div>
+
+            <ol class="dash-top">
+                {% for pelicula in top_cartelera %}
+                    <li>
+                        <span class="dash-top-posicion">{{ pelicula.posicion }}</span>
+                        <div class="dash-top-textos">
+                            <strong>{{ pelicula.titulo }}</strong>
+                            <span>{{ pelicula.detalle }}</span>
+                        </div>
+                        <div class="text-end">
+                            <strong>{{ pelicula.ocupacion }}</strong>
+                            <span class="dash-total-etiqueta">Ocupación</span>
+                        </div>
+                    </li>
+                {% else %}
+                    <li class="dash-sin-datos">Todavía no hay ventas en el período.</li>
+                {% endfor %}
+            </ol>
+        </section>
+
+        <script id="datos-dashboard" type="application/json">{{ datos_graficos | tojson }}</script>
+    {% else %}
+        <div class="admin-card admin-vacio">
+            <p class="mb-0">No se pudieron cargar las estadísticas. Probá de nuevo en unos minutos.</p>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+    {% if hay_datos %}
+        <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1"></script>
+        <script src="{{ url_for('static', filename='js/admin/dashboard.js') }}"></script>
+    {% endif %}
+{% endblock %}
