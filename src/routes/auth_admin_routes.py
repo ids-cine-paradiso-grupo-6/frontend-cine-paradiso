@@ -1,6 +1,6 @@
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 
-from src.services.auth_service import cerrar_sesion, iniciar_sesion_admin
+from src.services.auth_admin_service import cerrar_sesion, iniciar_sesion_admin
 from src.utils import sacar_iniciales, sacar_mensaje
 
 auth_bp = Blueprint("auth", __name__)
