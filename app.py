@@ -237,7 +237,136 @@ def funcion(id):
 
 @app.route("/servicios")
 def servicios():
-    return render_template("base.html")
+    funcion_data = {
+        "pelicula": "La noche del cazador",
+        "fecha_texto": "Jueves, 18 de septiembre",
+        "hora_texto": "20:45 hs",
+        "duracion_texto": "1h33m",
+        "local": "Palermo",
+        "sala": "Sala 3"
+    }
+
+    butacas = ["D4", "D5"]
+    entradas_total = f"{len(butacas) * 7500:,}".replace(",", ".")
+
+    servicios_data = [
+        {
+            "id": 1,
+            "nombre": "Combo Pochoclo Grande + 2 Gaseosas",
+            "descripcion": "Balde gigante de pochoclo y dos vasos de 500ml",
+            "precio": 10000,
+            "precio_fmt": "10.000",
+            "tipo": "combos",
+            "disponible": True
+        },
+        {
+            "id": 2,
+            "nombre": "Combo Pochoclo Mediano + Gaseosa",
+            "descripcion": "Pochoclo mediano y un vaso de gaseosa de 350ml",
+            "precio": 7500,
+            "precio_fmt": "7.500",
+            "tipo": "combos",
+            "disponible": True
+        },
+        {
+            "id": 3,
+            "nombre": "Combo Nachos + 2 Gaseosas",
+            "descripcion": "Porción grande de nachos con dip de queso y dos gaseosas",
+            "precio": 9000,
+            "precio_fmt": "9.000",
+            "tipo": "combos",
+            "disponible": True
+        },
+        {
+            "id": 4,
+            "nombre": "Nachos con Queso",
+            "descripcion": "Porción de nachos crujientes con dip de queso cheddar caliente",
+            "precio": 8000,
+            "precio_fmt": "8.000",
+            "tipo": "snacks",
+            "disponible": True
+        },
+        {
+            "id": 5,
+            "nombre": "Pochoclo Grande",
+            "descripcion": "Balde gigante de pochoclo salado o dulce",
+            "precio": 6000,
+            "precio_fmt": "6.000",
+            "tipo": "snacks",
+            "disponible": True
+        },
+        {
+            "id": 6,
+            "nombre": "Pancho con Papas",
+            "descripcion": "Pancho clásico con mostaza y kétchup acompañado de papas fritas",
+            "precio": 5500,
+            "precio_fmt": "5.500",
+            "tipo": "snacks",
+            "disponible": True
+        },
+        {
+            "id": 7,
+            "nombre": "Agua Mineral 500ml",
+            "descripcion": "Botella de agua mineral sin gas",
+            "precio": 1500,
+            "precio_fmt": "1.500",
+            "tipo": "bebidas",
+            "disponible": True
+        },
+        {
+            "id": 8,
+            "nombre": "Gaseosa 500ml",
+            "descripcion": "Vaso de gaseosa a elección: Coca-Cola, Sprite o Fanta",
+            "precio": 2000,
+            "precio_fmt": "2.000",
+            "tipo": "bebidas",
+            "disponible": True
+        },
+        {
+            "id": 9,
+            "nombre": "Cerveza Artesanal",
+            "descripcion": "Pinta de cerveza artesanal IPA o Golden de tirada",
+            "precio": 4500,
+            "precio_fmt": "4.500",
+            "tipo": "bebidas",
+            "disponible": True
+        },
+        {
+            "id": 10,
+            "nombre": "Estacionamiento por Función",
+            "descripcion": "Estacionamiento cubierto exclusivo dentro del complejo durante la función",
+            "precio": 2000,
+            "precio_fmt": "2.000",
+            "tipo": "estacionamiento",
+            "disponible": True
+        },
+        {
+            "id": 11,
+            "nombre": "Acceso VIP Sala Lounge",
+            "descripcion": "Acceso a la sala de espera preferencial con bebidas de cortesía",
+            "precio": 15000,
+            "precio_fmt": "15.000",
+            "tipo": "vip",
+            "disponible": True
+        },
+        {
+            "id": 12,
+            "nombre": "Butaca VIP Reclinable",
+            "descripcion": "Upgrade a butaca reclinable premium con mayor espacio y apoyabrazos doble",
+            "precio": 5000,
+            "precio_fmt": "5.000",
+            "tipo": "vip",
+            "disponible": True
+        }
+    ]
+
+    return render_template(
+        "servicios.html",
+        funcion=funcion_data,
+        butacas=butacas,
+        entradas_total=entradas_total,
+        servicios=servicios_data
+    )
     
 if __name__ == "__main__":
     app.run("127.0.0.1", port=8080, debug=True)
