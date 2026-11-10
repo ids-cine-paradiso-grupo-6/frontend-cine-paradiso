@@ -1,11 +1,10 @@
 from flask import Blueprint
-
 from src.abm import registrar_rutas
-from src.services.servicios_service import obtener_servicios, crear_servicio, modificar_servicio, eliminar_servicio
 from src.utils import celda_estado
-from src.validators.servicios_validator import validar_servicio_form
+from src.services.servicios_admin_service import obtener_servicios, crear_servicio, modificar_servicio, eliminar_servicio
+from src.validators.servicios_admin_validator import validar_servicio_form
 
-servicios_bp = Blueprint("servicios", __name__)
+servicios_admin_bp = Blueprint("servicios_admin", __name__)
 
 TIPOS = [
     {"valor": "comida", "etiqueta": "Comida"},
@@ -27,7 +26,6 @@ def nombre_del_tipo(valor):
     for tipo in TIPOS:
         if tipo["valor"] == valor:
             return tipo["etiqueta"]
-
     return valor
 
 def armar_campos(token):
@@ -44,7 +42,6 @@ def armar_celdas(servicio):
 def valores_desde_form(form):
     valores = form.to_dict()
     valores["disponible"] = "disponible" in form
-
     return valores
 
 CONFIG = {
@@ -75,4 +72,4 @@ CONFIG = {
     "valores_desde_form": valores_desde_form,
 }
 
-registrar_rutas(servicios_bp, CONFIG)
+registrar_rutas(servicios_admin_bp, CONFIG)
