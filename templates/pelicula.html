@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pelicula.titulo }} - Cine Paradiso{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pelicula.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="pagina-pelicula">
+
+    <!-- Volver a cartelera -->
+    <a href="{{ url_for('cartelera') }}" class="volver">
+        <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="volver-icono">
+        <span>Volver a cartelera</span>
+    </a>
+
+    <div class="detalle-layout">
+
+        <!-- Información de la película -->
+        <section class="pelicula-columna">
+            <h1 class="pelicula-titulo">{{ pelicula.titulo }}</h1>
+
+            <!-- Póster -->
+            <div class="poster-contenedor">
+                <img src="{{ pelicula.poster_url }}" alt="{{ pelicula.titulo }}" class="poster-img">
+            </div>
+
+            <!-- Etiquetas -->
+            <div class="pelicula-tags">
+                <span class="tag-clasificacion">
+                    <img src="{{ url_for('static', filename='img/pelicula.svg') }}" alt="" class="tag-icono">
+                    <span>{{ pelicula.clasificacion }}</span>
+                </span>
+            </div>
+
+            <!-- Sinopsis -->
+            <p class="pelicula-sinopsis">{{ pelicula.sinopsis }}</p>
+
+            <!-- Datos técnicos: Duración, Clasificación y Fecha de estreno -->
+            <dl class="pelicula-datos">
+                <div class="dato-fila">
+                    <dt class="dato-nombre">DURACIÓN</dt>
+                    <dd class="dato-valor">{{ pelicula.duracion_min }} min</dd>
+                </div>
+
+                <div class="dato-fila">
+                    <dt class="dato-nombre">CLASIFICACIÓN</dt>
+                    <dd class="dato-valor">{{ pelicula.clasificacion }}</dd>
+                </div>
+
+                <div class="dato-fila">
+                    <dt class="dato-nombre">FECHA DE ESTRENO</dt>
+                    <dd class="dato-valor">{{ pelicula.fecha_estreno }}</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Horarios y funciones -->
+        <section class="horarios-columna">
+            <h2 class="horarios-titulo">HORARIOS</h2>
+
+            <!-- Listado de locales y sus funciones-->
+            <div class="locales-contenedor">
+                {% for local in locales %}
+                <article class="local-card">
+                    <div class="local-cabecera">
+                        <img src="{{ url_for('static', filename='img/pin.svg') }}" alt="" class="local-icono">
+                        <div class="local-titulos">
+                            <h3 class="local-nombre">{{ local.nombre }}</h3>
+                            <p class="local-direccion">{{ local.direccion }}</p>
+                        </div>
+                    </div>
+
+                    <div class="salas-lista">
+                        {% for sala in local.salas %}
+                        <div class="sala-item">
+                            <div class="sala-encabezado">
+                                <span class="sala-nombre">{{ sala.nombre }}</span>
+                            </div>
+
+                            <div class="funciones-horarios">
+                                {% for f in sala.funciones %}
+                                <a href="{{ url_for('funcion', id=f.id) }}" class="horario-pill"
+                                    title="Elegir butacas - Precio: ${{ f.precio }}">
+                                    <span class="horario-fecha">{{ f.fecha }}</span>
+                                    <span class="horario-hora">{{ f.hora }}</span>
+                                </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+    </div>
+
+</main>
+{% endblock %}
