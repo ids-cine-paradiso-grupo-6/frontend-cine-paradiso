@@ -1,13 +1,15 @@
 from flask import Flask, render_template, request, redirect, url_for
 
 from src.constants import SECRET_KEY
-from src.routes.auth_routes import auth_bp
+from src.routes.auth_admin_routes import auth_admin_bp
+from src.routes.auth_cliente_routes import auth_cliente_bp
 from src.routes.escaner_routes import escaner_bp
 from src.routes.estadisticas_routes import estadisticas_bp
 from src.routes.funciones_routes import funciones_bp
 from src.routes.locales_salas_routes import locales_salas_bp
 from src.routes.peliculas_routes import peliculas_bp
-from src.routes.servicios_routes import servicios_bp
+from src.routes.servicios_admin_routes import servicios_admin_bp
+from src.routes.usuarios_cliente_routes import usuarios_cliente_bp
 from src.utils import sacar_iniciales
 
 app = Flask(__name__)
@@ -16,12 +18,14 @@ if not SECRET_KEY:
     raise RuntimeError("Falta SECRET_KEY. Copiá .env.example a .env y completá el valor (init.sh lo hace).")
 app.secret_key = SECRET_KEY
 
-app.register_blueprint(auth_bp)
+app.register_blueprint(auth_admin_bp)
+app.register_blueprint(auth_cliente_bp)
 app.register_blueprint(estadisticas_bp)
 app.register_blueprint(peliculas_bp)
 app.register_blueprint(funciones_bp)
 app.register_blueprint(locales_salas_bp)
-app.register_blueprint(servicios_bp)
+app.register_blueprint(servicios_admin_bp)
+app.register_blueprint(usuarios_cliente_bp)
 app.register_blueprint(escaner_bp)
 
 @app.route("/")
