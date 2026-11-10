@@ -10,6 +10,9 @@
         <img src="{{ pelicula.poster_url }}" alt="Póster de {{ pelicula.titulo }}" class="pelicula-poster"
             onerror="this.remove()">
         {% endif %}
+        <!-- boton invisible arriba del poster, abre el popup con la info -->
+        <button type="button" class="abrir-popup-poster" data-popup="popup-pelicula-{{ pelicula.id }}"
+            aria-label="Ver información de {{ pelicula.titulo }}"></button>
         <button class="play-trailer-btn">
             <img src="{{ url_for('static', filename='img/play_arrow.svg') }}" alt="Play" class="icono-svg icono-blanco">
         </button>
@@ -18,7 +21,9 @@
         <div class="pelicula-datos-principal">
             <span class="pelicula-nro">{{ pelicula.numero }}</span>
             <div>
-                <h3>{{ pelicula.titulo }}</h3>
+                <h3>
+                    <button type="button" class="abrir-popup-titulo" data-popup="popup-pelicula-{{ pelicula.id }}">{{ pelicula.titulo }}</button>
+                </h3>
                 <p class="genero">{{ pelicula.detalle }}</p>
             </div>
         </div>
@@ -30,4 +35,5 @@
             {% endfor %}
         </div>
     </div>
+    {% include "pelicula_popup.html" %}
 </article>

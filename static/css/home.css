@@ -365,6 +365,145 @@
     z-index: 1;
 }
 
+/* --- POPUP INFO PELICULA --- */
+/*boton invisible que tapa el poster asi clickeando la imagen se abre el popup*/
+.abrir-popup-poster {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+}
+
+.abrir-popup-titulo {
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.abrir-popup-titulo:hover {
+    color: var(--rojo);
+}
+
+/*le piso el ancho de 400px que tiene el dialog del login*/
+.popup-pelicula {
+    width: 820px;
+    max-width: 92vw;
+    max-height: 90vh;
+    padding: 0;
+    overflow-y: auto;
+}
+
+.popup-pelicula-cuerpo {
+    display: flex;
+}
+
+.popup-pelicula-poster {
+    position: relative;
+    flex: 0 0 300px;
+    min-height: 450px;
+    background-color: #222222;
+}
+
+.popup-pelicula-info {
+    flex: 1;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.popup-pelicula-titulo {
+    color: var(--blanco);
+    font-size: 28px;
+    margin: 0;
+}
+
+.popup-pelicula-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.popup-dato {
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blanco);
+}
+
+.popup-genero {
+    border-radius: 20px;
+    color: var(--texto);
+}
+
+.popup-pelicula-sinopsis {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.popup-dia {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.popup-dia-titulo {
+    color: var(--blanco);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.popup-funciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+}
+
+.popup-funcion {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    background-color: #1a1a1a;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    color: var(--texto);
+    font-size: 11px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.popup-funcion strong {
+    color: var(--blanco);
+    font-size: 16px;
+}
+
+.popup-funcion:hover {
+    border-color: var(--rojo);
+    background-color: rgba(229, 9, 20, 0.15);
+}
+
+/*en el celu pongo el poster arriba y la info abajo*/
+@media (max-width: 700px) {
+    .popup-pelicula-cuerpo {
+        flex-direction: column;
+    }
+
+    .popup-pelicula-poster {
+        flex-basis: auto;
+        min-height: 260px;
+    }
+
+    .popup-pelicula-info {
+        padding: 20px;
+    }
+}
+
 /* Clase para ocultar elementos */
 .user-menu-oculto {
     display: none;
