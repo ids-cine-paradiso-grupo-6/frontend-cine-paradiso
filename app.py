@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for
 
-from src.constants import SECRET_KEY
+from src.cartelera import armar_cartelera, armar_dias, armar_generos
+from src.constants import CANTIDAD_DIAS_CARTELERA, SECRET_KEY
 from src.routes.auth_admin_routes import auth_admin_bp
 from src.routes.auth_cliente_routes import auth_cliente_bp
 from src.routes.escaner_routes import escaner_bp
@@ -10,7 +11,9 @@ from src.routes.locales_salas_routes import locales_salas_bp
 from src.routes.peliculas_routes import peliculas_bp
 from src.routes.servicios_admin_routes import servicios_admin_bp
 from src.routes.usuarios_cliente_routes import usuarios_cliente_bp
-from src.utils import sacar_iniciales
+from src.services.funciones_service import obtener_funciones
+from src.services.peliculas_service import obtener_peliculas
+from src.utils import sacar_iniciales, sacar_mensaje
 
 app = Flask(__name__)
 
