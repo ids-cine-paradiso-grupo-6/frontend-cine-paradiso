@@ -4,13 +4,15 @@ from flask import Flask, render_template, request, redirect, url_for
 
 from src.cartelera import armar_cartelera, armar_dias, armar_generos
 from src.constants import CANTIDAD_DIAS_CARTELERA, SECRET_KEY
-from src.routes.auth_routes import auth_bp
+from src.routes.auth_admin_routes import auth_admin_bp
+from src.routes.auth_cliente_routes import auth_cliente_bp
 from src.routes.escaner_routes import escaner_bp
 from src.routes.estadisticas_routes import estadisticas_bp
 from src.routes.funciones_routes import funciones_bp
 from src.routes.locales_salas_routes import locales_salas_bp
 from src.routes.peliculas_routes import peliculas_bp
-from src.routes.servicios_routes import servicios_bp
+from src.routes.servicios_admin_routes import servicios_admin_bp
+from src.routes.usuarios_cliente_routes import usuarios_cliente_bp
 from src.services.funciones_service import obtener_funciones
 from src.services.peliculas_service import obtener_peliculas
 from src.utils import sacar_iniciales, sacar_mensaje
@@ -21,12 +23,14 @@ if not SECRET_KEY:
     raise RuntimeError("Falta SECRET_KEY. Copiá .env.example a .env y completá el valor (init.sh lo hace).")
 app.secret_key = SECRET_KEY
 
-app.register_blueprint(auth_bp)
+app.register_blueprint(auth_admin_bp)
+app.register_blueprint(auth_cliente_bp)
 app.register_blueprint(estadisticas_bp)
 app.register_blueprint(peliculas_bp)
 app.register_blueprint(funciones_bp)
 app.register_blueprint(locales_salas_bp)
-app.register_blueprint(servicios_bp)
+app.register_blueprint(servicios_admin_bp)
+app.register_blueprint(usuarios_cliente_bp)
 app.register_blueprint(escaner_bp)
 
 def mostrar_cartelera(tab):
@@ -234,21 +238,6 @@ def funcion(id):
 @app.route("/servicios")
 def servicios():
     return render_template("base.html")
-
-@app.route("/perfil")
-def perfil():
-    #datos de prueba hasta que este el back
-    usuario = {"nombre_completo": "Emilio Monard", "email": "emilioelpro2005@gmail.com"}
-    entradas = [
-        {"pelicula": "La noche del cazador", "fecha": "Jue 18 sep", "hora": "20:45", "sucursal": "Palermo", "butacas": "D4 · D5"},
-    ]
-    vistas = [
-        {"titulo": "Metrópolis", "generos": "Ciencia ficción"},
-        {"titulo": "Cinema Paradiso", "generos": "Drama · Romance"},
-        {"titulo": "Luces de la ciudad", "generos": "Comedia · Romance"},
-    ]
-    iniciales = sacar_iniciales(usuario["nombre_completo"])
-    return render_template("perfil.html", usuario=usuario, iniciales=iniciales, entradas=entradas, vistas=vistas)
-
+    
 if __name__ == "__main__":
     app.run("127.0.0.1", port=8080, debug=True)

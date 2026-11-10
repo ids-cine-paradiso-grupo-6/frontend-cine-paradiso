@@ -1,11 +1,10 @@
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
-
-from src.services.auth_service import cerrar_sesion, iniciar_sesion_admin
+from src.services.auth_admin_service import cerrar_sesion, iniciar_sesion_admin
 from src.utils import sacar_iniciales, sacar_mensaje
 
-auth_bp = Blueprint("auth", __name__)
+auth_admin_bp = Blueprint("auth_admin", __name__)
 
-@auth_bp.route("/admin/login", methods=["GET", "POST"])
+@auth_admin_bp.route("/admin/login", methods=["GET", "POST"])
 def login():
     if session.get("token"):
         return redirect(url_for("estadisticas.dashboard"))
@@ -34,7 +33,7 @@ def login():
 
     return redirect(url_for("estadisticas.dashboard"))
 
-@auth_bp.route("/admin/logout", methods=["POST"])
+@auth_admin_bp.route("/admin/logout", methods=["POST"])
 def logout():
     token = session.get("token")
 
