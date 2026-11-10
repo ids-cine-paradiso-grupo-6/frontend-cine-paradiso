@@ -63,6 +63,24 @@ document.querySelectorAll(".tab-home").forEach((tab) => {
         document.getElementById(targetId).classList.add("activo");
     });
 });
+
+// popup de info de la peli: los datos ya vienen en el html, aca solo lo abro y lo cierro
+document.querySelectorAll("[data-popup]").forEach((boton) => {
+    boton.addEventListener("click", () => document.getElementById(boton.dataset.popup).showModal());
+});
+
+document.querySelectorAll(".cerrar-popup").forEach((boton) => {
+    boton.addEventListener("click", () => boton.closest("dialog").close());
+});
+
+// si clickean afuera del popup (en el fondo oscuro) lo cierro
+document.querySelectorAll(".popup-pelicula").forEach((popup) => {
+    popup.addEventListener("click", (e) => {
+        if (e.target === popup) {
+            popup.close();
+        }
+    });
+});
 document.querySelectorAll(".formulario").forEach((form) => {
     if (form.id !== "form-login") {
         form.addEventListener("submit", (e) => e.preventDefault());
