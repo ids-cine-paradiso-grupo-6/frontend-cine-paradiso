@@ -66,3 +66,42 @@ def confirmar(token):
     else:
         flash("Cuenta confirmada correctamente. ¡Ya podés iniciar sesión!", "success")
     return redirect(url_for("auth_cliente.login"))
+
+@auth_cliente_bp.route("/recuperar-clave", methods=["GET", "POST"])
+def recuperar():
+    if request.method == "GET":
+        return render_template("recuperar_clave.html")
+
+    email = request.form.get("email", "").strip()
+    if not email:
+        flash("Ingresá tu correo electrónico.", "danger")
+        return render_template("recuperar_clave.html"), 400
+
+    resultado, status = solicitar_recuperacion(email)
+    
+    flash("Si el correo está registrado, te enviamos un enlace para restablecer tu contraseña.", "info")
+    return redirect(url_for("auth_cliente.login"))
+
+@auth_cliente_bp.route("/restablecer-clave/<token>", methods=["GET", "POST"])
+def restablecer(token):
+    if request.method == "GET":
+        return render_template("restablecer_clave.html", token=token)
+
+    nueva_clave = request.form.get("clave", "")
+    clave_confirmar = request.form.get("clave_confirmar", "")
+
+    if not nueva_clave or len(nueva_clave) < 6:
+        flash("La contraseña debe tener al menos 6 caracteres.", "danger")
+        return render_template("restablecer_clave.html", token=token), 400
+
+    if nueva_clave != clave_confirmar:
+        flash("Las contraseñas no coinciden.", "danger")
+        return render_template("restablecer_clave.html", token=token), 400
+
+    resultado, status = restablecer_clave(token, nueva_clave)
+    if status >= 400:
+        flash(sacar_mensaje(resultado, status), "danger")
+        return render_template("restablecer_clave.html", token=token), status
+
+    flash("Tu contraseña se cambió con éxito. Iniciá sesión con tu nueva clave.", "success")
+    return redirect(url_for("auth_cliente.login"))
