@@ -88,7 +88,7 @@
     font-weight: 700;
 }
 
-/*Layout de Sala y Resumen*/
+/*Layout de sala y resumen*/
 .compra {
     display: grid;
     grid-template-columns: 1fr 360px;
@@ -361,7 +361,7 @@
     list-style: none;
 }
 
-/*Precios*/
+/*Precios totales*/
 .resumen-precios {
     display: flex;
     flex-direction: column;
@@ -431,7 +431,7 @@
     text-align: center;
 }
 
-/*Responsivo*/
+/*Diseño Responsivo*/
 @media (max-width: 960px) {
     .compra {
         grid-template-columns: 1fr;
