@@ -1,0 +1,33 @@
+{# tarjeta de una peli, se incluye adentro del for de index.html asi que usa la variable pelicula del for #}
+<article class="pelicula-card-figma">
+    <div class="pelicula-imagen-container">
+        {% if pelicula.clasificacion %}
+        <span class="badge-edad {{ 'atp' if pelicula.es_atp }}">{{ pelicula.clasificacion }}</span>
+        {% endif %}
+        <!-- el placeholder queda abajo del poster, si el poster no carga lo saco y se ve este -->
+        <div class="imagen-placeholder-falsa img-proximo"></div>
+        {% if pelicula.poster_url %}
+        <img src="{{ pelicula.poster_url }}" alt="Póster de {{ pelicula.titulo }}" class="pelicula-poster"
+            onerror="this.remove()">
+        {% endif %}
+        <button class="play-trailer-btn">
+            <img src="{{ url_for('static', filename='img/play_arrow.svg') }}" alt="Play" class="icono-svg icono-blanco">
+        </button>
+    </div>
+    <div class="pelicula-footer-info">
+        <div class="pelicula-datos-principal">
+            <span class="pelicula-nro">{{ pelicula.numero }}</span>
+            <div>
+                <h3>{{ pelicula.titulo }}</h3>
+                <p class="genero">{{ pelicula.detalle }}</p>
+            </div>
+        </div>
+        <div class="pelicula-horarios">
+            {% for horario in pelicula.horarios %}
+            <a href="{{ url_for('funcion', id=horario.id) }}" class="horario-pill">{{ horario.hora }}</a>
+            {% else %}
+            <span class="sin-horarios">Sin funciones este día</span>
+            {% endfor %}
+        </div>
+    </div>
+</article>

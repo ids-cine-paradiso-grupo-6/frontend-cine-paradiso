@@ -1,6 +1,9 @@
+from datetime import date, timedelta
+
 from flask import Flask, render_template, request, redirect, url_for
 
-from src.constants import SECRET_KEY
+from src.cartelera import armar_cartelera, armar_dias, armar_generos
+from src.constants import CANTIDAD_DIAS_CARTELERA, SECRET_KEY
 from src.routes.auth_routes import auth_bp
 from src.routes.escaner_routes import escaner_bp
 from src.routes.estadisticas_routes import estadisticas_bp
@@ -8,7 +11,9 @@ from src.routes.funciones_routes import funciones_bp
 from src.routes.locales_salas_routes import locales_salas_bp
 from src.routes.peliculas_routes import peliculas_bp
 from src.routes.servicios_routes import servicios_bp
-from src.utils import sacar_iniciales
+from src.services.funciones_service import obtener_funciones
+from src.services.peliculas_service import obtener_peliculas
+from src.utils import sacar_iniciales, sacar_mensaje
 
 app = Flask(__name__)
 
@@ -24,13 +29,40 @@ app.register_blueprint(locales_salas_bp)
 app.register_blueprint(servicios_bp)
 app.register_blueprint(escaner_bp)
 
+def mostrar_cartelera(tab):
+    # dia es cuantos dias despues de hoy (0 hoy, 1 mañana...), si viene cualquier cosa uso hoy
+    dia = request.args.get("dia", 0, type=int)
+    if dia < 0 or dia >= CANTIDAD_DIAS_CARTELERA:
+        dia = 0
+    fecha = date.today() + timedelta(days=dia)
+
+    genero = request.args.get("genero", "")
+
+    # los GET de peliculas y funciones son publicos, no hace falta token
+    peliculas, status = obtener_peliculas(None)
+    if status >= 400:
+        return render_template("index.html", tab=tab, error=sacar_mensaje(peliculas, status),
+                               dias=armar_dias(dia), generos=[], genero=genero,
+                               en_cartel=[], proximas=[])
+
+    # si fallan las funciones igual muestro las pelis, sin horarios
+    funciones, status = obtener_funciones(None)
+    if status >= 400:
+        funciones = []
+
+    en_cartel, proximas = armar_cartelera(peliculas, funciones, fecha, genero)
+
+    return render_template("index.html", tab=tab, error=None, dias=armar_dias(dia),
+                           generos=armar_generos(peliculas), genero=genero,
+                           en_cartel=en_cartel, proximas=proximas)
+
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return mostrar_cartelera("cartelera")
 
 @app.route("/cartelera")
 def cartelera():
-    return render_template("index.html")
+    return mostrar_cartelera("cartelera")
 
 @app.route("/pelicula/<int:id>")
 def pelicula(id):
@@ -158,7 +190,7 @@ def pelicula(id):
 
 @app.route("/proximamente")
 def proximamente():
-    return render_template("base.html")
+    return mostrar_cartelera("proximos")
 
 @app.route("/experiencias")
 def experiencias():
