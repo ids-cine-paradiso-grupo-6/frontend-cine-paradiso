@@ -2,6 +2,7 @@ from datetime import date, datetime, timedelta
 
 from src import fechas
 from src.constants import CANTIDAD_DIAS_CARTELERA, DIAS_CORTOS, MESES_CORTOS
+from src.utils import a_numero, formatear_numero
 
 # armo los 7 dias del calendario: el 0 es hoy, el 1 mañana y asi
 def armar_dias(dia_elegido):
@@ -61,6 +62,10 @@ def armar_detalle(pelicula):
 
     return " • ".join(partes)
 
+def texto_dia(dia):
+    nombre = fechas.DIAS_DE_LA_SEMANA[dia.weekday()].capitalize()
+    return f"{nombre} {dia.day} de {fechas.MESES[dia.month - 1]}"
+
 # las funciones de la peli que todavia no pasaron y entran en el calendario, ordenadas
 def armar_funciones_pelicula(funciones, pelicula_id):
     ahora = datetime.now()
@@ -79,6 +84,9 @@ def armar_funciones_pelicula(funciones, pelicula_id):
             "id": funcion.get("id"),
             "fecha_hora": fecha_hora,
             "hora": fecha_hora.strftime("%H:%M"),
+            "lugar": f"{funcion.get('local_nombre', '')} · {funcion.get('sala_nombre', '')}",
+            "idioma": funcion.get("idioma", ""),
+            "precio": formatear_numero(a_numero(funcion.get("precio"))),
         })
 
     resultado.sort(key=lambda funcion: funcion["fecha_hora"])
@@ -93,6 +101,20 @@ def armar_horarios(funciones_pelicula, fecha):
 
     return horarios
 
+# para el popup agrupo las funciones por dia, ya vienen ordenadas
+def armar_funciones_por_dia(funciones_pelicula):
+    grupos = []
+
+    for funcion in funciones_pelicula:
+        dia = funcion["fecha_hora"].date()
+
+        if not grupos or grupos[-1]["dia"] != dia:
+            grupos.append({"dia": dia, "titulo": texto_dia(dia), "funciones": []})
+
+        grupos[-1]["funciones"].append(funcion)
+
+    return grupos
+
 def armar_tarjeta(pelicula, funciones, fecha):
     clasificacion = pelicula.get("clasificacion") or ""
     funciones_pelicula = armar_funciones_pelicula(funciones, pelicula.get("id"))
@@ -100,11 +122,16 @@ def armar_tarjeta(pelicula, funciones, fecha):
     return {
         "id": pelicula.get("id"),
         "titulo": pelicula.get("titulo"),
+        "sinopsis": pelicula.get("sinopsis") or "",
         "poster_url": pelicula.get("poster_url"),
         "clasificacion": clasificacion,
         "es_atp": clasificacion.upper() == "ATP",
         "detalle": armar_detalle(pelicula),
+        "generos": nombres_generos(pelicula),
+        "duracion": armar_duracion(pelicula),
+        "estreno": fechas.para_mostrar_fecha(pelicula.get("fecha_estreno")),
         "horarios": armar_horarios(funciones_pelicula, fecha),
+        "funciones_por_dia": armar_funciones_por_dia(funciones_pelicula),
     }
 
 # separo en cartel y proximos estrenos y filtro por genero si eligieron uno
@@ -132,7 +159,7 @@ def armar_cartelera(peliculas, funciones, fecha, genero):
 
     return en_cartel, proximas
 
-# el numerito 01, 02... que va en cada tarjeta
+# el numerito 01, 02 que va en cada tarjeta
 def numerar(tarjetas):
     for i, tarjeta in enumerate(tarjetas, start=1):
         tarjeta["numero"] = f"{i:02d}"
