@@ -1,0 +1,467 @@
+/*Contenedor principal*/
+.pagina-funcion {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 32px 60px;
+}
+
+/*Volver a cartelera*/
+.volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 24px;
+    transition: color 0.2s;
+}
+
+.volver-icono {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0.8);
+    transition: filter 0.7s;
+}
+
+/*Encabezado de la pagina (titulo y pasos)*/
+.encabezado-compra {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.paso-texto {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dorado);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+}
+
+.encabezado-compra-titulo {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--blanco);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+/*Indicador de pasos*/
+.pasos {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pasos-item {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--borde);
+    background-color: var(--fondo);
+    color: var(--texto-apagado);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    user-select: none;
+}
+
+.pasos-item-completado {
+    background-color: var(--blanco);
+    border-color: var(--blanco);
+    color: var(--fondo);
+    font-weight: 700;
+}
+
+.pasos-item-actual {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+    color: var(--blanco);
+    font-weight: 700;
+}
+
+/*Layout de Sala y Resumen*/
+.compra {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    align-items: start;
+}
+
+/*Sala de cine*/
+.sala {
+    background-color: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 40px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*Pantalla*/
+.pantalla {
+    width: 80%;
+    max-width: 520px;
+    margin-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.pantalla-linea {
+    width: 100%;
+    height: 3px;
+    background: var(--blanco);
+    border-radius: 2px;
+}
+
+.pantalla-etiqueta {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    color: var(--texto-apagado);
+}
+
+/*Mapa de butacas*/
+.mapa-butacas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.fila {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fila-letra {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--texto-apagado);
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.fila-butacas {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+/*Butaca*/
+.butaca {
+    position: relative;
+    cursor: pointer;
+    display: inline-flex;
+}
+
+.butaca-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+/*Imagen de la butaca*/
+.butaca-img {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+/* Seleccionada pasa a color rojo */
+.butaca-input:checked~.butaca-img {
+    filter: brightness(0) saturate(100%) invert(13%) sepia(98%) saturate(6265%) hue-rotate(350deg) brightness(92%) contrast(105%);
+}
+
+.butaca-ocupada {
+    cursor: not-allowed;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Leyenda */
+.leyenda {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    padding: 20px 0 0;
+    margin: 0;
+    border-top: 1px solid var(--borde);
+    width: 100%;
+    justify-content: center;
+}
+
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--texto);
+}
+
+.leyenda-muestra {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+}
+
+.leyenda-muestra-disponible {
+    border: 1.5px solid var(--texto-apagado);
+    background: transparent;
+}
+
+.leyenda-muestra-seleccionada {
+    background: var(--rojo);
+    border: 1.5px solid var(--rojo);
+}
+
+.leyenda-muestra-ocupada {
+    background: var(--fondo);
+    border: 1.5px solid var(--borde);
+}
+
+/*Panel de resumen*/
+.resumen {
+    background-color: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: sticky;
+    top: 90px;
+}
+
+.resumen-etiqueta {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--dorado);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+}
+
+.resumen-titulo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--blanco);
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+/*Datos de la función*/
+.resumen-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borde);
+    margin-bottom: 18px;
+}
+
+.dato {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.dato-icono {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.dato-nombre {
+    font-size: 10px;
+    font-weight: 700;
+    color: #666;
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+}
+
+.dato-valor {
+    font-size: 13px;
+    color: var(--blanco);
+    font-weight: 500;
+}
+
+.dato-duracion {
+    color: var(--texto-apagado);
+    font-size: 12px;
+}
+
+.dato-sala {
+    color: var(--rojo);
+}
+
+/*Butacas seleccionadas*/
+.resumen-butacas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--borde);
+    margin-bottom: 18px;
+    gap: 12px;
+}
+
+.resumen-butacas-titulo {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--texto-apagado);
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+}
+
+.nro-posiciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    justify-content: flex-end;
+}
+
+.nro-posicion {
+    background-color: var(--blanco);
+    color: var(--fondo);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.nro-posicion-vacio {
+    color: var(--texto-apagado);
+    font-size: 12px;
+    font-style: italic;
+    list-style: none;
+}
+
+/*Precios*/
+.resumen-precios {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.resumen-linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--texto-apagado);
+}
+
+.resumen-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.resumen-total-etiqueta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blanco);
+    letter-spacing: 0.08em;
+}
+
+.resumen-total-precio {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--blanco);
+    letter-spacing: -0.02em;
+}
+
+/*Boton continuar*/
+.boton-continuar {
+    width: 100%;
+    background-color: var(--rojo);
+    color: var(--blanco);
+    border: none;
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+/*La flecha del SVG pasa a color blanco*/
+.boton-continuar-flecha {
+    width: 16px;
+    height: 16px;
+    transform: rotate(180deg);
+    filter: brightness(0) invert(1);
+}
+
+/*Texto de seguridad*/
+.resumen-seguridad {
+    font-size: 11px;
+    color: var(--texto-apagado);
+    text-align: center;
+}
+
+/*Responsivo*/
+@media (max-width: 960px) {
+    .compra {
+        grid-template-columns: 1fr;
+    }
+
+    .resumen {
+        position: static;
+    }
+
+    .fila-butacas {
+        gap: 4px;
+    }
+
+    .butaca-img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .pagina-funcion {
+        padding: 20px 16px 40px;
+    }
+
+    .encabezado-compra-titulo {
+        font-size: 26px;
+    }
+
+    .butaca-img {
+        width: 16px;
+        height: 16px;
+    }
+}

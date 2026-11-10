@@ -32,6 +32,130 @@ def home():
 def cartelera():
     return render_template("index.html")
 
+@app.route("/pelicula/<int:id>")
+def pelicula(id):
+    peliculas = {
+        1: {
+            "id": 1,
+            "imdb_id": "tt0048424",
+            "titulo": "La noche del cazador",
+            "sinopsis": "Un falso predicador y asesino en serie se casa con una viuda ingenua para apoderarse de un botín oculto por su difunto esposo, mientras persigue sin piedad a los dos pequeños hijos de la mujer, únicos que conocen el escondite.",
+            "duracion_min": 93,
+            "duracion_texto": "1h 33m",
+            "clasificacion": "Drama",
+            "poster_url": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80",
+            "fecha_estreno": "18 Septiembre, 2026",
+            "activa": True,
+        },
+        2: {
+            "id": 2,
+            "imdb_id": "tt0017136",
+            "titulo": "Metrópolis",
+            "sinopsis": "En una megalópolis futurista del siglo XXI dividida entre pensadores en la superficie y obreros en las profundidades, el hijo del líder de la ciudad se enamora de una activista que profetiza la llegada de un mediador.",
+            "duracion_min": 148,
+            "duracion_texto": "2h 28m",
+            "clasificacion": "Ciencia ficción",
+            "poster_url": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80",
+            "fecha_estreno": "10 Enero, 2026",
+            "activa": True,
+        },
+        3: {
+            "id": 3,
+            "imdb_id": "tt0095765",
+            "titulo": "Cinema Paradiso",
+            "sinopsis": "Un exitoso cineasta recuerda su infancia en un pequeño pueblo siciliano, donde descubrió la magia del cine de la mano del entrañable proyectorista local, una amistad que transformó su vida para siempre.",
+            "duracion_min": 124,
+            "duracion_texto": "2h 04m",
+            "clasificacion": "Drama",
+            "poster_url": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80",
+            "fecha_estreno": "17 Noviembre, 2026",
+            "activa": True,
+        },
+        4: {
+            "id": 4,
+            "imdb_id": "tt0021749",
+            "titulo": "Luces de la ciudad",
+            "sinopsis": "Un entrañable vagabundo se enamora de una joven florista ciega y entabla una amistad cómica con un millonario excéntrico, haciendo lo imposible para conseguir el dinero de la operación que le devolverá la vista.",
+            "duracion_min": 87,
+            "duracion_texto": "1h 27m",
+            "clasificacion": "Comedia",
+            "poster_url": "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=800&q=80",
+            "fecha_estreno": "30 Enero, 2026",
+            "activa": True,
+        }
+    }
+    locales_funciones = [
+        {
+            "id": 1,
+            "nombre": "Cine Paradiso Abasto",
+            "direccion": "Av. Corrientes 3247, CABA",
+            "salas": [
+                {
+                    "id": 4,
+                    "nombre": "Sala 1",
+                    "funciones": [
+                        {"id": 1, "fecha": "08/11", "hora": "16:00", "precio": "7.500"},
+                        {"id": 2, "fecha": "08/11", "hora": "18:30", "precio": "7.500"},
+                        {"id": 3, "fecha": "09/11", "hora": "21:00", "precio": "7.500"},
+                        {"id": 4, "fecha": "09/11", "hora": "23:30", "precio": "7.500"}
+                    ]
+                },
+                {
+                    "id": 5,
+                    "nombre": "Sala 2",
+                    "funciones": [
+                        {"id": 5, "fecha": "08/11", "hora": "17:15", "precio": "7.500"},
+                        {"id": 6, "fecha": "10/11", "hora": "20:00", "precio": "7.500"}
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "nombre": "Cine Paradiso Unicenter",
+            "direccion": "Parana 3745, San Isidro",
+            "salas": [
+                {
+                    "id": 1,
+                    "nombre": "Sala 1",
+                    "funciones": [
+                        {"id": 7, "fecha": "08/11", "hora": "15:45", "precio": "7.500"},
+                        {"id": 8, "fecha": "08/11", "hora": "18:15", "precio": "7.500"},
+                        {"id": 9, "fecha": "09/11", "hora": "20:45", "precio": "7.500"}
+                    ]
+                },
+                {
+                    "id": 2,
+                    "nombre": "Sala 2",
+                    "funciones": [
+                        {"id": 10, "fecha": "08/11", "hora": "19:00", "precio": "7.500"}
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "nombre": "Cine Paradiso Caballito",
+            "direccion": "Antezana 247, CABA",
+            "salas": [
+                {
+                    "id": 6,
+                    "nombre": "Sala 1",
+                    "funciones": [
+                        {"id": 11, "fecha": "08/11", "hora": "17:00", "precio": "7.500"},
+                        {"id": 12, "fecha": "09/11", "hora": "20:15", "precio": "7.500"}
+                    ]
+                }
+            ]
+        }
+    ]
+    pelicula = peliculas.get(id, peliculas[1])
+    return render_template(
+        "pelicula.html",
+        pelicula=pelicula,
+        locales=locales_funciones
+    )
+
 @app.route("/proximamente")
 def proximamente():
     return render_template("base.html")
@@ -50,7 +174,7 @@ def funcion(id):
         "duracion_texto": "1h33m",
         "local": "Palermo",
         "sala": "Sala 3",
-        "formato": "4K Restaurado · 2D"
+        "precio": 7500
     }
 
     letras = ["A", "B", "C", "D", "E", "F"]
@@ -65,12 +189,14 @@ def funcion(id):
             butacas.append({"codigo": cod, "ocupada": cod in ocupadas})
         filas.append({"letra": letra, "butacas": butacas})
 
+    total = f"{len(seleccionadas) * 7500:,}".replace(",", ".")
+
     return render_template(
         "funcion.html",
         funcion=funcion_data,
         filas=filas,
         seleccionadas=seleccionadas,
-        total="22.500"
+        total=total
     )
 
 @app.route("/servicios")

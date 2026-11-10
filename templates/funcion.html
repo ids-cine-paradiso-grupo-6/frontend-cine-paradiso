@@ -3,11 +3,11 @@
 {% block title %}Elegí tus butacas - Cine Paradiso{% endblock %}
 
 {% block head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/butacas.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/funcion.css') }}">
 {% endblock %}
 
 {% block content %}
-<main class="pagina-butacas">
+<main class="pagina-funcion">
 
     <!-- Volver a cartelera -->
     <a href="{{ url_for('cartelera') }}" class="volver">
@@ -33,6 +33,7 @@
     <!-- Cuerpo (sala y resumen)-->
     <form class="compra" action="{{ url_for('servicios') }}">
         <input type="hidden" name="funcion_id" value="{{ funcion.id }}">
+        <input type="hidden" id="precio-unitario" value="{{ funcion.precio | default(7500) }}">
 
         <!-- Sala -->
         <div class="sala">
@@ -116,14 +117,6 @@
                         </dd>
                     </div>
                 </div>
-
-                <div class="dato">
-                    <img src="{{ url_for('static', filename='img/pelicula.svg') }}" alt="" class="dato-icono">
-                    <div>
-                        <dt class="dato-nombre">FORMATO</dt>
-                        <dd class="dato-valor">{{ funcion.formato }}</dd>
-                    </div>
-                </div>
             </dl>
 
             <!-- Butacas seleccionadas -->
@@ -165,4 +158,8 @@
         </aside>
     </form>
 </main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/funcion.js') }}"></script>
 {% endblock %}
