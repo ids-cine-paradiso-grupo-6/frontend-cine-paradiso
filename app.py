@@ -11,6 +11,7 @@ from src.routes.estadisticas_routes import estadisticas_bp
 from src.routes.funciones_routes import funciones_bp
 from src.routes.locales_salas_routes import locales_salas_bp
 from src.routes.peliculas_routes import peliculas_bp
+from src.routes.peliculas_admin_routes import peliculas_admin_bp
 from src.routes.servicios_admin_routes import servicios_admin_bp
 from src.routes.usuarios_cliente_routes import usuarios_cliente_bp
 from src.services.funciones_service import obtener_funciones
@@ -27,6 +28,7 @@ app.register_blueprint(auth_admin_bp)
 app.register_blueprint(auth_cliente_bp)
 app.register_blueprint(estadisticas_bp)
 app.register_blueprint(peliculas_bp)
+app.register_blueprint(peliculas_admin_bp)
 app.register_blueprint(funciones_bp)
 app.register_blueprint(locales_salas_bp)
 app.register_blueprint(servicios_admin_bp)
