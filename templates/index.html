@@ -16,13 +16,11 @@
             <p class="hero-descripcion">Historias inolvidables, restauradas en 4K y proyectadas como siempre merecieron ser vistas.</p>
             
             <div class="hero-botones">
-                <button type="button" class="boton-primario">
+                <!-- baja suave hasta la cartelera -->
+                <button type="button" class="boton-primario"
+                    onclick="document.getElementById('cartelera').scrollIntoView({ behavior: 'smooth' })">
                     <img src="{{ url_for('static', filename='img/ticket.svg') }}" alt="Ticket" class="icono-svg icono-blanco">
                     COMPRAR ENTRADAS
-                </button>
-                <button type="button" class="boton-secundario-trailer">
-                    <img src="{{ url_for('static', filename='img/play_arrow.svg') }}" alt="Play" class="icono-svg icono-blanco">
-                    VER TRÁILER
                 </button>
             </div>
 
@@ -33,7 +31,7 @@
     </section>
 
     <!-- ENCABEZADO Y CALENDARIO DE DÍAS -->
-    <section class="seccion-cartelera-header">
+    <section class="seccion-cartelera-header" id="cartelera">
         <div class="info-titulo-cartelera">
             <span class="subtitulo-cartelera">EN CARTELERA</span>
             <h2>Elegí tu próxima historia</h2>
