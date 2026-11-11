@@ -1,0 +1,54 @@
+{# popup con la info de la peli, lo abre main.js con el data-popup de la tarjeta #}
+<dialog id="popup-pelicula-{{ pelicula.id }}" class="popup-pelicula">
+    <div class="popup-pelicula-cuerpo">
+        <div class="popup-pelicula-poster">
+            <div class="imagen-placeholder-falsa img-proximo"></div>
+            {% if pelicula.poster_url %}
+            <img src="{{ pelicula.poster_url }}" alt="Póster de {{ pelicula.titulo }}" class="pelicula-poster"
+                onerror="this.remove()">
+            {% endif %}
+        </div>
+
+        <div class="popup-pelicula-info">
+            <div class="fila">
+                <h2 class="popup-pelicula-titulo">{{ pelicula.titulo }}</h2>
+                <button type="button" class="cruz cerrar-popup" aria-label="Cerrar">✕</button>
+            </div>
+
+            <div class="popup-pelicula-datos">
+                {% if pelicula.clasificacion %}
+                <span class="popup-dato">{{ pelicula.clasificacion }}</span>
+                {% endif %}
+                {% if pelicula.duracion %}
+                <span class="popup-dato">{{ pelicula.duracion }}</span>
+                {% endif %}
+                {% if pelicula.estreno %}
+                <span class="popup-dato">Estreno {{ pelicula.estreno }}</span>
+                {% endif %}
+                {% for genero in pelicula.generos %}
+                <span class="popup-dato popup-genero">{{ genero }}</span>
+                {% endfor %}
+            </div>
+
+            <p class="popup-pelicula-sinopsis">{{ pelicula.sinopsis or 'Esta película todavía no tiene sinopsis.' }}</p>
+
+            <span class="subtitulo-cartelera">FUNCIONES</span>
+            {% for grupo in pelicula.funciones_por_dia %}
+            <div class="popup-dia">
+                <span class="popup-dia-titulo">{{ grupo.titulo }}</span>
+                <div class="popup-funciones">
+                    {% for funcion in grupo.funciones %}
+                    <a href="{{ url_for('funcion', id=funcion.id) }}" class="popup-funcion">
+                        <strong>{{ funcion.hora }}</strong>
+                        <span>{{ funcion.lugar }}</span>
+                        <span>{{ funcion.idioma }} · $ {{ funcion.precio }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% else %}
+            <p class="sin-horarios">Todavía no hay funciones programadas para esta semana.</p>
+            {% endfor %}
+        </div>
+    </div>
+</dialog>
