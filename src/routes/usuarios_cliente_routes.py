@@ -22,8 +22,8 @@ def perfil():
                 flash(sacar_mensaje(resultado, status), "danger")
             else:
                 flash("Tus datos fueron actualizados.", "success")
-                # Actualizar el nombre en la sesión actual
                 session["usuario"]["nombre_completo"] = datos["nombre_completo"]
+                session["usuario"]["iniciales"] = sacar_iniciales(datos["nombre_completo"])
                 session.modified = True
 
     perfil_data, status = obtener_perfil(token)
