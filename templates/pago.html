@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Pago - Cine Paradiso{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pago.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="pagina-pago">
+
+    <!-- Volver a servicios -->
+    <a href="{{ url_for('servicios') }}" class="volver">
+        <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="volver-icono">
+        <span>Volver a servicios</span>
+    </a>
+
+    <!-- Encabezado (título e indicador de pasos) -->
+    <div class="encabezado-compra">
+        <div class="encabezado-compra-titulos">
+            <p class="paso-texto">PASO 4 DE 4</p>
+            <h1 class="encabezado-compra-titulo">Pago</h1>
+        </div>
+
+        <ol class="pasos" aria-label="Pasos de la compra">
+            <li class="pasos-item pasos-item-completado" aria-label="Paso 1 completado">✓</li>
+            <li class="pasos-item pasos-item-completado" aria-label="Paso 2 completado">✓</li>
+            <li class="pasos-item pasos-item-completado" aria-label="Paso 3 completado">✓</li>
+            <li class="pasos-item pasos-item-actual" aria-current="step">4</li>
+        </ol>
+    </div>
+
+    <!-- Cuerpo (formulario y resumen) -->
+    <form class="pago" id="form-pago" action="{{ url_for('pago') }}" method="post" novalidate>
+        <input type="hidden" name="reserva_id" value="{{ reserva_id }}">
+
+        <!-- Formulario -->
+        <div class="formulario">
+
+            <!-- Método de pago -->
+            <section class="bloque">
+                <h2 class="bloque-titulo">Método de pago</h2>
+                <div class="metodo-pago metodo-activo">
+                    <span>Tarjeta de crédito o débito</span>
+                    <span class="metodo-check">✓</span>
+                </div>
+                <input type="hidden" name="metodo_pago" value="tarjeta">
+            </section>
+
+            <!-- Datos personales -->
+            <section class="bloque">
+                <h2 class="bloque-titulo">Información</h2>
+                <div class="grilla-dos">
+                    <div class="grupo-campo">
+                        <div class="campo-form">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre">
+                        </div>
+                        <span class="error" id="error-nombre"></span>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <div class="campo-form">
+                            <label for="apellido">Apellido</label>
+                            <input type="text" id="apellido" name="apellido">
+                        </div>
+                        <span class="error" id="error-apellido"></span>
+                    </div>
+                </div>
+
+                <div class="grupo-campo">
+                    <div class="campo-form">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    <span class="error" id="error-email"></span>
+                </div>
+            </section>
+
+            <!-- Datos de la tarjeta -->
+            <section class="bloque">
+                <h2 class="bloque-titulo">Información de pago</h2>
+
+                <div class="grupo-campo">
+                    <div class="campo-form">
+                        <label for="tarjeta">Nº de tarjeta crédito o débito</label>
+                        <input type="text" id="tarjeta" name="numero_tarjeta" inputmode="numeric"
+                            autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+                    </div>
+                    <span class="error" id="error-tarjeta"></span>
+                </div>
+
+                <div class="grilla-dos">
+                    <div class="grupo-campo">
+                        <div class="campo-form">
+                            <label for="titular">Nombre completo del titular de la tarjeta</label>
+                            <input type="text" id="titular" name="titular" autocomplete="cc-name">
+                        </div>
+                        <span class="error" id="error-titular"></span>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <div class="campo-form">
+                            <label for="dni">DNI del titular de la tarjeta</label>
+                            <input type="text" id="dni" name="dni" inputmode="numeric">
+                        </div>
+                        <span class="error" id="error-dni"></span>
+                    </div>
+                </div>
+
+                <div class="grilla-dos">
+                    <div class="grupo-campo">
+                        <div class="campo-form">
+                            <label for="vencimiento">Fecha de vencimiento (MM/AA)</label>
+                            <input type="text" id="vencimiento" name="vencimiento" placeholder="MM/AA"
+                                autocomplete="cc-exp">
+                        </div>
+                        <span class="error" id="error-vencimiento"></span>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <div class="campo-form">
+                            <label for="codigo">Código de seguridad</label>
+                            <input type="password" id="codigo" name="codigo_seguridad" inputmode="numeric"
+                                autocomplete="cc-csc">
+                        </div>
+                        <span class="error" id="error-codigo"></span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Resumen -->
+        <aside class="resumen" aria-label="Resumen de la compra">
+
+            <p class="resumen-etiqueta">TU FUNCIÓN</p>
+            <h2 class="resumen-titulo">{{ funcion.pelicula }}</h2>
+
+            <!-- Datos de la función -->
+            <dl class="resumen-datos">
+                <div class="dato">
+                    <img src="{{ url_for('static', filename='img/calendario.svg') }}" alt="" class="dato-icono">
+                    <div>
+                        <dt class="dato-nombre">FECHA</dt>
+                        <dd class="dato-valor">{{ funcion.fecha_texto }}</dd>
+                    </div>
+                </div>
+
+                <div class="dato">
+                    <img src="{{ url_for('static', filename='img/reloj.svg') }}" alt="" class="dato-icono">
+                    <div>
+                        <dt class="dato-nombre">HORARIO</dt>
+                        <dd class="dato-valor">
+                            {{ funcion.hora_texto }}
+                            <span class="dato-duracion"> · {{ funcion.duracion_texto }}</span>
+                        </dd>
+                    </div>
+                </div>
+
+                <div class="dato">
+                    <img src="{{ url_for('static', filename='img/pin.svg') }}" alt="" class="dato-icono">
+                    <div>
+                        <dt class="dato-nombre">SEDE Y SALA</dt>
+                        <dd class="dato-valor">{{ funcion.local }} · <span class="dato-sala">{{ funcion.sala }}</span>
+                        </dd>
+                    </div>
+                </div>
+            </dl>
+
+            <!-- Entradas -->
+            <div class="resumen-seccion">
+                <p class="resumen-seccion-titulo">ENTRADAS</p>
+                <div class="resumen-linea resumen-linea-blanca">
+                    <span>{{ butacas | length }} × Entrada general</span>
+                    <span>${{ entradas_total }}</span>
+                </div>
+            </div>
+
+            <!-- Butacas -->
+            <div class="resumen-seccion">
+                <p class="resumen-seccion-titulo">BUTACAS</p>
+                <div class="resumen-butacas-lista">
+                    {% for codigo in butacas %}
+                    <span class="nro-posicion">{{ codigo }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Servicios -->
+            {% if servicios %}
+            <div class="resumen-seccion">
+                <p class="resumen-seccion-titulo">SERVICIOS</p>
+                <ul class="resumen-servicios-lista">
+                    {% for servicio in servicios %}
+                    <li class="resumen-linea resumen-linea-blanca">
+                        <span>{{ servicio.cantidad }} × {{ servicio.nombre }}</span>
+                        <span>${{ servicio.subtotal_fmt }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <!-- Precios -->
+            <div class="resumen-precios">
+                <div class="resumen-linea">
+                    <span>Entradas</span>
+                    <span>${{ entradas_total }}</span>
+                </div>
+                <div class="resumen-linea">
+                    <span>Servicios</span>
+                    <span>${{ servicios_total }}</span>
+                </div>
+
+                <div class="resumen-total">
+                    <span class="resumen-total-etiqueta">TOTAL</span>
+                    <span class="resumen-total-precio" id="resumen-total">${{ total }}</span>
+                </div>
+            </div>
+
+            <!-- Botón confirmar -->
+            <button type="submit" class="boton-continuar">
+                CONFIRMAR PAGO
+                <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="boton-continuar-flecha">
+            </button>
+
+            <!-- Seguridad -->
+            <p class="resumen-seguridad">
+                🔒 Compra protegida y pago seguro
+            </p>
+
+        </aside>
+    </form>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pago.js') }}"></script>
+{% endblock %}

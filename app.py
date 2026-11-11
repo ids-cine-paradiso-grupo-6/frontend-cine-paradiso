@@ -371,6 +371,35 @@ def servicios():
         entradas_total=entradas_total,
         servicios=servicios_data
     )
-    
+
+@app.route("/pago")
+def pago():
+    reserva_id = 1
+    funcion_data = {
+        "pelicula": "La noche del cazador",
+        "fecha_texto": "Jueves, 18 de septiembre",
+        "hora_texto": "20:45 hs",
+        "duracion_texto": "1h33m",
+        "local": "Palermo",
+        "sala": "Sala 3"
+    }
+
+    butacas = ["D4", "D5"]
+
+    servicios_elegidos = [
+        {"nombre": "Combo Pochoclo Mediano + Gaseosa", "cantidad": 1, "subtotal_fmt": "7.500"}
+    ]
+
+    return render_template(
+        "pago.html",
+        reserva_id=reserva_id,
+        funcion=funcion_data,
+        butacas=butacas,
+        servicios=servicios_elegidos,
+        entradas_total="15.000",
+        servicios_total="7.500",
+        total="22.500"
+    )
+
 if __name__ == "__main__":
     app.run("127.0.0.1", port=8080, debug=True)
