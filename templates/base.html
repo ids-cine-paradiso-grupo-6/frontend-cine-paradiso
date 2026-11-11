@@ -41,12 +41,24 @@
             </div>
         </div>
         <button type="button" class="burgerbutton" id="btn-menu">☰</button>
+        {% if session.get("token") %}
+        <a href="{{ url_for('usuarios_cliente.perfil') }}" class="boton-icono" aria-label="Mi perfil">
+            <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
+            <span class="boton-texto">Mi perfil</span>
+        </a>
+        {% else %}
         <button type="button" class="boton-icono" id="btn-login" aria-label="Iniciar sesión">
             <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
             <span class="boton-texto">Iniciar sesión</span>
         </button>
+        {% endif %}
 
     </header>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, texto in mensajes %}
+            <div class="mensaje-global mensaje-global-{{ categoria }}" role="alert">{{ texto }}</div>
+        {% endfor %}
+    {% endwith %}
     {% block content %}{% endblock %}
 
     {% block scripts %}{% endblock %}

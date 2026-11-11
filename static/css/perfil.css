@@ -57,6 +57,36 @@
     border-top: 1px solid var(--borde);
 }
 
+.perfil-formulario {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    max-width: 520px;
+    margin-bottom: 48px;
+}
+
+.perfil-formulario label {
+    color: var(--blanco);
+}
+
+.perfil-formulario input {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--borde);
+    background: var(--fondo);
+    color: var(--blanco);
+}
+
+.perfil-formulario label span {
+    color: var(--texto-apagado);
+    font-size: 14px;
+}
+
+.perfil-formulario .boton-primario {
+    justify-self: start;
+    margin-top: 8px;
+}
+
 .entradas {
     margin-bottom: 64px;
 }

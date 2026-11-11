@@ -1,5 +1,5 @@
 <div id="panel-login">
-    <form id="form-login" class="formulario">
+    <form id="form-login" class="formulario" method="post" action="{{ url_for('auth_cliente.login') }}">
         <label class="etiqueta" for="login-email">CORREO ELECTRÓNICO</label>
         <div class="campo">
             <img src="{{ url_for('static', filename='img/mail.svg') }}" alt="" class="campo-icono">
@@ -9,7 +9,7 @@
         <label class="etiqueta" for="login-clave">CONTRASEÑA</label>
         <div class="campo">
             <img src="{{ url_for('static', filename='img/candado.svg') }}" alt="" class="campo-icono">
-            <input type="password" id="login-clave" name="password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+            <input type="password" id="login-clave" name="clave" placeholder="Mínimo 6 caracteres" minlength="6" required>
             <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
                 <img src="{{ url_for('static', filename='img/ojo.svg') }}" alt="" class="campo-icono">
             </button>

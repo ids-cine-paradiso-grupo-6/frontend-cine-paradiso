@@ -46,6 +46,16 @@
                 <span>Servicios</span>
             </a>
         </li>
+        {% set activo = ruta.startswith('/admin/usuarios') %}
+        <li class="nav-item">
+            <a
+                class="nav-link admin-nav-link{% if activo %} active{% endif %}"
+                href="{{ url_for('usuarios_admin.listar_usuarios') }}"
+                {% if activo %}aria-current="page"{% endif %}>
+                <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="admin-icono">
+                <span>Usuarios</span>
+            </a>
+        </li>
         {% set activo = ruta.startswith('/admin/escaner') %}
         <li class="nav-item">
             <a

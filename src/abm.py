@@ -97,8 +97,11 @@ def listar_entidad(config):
         q=texto_busqueda,
     ), estado
 
-def procesar_formulario(config, titulo, guardar, mensaje_ok):
-    datos, errores = config["validar_form"](request.form)
+def procesar_formulario(config, titulo, guardar, mensaje_ok, crear=False):
+    validador = config.get("validar_form_nuevo") if crear else None
+    if validador is None:
+        validador = config["validar_form"]
+    datos, errores = validador(request.form)
     valores = leer_valores_del_form(config, request.form)
 
     if errores:
@@ -130,7 +133,7 @@ def nueva_entidad(config):
 
     mensaje_ok = f"Se creó {texto_de(config)} correctamente."
 
-    return procesar_formulario(config, titulo, config["crear"], mensaje_ok)
+    return procesar_formulario(config, titulo, config["crear"], mensaje_ok, crear=True)
 
 def editar_entidad(config, id):
     acceso = validar_admin()

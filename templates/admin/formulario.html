@@ -72,6 +72,17 @@
                             {% endfor %}
                         </select>
 
+                    {% elif campo.tipo == "email" or campo.tipo == "clave" %}
+                        <input
+                            type="{{ campo.tipo }}"
+                            class="form-control"
+                            id="{{ campo.nombre }}"
+                            name="{{ campo.nombre }}"
+                            {% if campo.tipo == "email" %}value="{{ valor or '' }}"{% endif %}
+                            {% if campo.tipo == "clave" %}autocomplete="new-password"{% endif %}
+                            {% if campo.max_largo %}maxlength="{{ campo.max_largo }}"{% endif %}
+                            {% if campo.obligatorio %}required{% endif %}>
+
                     {% elif campo.tipo == "numero" or campo.tipo == "entero" %}
                         <input
                             type="number"

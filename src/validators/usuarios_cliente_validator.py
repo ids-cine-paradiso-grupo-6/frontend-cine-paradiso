@@ -8,8 +8,10 @@ def validar_perfil_form(form):
     
     clave = form.get("clave", "")
     if clave:
-        if len(clave) < 6:
-            errores.append("La nueva contraseña debe tener al menos 6 caracteres.")
+        if len(clave) < 6 or not clave.strip():
+            errores.append("La nueva contraseña debe tener al menos 6 caracteres no vacíos.")
+        elif len(clave.encode("utf-8")) > 72:
+            errores.append("La contraseña no puede superar los 72 bytes.")
         else:
             datos["clave"] = clave
 
