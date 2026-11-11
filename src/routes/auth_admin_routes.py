@@ -38,9 +38,14 @@ def logout():
     token = session.get("token")
 
     if token:
-        cerrar_sesion(token)
+        resultado, status = cerrar_sesion(token)
+    else:
+        resultado, status = None, 200
 
     session.clear()
-    flash("Cerraste sesión correctamente.", "success")
+    if status >= 400:
+        flash(sacar_mensaje(resultado, status), "warning")
+    else:
+        flash("Cerraste sesión correctamente.", "success")
 
     return redirect(url_for("auth_admin.login"))

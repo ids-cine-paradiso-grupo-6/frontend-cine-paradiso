@@ -16,11 +16,33 @@
                 <span>{{ usuario.email }}</span>
             </div>
         </div>
-        <button type="button" class="boton-primario" id="btn-cerrar-sesion">CERRAR SESIÓN</button>
-        <button type="button" class="boton-primario">CAMBIAR CLAVE</button>
+        <form method="post" action="{{ url_for('auth_cliente.logout') }}">
+            <button type="submit" class="boton-primario">CERRAR SESIÓN</button>
+        </form>
     </div>
 
     <hr class="separador">
+
+    <form method="post" class="perfil-formulario">
+        <label for="nombre_completo">Nombre completo</label>
+        <input
+            type="text"
+            id="nombre_completo"
+            name="nombre_completo"
+            value="{{ usuario.nombre_completo }}"
+            maxlength="100"
+            required>
+
+        <label for="clave">Nueva contraseña <span>(opcional)</span></label>
+        <input
+            type="password"
+            id="clave"
+            name="clave"
+            minlength="6"
+            autocomplete="new-password">
+
+        <button type="submit" class="boton-primario">GUARDAR CAMBIOS</button>
+    </form>
 
     <section class="entradas">
         <h2>Mis entradas activas <span class="badge">{{ entradas|length }}</span></h2>
