@@ -30,7 +30,7 @@
         <li class="nav-item">
             <a
                 class="nav-link admin-nav-link{% if activo %} active{% endif %}"
-                href="{{ url_for('funciones.listar_funciones') }}"
+                href="{{ url_for('funciones_admin.listar_funciones') }}"
                 {% if activo %}aria-current="page"{% endif %}>
                 <img src="{{ url_for('static', filename='img/calendario.svg') }}" alt="" class="admin-icono">
                 <span>Funciones y salas</span>

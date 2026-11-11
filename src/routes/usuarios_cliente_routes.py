@@ -33,7 +33,7 @@ def perfil():
 
     iniciales = sacar_iniciales(perfil_data.get("nombre_completo", ""))
     
-    # Mockeos temporales hasta que armes el service de Compras
+    # Mockeos temporales
     entradas = [] 
     vistas = []
 
