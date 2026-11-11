@@ -43,4 +43,4 @@ def logout():
     session.clear()
     flash("Cerraste sesión correctamente.", "success")
 
-    return redirect(url_for("auth.login"))
+    return redirect(url_for("auth_admin.login"))

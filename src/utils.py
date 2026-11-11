@@ -6,11 +6,11 @@ def validar_admin():
     usuario = session.get("usuario")
 
     if not session.get("token") or not usuario:
-        return redirect(url_for("auth.login"))
+        return redirect(url_for("auth_admin.login"))
 
     if usuario.get("rol") != ROL_ADMIN:
         session.clear()
-        return redirect(url_for("auth.login"))
+        return redirect(url_for("auth_admin.login"))
 
     return None
 
@@ -18,7 +18,7 @@ def sesion_vencida():
     session.clear()
     flash("Tu sesión expiró. Volvé a iniciar sesión.", "warning")
 
-    return redirect(url_for("auth.login"))
+    return redirect(url_for("auth_admin.login"))
 
 def sacar_texto(item):
     if isinstance(item, str):
