@@ -41,10 +41,18 @@
             </div>
         </div>
         <button type="button" class="burgerbutton" id="btn-menu">☰</button>
+        {# si ya inicio sesion el boton lleva al perfil, sino abre el popup #}
+        {% if session.get('usuario') %}
+        <a href="{{ url_for('usuarios_cliente.perfil') }}" class="boton-icono" id="btn-perfil">
+            <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
+            <span class="boton-texto">Mi perfil</span>
+        </a>
+        {% else %}
         <button type="button" class="boton-icono" id="btn-login" aria-label="Iniciar sesión">
             <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
             <span class="boton-texto">Iniciar sesión</span>
         </button>
+        {% endif %}
 
     </header>
     {% block content %}{% endblock %}

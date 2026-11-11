@@ -1,21 +1,22 @@
 <div id="panel-registro">
-    <form class="formulario">
+    <form id="form-registro" class="formulario" method="post" action="{{ url_for('auth_cliente.registro') }}">
+        <input type="hidden" name="volver" value="{{ request.full_path }}">
         <label class="etiqueta" for="registro-nombre">NOMBRE COMPLETO</label>
         <div class="campo">
             <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
-            <input type="text" id="registro-nombre" name="nombre" placeholder="Ingrese su nombre..." required>
+            <input type="text" id="registro-nombre" name="nombre_completo" value="{{ popup_nombre }}" placeholder="Ingrese su nombre..." required>
         </div>
 
         <label class="etiqueta" for="registro-email">CORREO ELECTRÓNICO</label>
         <div class="campo">
             <img src="{{ url_for('static', filename='img/mail.svg') }}" alt="" class="campo-icono">
-            <input type="email" id="registro-email" name="email" placeholder="nombre@correo.com" required>
+            <input type="email" id="registro-email" name="email" value="{{ popup_email }}" placeholder="nombre@correo.com" required>
         </div>
 
         <label class="etiqueta" for="registro-clave">CONTRASEÑA</label>
         <div class="campo">
             <img src="{{ url_for('static', filename='img/candado.svg') }}" alt="" class="campo-icono">
-            <input type="password" id="registro-clave" name="password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+            <input type="password" id="registro-clave" name="clave" placeholder="Mínimo 6 caracteres" minlength="6" required>
             <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
                 <img src="{{ url_for('static', filename='img/ojo.svg') }}" alt="" class="campo-icono">
             </button>

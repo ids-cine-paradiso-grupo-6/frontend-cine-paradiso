@@ -4,9 +4,16 @@ document.getElementById("btn-menu").addEventListener("click", () => {
 });
 const popupLogin = document.getElementById("popup-login");
 
-document.getElementById("btn-login").addEventListener("click", () => {
+// si ya hay sesion el boton es un link al perfil y no existe btn-login
+const btnLogin = document.getElementById("btn-login");
+if (btnLogin) {
+    btnLogin.addEventListener("click", () => popupLogin.showModal());
+}
+
+// si flask me devolvio al popup (clave mal, registro ok, etc) lo abro solo
+if (popupLogin.dataset.abrir) {
     popupLogin.showModal();
-});
+}
 
 document.getElementById("btn-cerrar-login").addEventListener("click", () => {
     popupLogin.close();
@@ -25,19 +32,9 @@ document.querySelectorAll(".ir-login").forEach((boton) => {
     boton.addEventListener("click", () => popupLogin.classList.remove("registro", "recuperar"));
 });
 
-// olvide mi contraseña: muestro recuperar y escondo el mensaje verde por si quedo de antes
-const mensajeRecuperar = document.getElementById("mensaje-recuperar");
-
+// olvide mi contraseña: muestro el panel de recuperar
 document.querySelectorAll(".ir-recuperar").forEach((boton) => {
-    boton.addEventListener("click", () => {
-        popupLogin.classList.add("recuperar");
-        mensajeRecuperar.hidden = true;
-    });
-});
-
-// el submit solo salta si el mail es valido, asi que aca muestro el mensaje verde
-document.getElementById("form-recuperar").addEventListener("submit", () => {
-    mensajeRecuperar.hidden = false;
+    boton.addEventListener("click", () => popupLogin.classList.add("recuperar"));
 });
 
 // cuando cierro el popup lo vuelvo al login asi no abre en recuperar
@@ -81,101 +78,3 @@ document.querySelectorAll(".popup-pelicula").forEach((popup) => {
         }
     });
 });
-document.querySelectorAll(".formulario").forEach((form) => {
-    if (form.id !== "form-login") {
-        form.addEventListener("submit", (e) => e.preventDefault());
-    }
-});
-
-const formLogin = document.getElementById("form-login");
-
-if (formLogin) {
-    formLogin.addEventListener("submit", async (e) => {
-        e.preventDefault();
-
-
-    const email = document.getElementById("login-email").value;
-    const password = document.getElementById("login-clave").value;
-
-        try {
-            const response = await fetch("http://127.0.0.1:5000/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ email: email, clave: password })
-            });
-
-            const data = await response.json();
-
-            if (response.ok) {
-                console.log("Login exitoso:", data);
-                
-                const token = data.usuario.token_sesion;
-                localStorage.setItem("token_sesion", token);
-
-                const nombre_usuario = data.usuario.nombre;
-                localStorage.setItem("nombre_usuario", nombre_usuario);
-
-                popupLogin.close();
-                formLogin.reset();
-                
-                actualizarInterfazLogin(nombre_usuario);
-            } else {
-                alert(data.error || "Correo o contraseña incorrectos.");
-            }
-        } catch (error) {
-            console.error("Error de red al intentar conectar con el backend:", error);
-            alert("No se pudo conectar con el servidor. Inténtalo de nuevo más tarde.");
-        }
-    });
-}
-
-function actualizarInterfazLogin(nombre) {
-    let boton_miperfil = document.querySelector(".boton-texto");
-    boton_miperfil.innerHTML = "Mi perfil";
-    let boton_logueado = document.getElementById("btn-login");
-    boton_logueado.addEventListener("click", () => {
-        window.location.href = "/perfil";
-    })
-
-}
-   
-document.addEventListener("DOMContentLoaded", () => {
-    const tokenGuardado = localStorage.getItem("token_sesion");
-    const nombreGuardado = localStorage.getItem("nombre_usuario");
-    
-    if (tokenGuardado && nombreGuardado) {
-        actualizarInterfazLogin(nombreGuardado);
-    }
-});
-
-const btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
-
-if (btnCerrarSesion) {
-    btnCerrarSesion.addEventListener("click", async (e) => {
-        e.preventDefault();
-
-        const token = localStorage.getItem("token_sesion");
-
-        try {
-            const response = await fetch("http://127.0.0.1:5000/logout", {
-                method : "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
-                }
-            });
-            localStorage.removeItem("token_sesion");
-            localStorage.removeItem("nombre_usuario");
-            window.location.href = "/";
-        } catch (error) {
-            console.error("Error al intentar cerrar sesión:", error);
-            localStorage.removeItem("token_sesion");
-            localStorage.removeItem("nombre_usuario");
-            window.location.href = "/"; 
-        }
-        
-        
-    });
-}

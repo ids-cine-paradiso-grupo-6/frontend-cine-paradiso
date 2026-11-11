@@ -16,7 +16,9 @@
                 <span>{{ usuario.email }}</span>
             </div>
         </div>
-        <button type="button" class="boton-primario" id="btn-cerrar-sesion">CERRAR SESIÓN</button>
+        <form method="post" action="{{ url_for('auth_cliente.logout') }}">
+            <button type="submit" class="boton-primario">CERRAR SESIÓN</button>
+        </form>
         <button type="button" class="boton-primario">CAMBIAR CLAVE</button>
     </div>
 

@@ -157,3 +157,24 @@ dialog h1 {
     font-size: 14px;
 }
 
+
+/*mensajes que vuelven del back (clave mal, mail repetido, etc)*/
+.mensaje-error {
+    margin: 12px 0 0;
+    padding: 14px;
+    border: 1px solid #7a2e2e;
+    background-color: #2a1212;
+    color: #f87171;
+    font-size: 13px;
+}
+
+#popup-login > .mensaje-exito {
+    margin-top: 12px;
+}
+
+/*pagina a la que se llega con el link del mail para cambiar la clave*/
+.restablecer-clave {
+    max-width: 420px;
+    margin: 64px auto;
+    padding: 0 16px;
+}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Restablecer contraseña · Cine Paradiso{% endblock %}
+
+{# a esta pagina se llega con el link del mail, uso los mismos estilos del popup #}
+{% block content %}
+<main class="restablecer-clave">
+    <span class="letras-resaltadas">RECUPERÁ TU CUENTA</span>
+    <h1>Elegí una contraseña nueva.</h1>
+
+    {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+    <p class="{{ 'mensaje-exito' if categoria in ['success', 'info'] else 'mensaje-error' }}">{{ mensaje }}</p>
+    {% endfor %}
+
+    <form class="formulario" method="post" action="{{ url_for('auth_cliente.restablecer', token=token) }}">
+        <label class="etiqueta" for="restablecer-clave">CONTRASEÑA NUEVA</label>
+        <div class="campo">
+            <img src="{{ url_for('static', filename='img/candado.svg') }}" alt="" class="campo-icono">
+            <input type="password" id="restablecer-clave" name="clave" placeholder="Mínimo 6 caracteres" minlength="6" required>
+            <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
+                <img src="{{ url_for('static', filename='img/ojo.svg') }}" alt="" class="campo-icono">
+            </button>
+        </div>
+
+        <label class="etiqueta" for="restablecer-confirmar">REPETÍ LA CONTRASEÑA</label>
+        <div class="campo">
+            <img src="{{ url_for('static', filename='img/candado.svg') }}" alt="" class="campo-icono">
+            <input type="password" id="restablecer-confirmar" name="clave_confirmar" placeholder="Mínimo 6 caracteres" minlength="6" required>
+        </div>
+
+        <button type="submit" class="boton-primario">CAMBIAR CONTRASEÑA</button>
+    </form>
+</main>
+{% endblock %}

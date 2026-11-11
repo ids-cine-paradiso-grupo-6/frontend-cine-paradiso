@@ -2,14 +2,14 @@
     <h1>Restablecé tu contraseña.</h1>
     <h5>Ingresá el correo de tu cuenta y te enviaremos los próximos pasos.</h5>
 
-    <form class="formulario" id="form-recuperar">
+    <form class="formulario" id="form-recuperar" method="post" action="{{ url_for('auth_cliente.recuperar') }}">
+        <input type="hidden" name="volver" value="{{ request.full_path }}">
         <label class="etiqueta" for="recuperar-email">CORREO ELECTRÓNICO</label>
         <div class="campo">
             <img src="{{ url_for('static', filename='img/mail.svg') }}" alt="" class="campo-icono">
             <input type="email" id="recuperar-email" name="email" placeholder="nombre@correo.com" required>
         </div>
 
-        <p class="mensaje-exito" id="mensaje-recuperar" hidden>✓ Te enviamos un correo con las instrucciones para restablecer tu contraseña.</p>
 
         <button type="submit" class="boton-primario">
             <img src="{{ url_for('static', filename='img/mail.svg') }}" alt="" class="campo-icono">
