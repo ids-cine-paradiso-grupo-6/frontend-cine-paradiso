@@ -30,7 +30,7 @@
         <li class="nav-item">
             <a
                 class="nav-link admin-nav-link{% if activo %} active{% endif %}"
-                href="{{ url_for('funciones.listar_funciones') }}"
+                href="{{ url_for('funciones_admin.listar_funciones') }}"
                 {% if activo %}aria-current="page"{% endif %}>
                 <img src="{{ url_for('static', filename='img/calendario.svg') }}" alt="" class="admin-icono">
                 <span>Funciones y salas</span>
@@ -40,7 +40,7 @@
         <li class="nav-item">
             <a
                 class="nav-link admin-nav-link{% if activo %} active{% endif %}"
-                href="{{ url_for('servicios.listar_servicios') }}"
+                href="{{ url_for('servicios_admin.listar_servicios') }}"
                 {% if activo %}aria-current="page"{% endif %}>
                 <img src="{{ url_for('static', filename='img/servicios.svg') }}" alt="" class="admin-icono">
                 <span>Servicios</span>
@@ -66,7 +66,7 @@
         </div>
     </div>
 
-    <form method="post" action="{{ url_for('auth.logout') }}" class="mt-3">
+    <form method="post" action="{{ url_for('auth_admin.logout') }}" class="mt-3">
         <button type="submit" class="btn btn-outline-light btn-sm w-100">Cerrar sesión</button>
     </form>
 </nav>
