@@ -11,6 +11,7 @@ from src.routes.funciones_routes import funciones_bp
 from src.routes.locales_salas_routes import locales_salas_bp
 from src.routes.peliculas_routes import peliculas_bp
 from src.routes.servicios_routes import servicios_bp
+from src.routes.compras_routes import compras_bp
 from src.services.funciones_service import obtener_funciones
 from src.services.peliculas_service import obtener_peliculas
 from src.utils import sacar_iniciales, sacar_mensaje
@@ -28,6 +29,7 @@ app.register_blueprint(funciones_bp)
 app.register_blueprint(locales_salas_bp)
 app.register_blueprint(servicios_bp)
 app.register_blueprint(escaner_bp)
+app.register_blueprint(compras_bp)
 
 def mostrar_cartelera(tab):
     # dia es cuantos dias despues de hoy (0 hoy, 1 mañana...), si viene cualquier cosa uso hoy
