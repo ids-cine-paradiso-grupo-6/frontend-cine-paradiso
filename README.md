@@ -1,4 +1,4 @@
-# 🎬 Cine Paradiso - Frontend Web (Flask + Jinja2)
+# 🎬 Cine Paradiso - Frontend Web
 
 Esta es la aplicación web cliente y panel de administración (Backoffice) para el proyecto **Cine Paradiso**. Está desarrollada en Python con Flask utilizando renderizado del lado del servidor (SSR) mediante plantillas Jinja2 y una arquitectura limpia en 3 capas.
 

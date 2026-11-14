@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, flash, redirect, url_for, session
-from src.services.auth_cliente_service import iniciar_sesion, registrar_cuenta, confirmar_cuenta, solicitar_recuperacion, restablecer_clave
+from src.services.auth_cliente_service import iniciar_sesion, registrar_cuenta, confirmar_cuenta, solicitar_recuperacion, restablecer_clave, cerrar_sesion
 from src.validators.auth_cliente_validator import validar_login, validar_registro
 from src.utils import sacar_mensaje, sacar_iniciales
 
@@ -11,18 +11,18 @@ def login():
         return redirect(url_for("home")) 
 
     if request.method == "GET":
-        return render_template("login.html")
+        return redirect(url_for("home", login="1"))
 
     datos, errores = validar_login(request.form)
     if errores:
         for err in errores:
             flash(err, "danger")
-        return render_template("login.html", email=request.form.get("email")), 400
+        return redirect(url_for("home", login="1"))
 
     resultado, status = iniciar_sesion(datos["email"], datos["clave"])
     if status >= 400:
         flash(sacar_mensaje(resultado, status), "danger")
-        return render_template("login.html", email=datos["email"]), status
+        return redirect(url_for("home", login="1"))
 
     usuario = resultado["usuario"]
     usuario["iniciales"] = sacar_iniciales(usuario.get("nombre_completo", ""))
@@ -36,26 +36,35 @@ def login():
 @auth_cliente_bp.route("/registro", methods=["GET", "POST"])
 def registro():
     if request.method == "GET":
-        return render_template("registro.html")
+        return redirect(url_for("home", login="1", panel="registro"))
 
     datos, errores = validar_registro(request.form)
     if errores:
         for err in errores:
             flash(err, "danger")
-        return render_template("registro.html", **request.form), 400
+        return redirect(url_for("home", login="1", panel="registro"))
 
     resultado, status = registrar_cuenta(datos)
     if status >= 400:
         flash(sacar_mensaje(resultado, status), "danger")
-        return render_template("registro.html", **request.form), status
+        return redirect(url_for("home", login="1", panel="registro"))
 
     flash("¡Registro exitoso! Revisá tu email para confirmar la cuenta.", "success")
-    return redirect(url_for("auth_cliente.login"))
+    return redirect(url_for("home", login="1"))
 
 @auth_cliente_bp.route("/logout", methods=["POST"])
 def logout():
+    token = session.get("token")
+    if token:
+        resultado, status = cerrar_sesion(token)
+    else:
+        resultado, status = None, 200
+
     session.clear()
-    flash("Cerraste sesión correctamente.", "success")
+    if status >= 400:
+        flash(sacar_mensaje(resultado, status), "warning")
+    else:
+        flash("Cerraste sesión correctamente.", "success")
     return redirect(url_for("home"))
 
 @auth_cliente_bp.route("/confirmar-cuenta/<token>", methods=["GET"])
@@ -70,17 +79,20 @@ def confirmar(token):
 @auth_cliente_bp.route("/recuperar-clave", methods=["GET", "POST"])
 def recuperar():
     if request.method == "GET":
-        return render_template("recuperar_clave.html")
+        return redirect(url_for("home", login="1", panel="recuperar"))
 
     email = request.form.get("email", "").strip()
     if not email:
         flash("Ingresá tu correo electrónico.", "danger")
-        return render_template("recuperar_clave.html"), 400
+        return redirect(url_for("home", login="1", panel="recuperar"))
 
     resultado, status = solicitar_recuperacion(email)
-    
+    if status >= 400:
+        flash(sacar_mensaje(resultado, status), "danger")
+        return redirect(url_for("home", login="1", panel="recuperar"))
+
     flash("Si el correo está registrado, te enviamos un enlace para restablecer tu contraseña.", "info")
-    return redirect(url_for("auth_cliente.login"))
+    return redirect(url_for("home", login="1", panel="recuperar"))
 
 @auth_cliente_bp.route("/restablecer-clave/<token>", methods=["GET", "POST"])
 def restablecer(token):

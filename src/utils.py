@@ -6,11 +6,11 @@ def validar_admin():
     usuario = session.get("usuario")
 
     if not session.get("token") or not usuario:
-        return redirect(url_for("auth.login"))
+        return redirect(url_for("auth_admin.login"))
 
     if usuario.get("rol") != ROL_ADMIN:
         session.clear()
-        return redirect(url_for("auth.login"))
+        return redirect(url_for("auth_admin.login"))
 
     return None
 
@@ -18,7 +18,15 @@ def sesion_vencida():
     session.clear()
     flash("Tu sesión expiró. Volvé a iniciar sesión.", "warning")
 
-    return redirect(url_for("auth.login"))
+    return redirect(url_for("auth_admin.login"))
+
+# igual que la del admin pero para el cliente: si el back no acepta mas el token
+# (ej. entro con la misma cuenta en otro lado) limpio la sesion y abro el popup de login
+def sesion_cliente_vencida():
+    session.clear()
+    flash("Tu sesión expiró. Volvé a iniciar sesión.", "warning")
+
+    return redirect(url_for("home", login="1"))
 
 def sacar_texto(item):
     if isinstance(item, str):

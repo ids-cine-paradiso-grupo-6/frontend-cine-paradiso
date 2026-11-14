@@ -8,14 +8,16 @@ from src.routes.auth_admin_routes import auth_admin_bp
 from src.routes.auth_cliente_routes import auth_cliente_bp
 from src.routes.escaner_routes import escaner_bp
 from src.routes.estadisticas_routes import estadisticas_bp
-from src.routes.funciones_routes import funciones_bp
+from src.routes.funciones_admin_routes import funciones_admin_bp
 from src.routes.locales_salas_routes import locales_salas_bp
 from src.routes.peliculas_routes import peliculas_bp
 from src.routes.servicios_routes import servicios_bp
 from src.routes.compras_routes import compras_bp
+from src.routes.peliculas_admin_routes import peliculas_admin_bp
 from src.routes.servicios_admin_routes import servicios_admin_bp
 from src.routes.usuarios_cliente_routes import usuarios_cliente_bp
-from src.services.funciones_service import obtener_funciones
+from src.routes.usuarios_admin_routes import usuarios_admin_bp
+from src.services.funciones_admin_service import obtener_funciones
 from src.services.peliculas_service import obtener_peliculas
 from src.utils import sacar_iniciales, sacar_mensaje
 
@@ -29,10 +31,12 @@ app.register_blueprint(auth_admin_bp)
 app.register_blueprint(auth_cliente_bp)
 app.register_blueprint(estadisticas_bp)
 app.register_blueprint(peliculas_bp)
-app.register_blueprint(funciones_bp)
+app.register_blueprint(peliculas_admin_bp)
+app.register_blueprint(funciones_admin_bp)
 app.register_blueprint(locales_salas_bp)
 app.register_blueprint(servicios_admin_bp)
 app.register_blueprint(usuarios_cliente_bp)
+app.register_blueprint(usuarios_admin_bp)
 app.register_blueprint(escaner_bp)
 app.register_blueprint(compras_bp)
 
@@ -370,6 +374,35 @@ def servicios():
         entradas_total=entradas_total,
         servicios=servicios_data
     )
-    
+
+@app.route("/pago")
+def pago():
+    reserva_id = 1
+    funcion_data = {
+        "pelicula": "La noche del cazador",
+        "fecha_texto": "Jueves, 18 de septiembre",
+        "hora_texto": "20:45 hs",
+        "duracion_texto": "1h33m",
+        "local": "Palermo",
+        "sala": "Sala 3"
+    }
+
+    butacas = ["D4", "D5"]
+
+    servicios_elegidos = [
+        {"nombre": "Combo Pochoclo Mediano + Gaseosa", "cantidad": 1, "subtotal_fmt": "7.500"}
+    ]
+
+    return render_template(
+        "pago.html",
+        reserva_id=reserva_id,
+        funcion=funcion_data,
+        butacas=butacas,
+        servicios=servicios_elegidos,
+        entradas_total="15.000",
+        servicios_total="7.500",
+        total="22.500"
+    )
+
 if __name__ == "__main__":
     app.run("127.0.0.1", port=8080, debug=True)

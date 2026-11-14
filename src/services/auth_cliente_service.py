@@ -1,7 +1,7 @@
 from src.services import api_client
 
 def iniciar_sesion(email, clave):
-    respuesta, status = api_client.post("/auth/login", {"email": email, "clave": clave})
+    respuesta, status = api_client.post("/login", {"email": email, "clave": clave})
     if status >= 400:
         return respuesta, status
 
@@ -19,13 +19,16 @@ def iniciar_sesion(email, clave):
     return {"token": token, "usuario": usuario}, 200
 
 def registrar_cuenta(datos):
-    return api_client.post("/auth/registro", datos)
+    return api_client.post("/registro", datos)
 
 def confirmar_cuenta(token):
-    return api_client.post("/auth/confirmar-cuenta", {"token": token})
+    return api_client.post("/confirmar-cuenta", {"token": token})
 
 def solicitar_recuperacion(email):
-    return api_client.post("/auth/recuperar-clave", {"email": email})
+    return api_client.post("/recuperar-clave", {"email": email})
 
 def restablecer_clave(token, nueva_clave):
-    return api_client.post("/auth/restablecer-clave", {"token": token, "nueva_clave": nueva_clave})
+    return api_client.post("/restablecer-clave", {"token": token, "nueva_clave": nueva_clave})
+
+def cerrar_sesion(token):
+    return api_client.post("/logout", token=token)
