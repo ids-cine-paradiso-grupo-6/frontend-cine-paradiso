@@ -4,6 +4,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const resumenServiciosLista = document.getElementById("resumen-servicios");
     const resumenServiciosTotal = document.getElementById("resumen-servicios-total");
     const resumenTotal = document.getElementById("resumen-total");
+    const formServicios = document.getElementById("form-servicios");
+    const hiddenServicios = document.getElementById("servicios-json");
 
     // Precio base de las entradas
     const entradasTotalTexto = document.querySelector(".resumen-linea span:last-child");
@@ -129,5 +131,30 @@ document.addEventListener("DOMContentLoaded", function () {
         if (resumenTotal) {
             resumenTotal.innerText = `$${formatearPrecio(totalGeneral)}`;
         }
+
+        // Serializar servicios al hidden que viaja al backend
+        if (hiddenServicios) {
+            const servicios = [];
+            for (const card of cards) {
+                const cantidad = parseInt(card.querySelector(".cantidad-valor").innerText, 10);
+                if (cantidad > 0) {
+                    const id = parseInt(card.getAttribute("data-id"), 10);
+                    if (id > 0) {
+                        servicios.push({ id_servicio: id, cantidad: cantidad });
+                    }
+                }
+            }
+            hiddenServicios.value = JSON.stringify(servicios);
+        }
     }
+
+    // Sincronizar el hidden justo antes de enviar el form (por las dudas)
+    if (formServicios) {
+        formServicios.addEventListener("submit", function () {
+            actualizarResumen();
+        });
+    }
+
+    // Inicializar el hidden en el primer render
+    actualizarResumen();
 });

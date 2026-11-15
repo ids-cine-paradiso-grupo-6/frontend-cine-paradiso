@@ -33,6 +33,11 @@
     <!-- Cuerpo (formulario y resumen) -->
     <form class="pago" id="form-pago" action="{{ url_for('pago') }}" method="post" novalidate>
         <input type="hidden" name="reserva_id" value="{{ reserva_id }}">
+        <input type="hidden" name="funcion_id" value="{{ request.args.get('funcion_id', '') }}">
+        {% for b in request.args.getlist('butacas') %}
+        <input type="hidden" name="butacas" value="{{ b }}">
+        {% endfor %}
+        <input type="hidden" name="servicios_json" value="{{ request.args.get('servicios_json', '[]') }}">
 
         <!-- Formulario -->
         <div class="formulario">
