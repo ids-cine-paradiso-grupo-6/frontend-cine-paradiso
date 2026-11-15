@@ -159,10 +159,17 @@
             </div>
 
             <!-- Botón continuar -->
-            <button type="button" class="boton-continuar" id="btn-continuar">
-                CONTINUAR AL PAGO
-                <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="boton-continuar-flecha">
-            </button>
+            <form action="{{ url_for('pago') }}" method="get" id="form-servicios">
+                <input type="hidden" name="funcion_id" value="{{ request.args.get('funcion_id', '') }}">
+                {% for b in request.args.getlist('butacas') %}
+                <input type="hidden" name="butacas" value="{{ b }}">
+                {% endfor %}
+                <input type="hidden" name="servicios_json" id="servicios-json" value="[]">
+                <button type="submit" class="boton-continuar" id="btn-continuar">
+                    CONTINUAR AL PAGO
+                    <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="boton-continuar-flecha">
+                </button>
+            </form>
 
             <!-- Seguridad -->
             <p class="resumen-seguridad">

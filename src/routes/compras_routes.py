@@ -7,7 +7,7 @@ from src.services.compras_service import (
     cancelar_compra,
     validar_qr,
 )
-from src.services.funciones_service import obtener_funcion
+from src.services.funciones_admin_service import obtener_funcion
 from src.validators.compras_validator import validar_compra_form, validar_cancelacion_form
 from src.utils import sacar_mensaje
 

@@ -1,0 +1,181 @@
+/* frontend-cine-paradiso/static/css/compras.css */
+.pagina-ticket {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+}
+
+.ticket {
+    background: #fff;
+    color: #111;
+    max-width: 480px;
+    width: 100%;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.ticket-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    margin: 0 0 0.5rem;
+}
+
+.ticket-titulo {
+    font-size: 1.75rem;
+    margin: 0 0 0.25rem;
+}
+
+.ticket-subtitulo {
+    font-size: 0.875rem;
+    color: #666;
+    margin: 0 0 1.5rem;
+}
+
+.ticket-hero {
+    border-top: 1px dashed #ccc;
+    border-bottom: 1px dashed #ccc;
+    padding: 1.25rem 0;
+    margin-bottom: 1.25rem;
+}
+
+.ticket-fecha {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: #888;
+    margin: 0 0 0.25rem;
+}
+
+.ticket-pelicula {
+    font-size: 1.5rem;
+    margin: 0 0 0.25rem;
+}
+
+.ticket-funcion {
+    font-size: 0.875rem;
+    color: #555;
+    margin: 0;
+}
+
+.ticket-qr {
+    background: #f5f5f5;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+}
+
+.ticket-qr-codigo {
+    font-family: monospace;
+    font-size: 1.25rem;
+    letter-spacing: 0.15em;
+    margin: 0 0 0.25rem;
+}
+
+.ticket-qr-ayuda {
+    font-size: 0.75rem;
+    color: #888;
+    margin: 0;
+}
+
+.ticket-datos {
+    display: flex;
+    justify-content: space-around;
+    margin: 0 0 1.5rem;
+    text-align: left;
+}
+
+.ticket-dato dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: #888;
+    margin-bottom: 0.25rem;
+}
+
+.ticket-dato dd {
+    font-size: 0.875rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.ticket-precios {
+    border-top: 1px dashed #ccc;
+    padding-top: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+    font-size: 0.875rem;
+}
+
+.ticket-precios-linea {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+
+.ticket-precios-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #111;
+}
+
+.ticket-acciones {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.boton-primario,
+.boton-secundario {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.boton-primario {
+    background: #111;
+    color: #fff;
+}
+
+.boton-secundario {
+    background: #eee;
+    color: #111;
+}
+
+.ticket-cancelar {
+    font-size: 0.75rem;
+    color: #888;
+    margin: 0;
+}
+
+.link-cancelar {
+    background: none;
+    border: none;
+    color: #c00;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+}
+
+.ticket-cancelar-ayuda {
+    margin-left: 0.5rem;
+}
+
+.ticket-cancelada {
+    color: #c00;
+    font-weight: 600;
+    margin: 0;
+}
