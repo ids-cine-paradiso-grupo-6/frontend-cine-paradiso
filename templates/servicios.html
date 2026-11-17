@@ -48,18 +48,18 @@
                 reloj.textContent = "00:00";
                 window.location.href = urlExpirado;
                 return;
+            }
+            const min = String(Math.floor(restantes / 60)).padStart(2, "0");
+            const seg = String(restantes % 60).padStart(2, "0");
+            reloj.textContent = `${min}:${seg}`;
+            restantes--;
         }
-        const min = String(Math.floor(restantes / 60)).padStart(2, "0");
-        const seg = String(restantes % 60).padStart(2, "0");
-        reloj.textContent = `${min}:${seg}`;
-        restantes--;
-    }
 
-    tick();
-    setInterval(tick, 1000);
-})();
-</script>
-{% endif %}
+        tick();
+        setInterval(tick, 1000);
+    })();
+    </script>
+    {% endif %}
 
     <!-- Cuerpo (catálogo y resumen) -->
     <div class="servicios">
