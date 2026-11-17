@@ -10,7 +10,7 @@
 <main class="pagina-servicios">
 
     <!-- Volver a butacas -->
-    <a href="{{ url_for('cartelera') }}" class="volver">
+    <a href="{{ url_for('funciones_cliente.seleccionar_butacas', id=funcion.id) }}" class="volver">
         <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="volver-icono">
         <span>Volver a butacas</span>
     </a>
@@ -48,7 +48,7 @@
             <!-- Grilla de productos -->
             <div class="productos-grilla">
                 {% for servicio in servicios %}
-                <article class="producto-card" data-categoria="{{ servicio.tipo }}" data-id="{{ servicio.id }}"
+                <article class="producto-card" data-categoria="{{ servicio.categoria_tab }}" data-id="{{ servicio.id }}"
                     data-precio="{{ servicio.precio }}" data-nombre="{{ servicio.nombre }}">
 
                     <!-- Imagen servicios -->
@@ -159,7 +159,7 @@
             </div>
 
             <!-- Botón continuar -->
-            <form action="{{ url_for('pago') }}" method="get" id="form-servicios">
+            <form action="{{ url_for('servicios_cliente.elegir_servicios') }}" method="post" id="form-servicios">
                 <input type="hidden" name="funcion_id" value="{{ request.args.get('funcion_id', '') }}">
                 {% for b in request.args.getlist('butacas') %}
                 <input type="hidden" name="butacas" value="{{ b }}">
