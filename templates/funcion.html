@@ -31,7 +31,7 @@
     </div>
 
     <!-- Cuerpo (sala y resumen)-->
-    <form class="compra" action="{{ url_for('servicios') }}">
+    <form class="compra" action="{{ url_for('funciones_cliente.seleccionar_butacas', id=funcion.id) }}" method="post">
         <input type="hidden" name="funcion_id" value="{{ funcion.id }}">
         <input type="hidden" id="precio-unitario" value="{{ funcion.precio | default(7500) }}">
 
