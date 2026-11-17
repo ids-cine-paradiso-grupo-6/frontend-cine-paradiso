@@ -9,11 +9,13 @@ from src.routes.auth_cliente_routes import auth_cliente_bp
 from src.routes.escaner_routes import escaner_bp
 from src.routes.estadisticas_routes import estadisticas_bp
 from src.routes.funciones_admin_routes import funciones_admin_bp
+from src.routes.funciones_cliente_routes import funciones_cliente_bp
 from src.routes.locales_salas_routes import locales_salas_bp
 from src.routes.peliculas_routes import peliculas_bp
 from src.routes.compras_routes import compras_bp
 from src.routes.peliculas_admin_routes import peliculas_admin_bp
 from src.routes.servicios_admin_routes import servicios_admin_bp
+from src.routes.servicios_cliente_routes import servicios_cliente_bp
 from src.routes.usuarios_cliente_routes import usuarios_cliente_bp
 from src.routes.usuarios_admin_routes import usuarios_admin_bp
 from src.services.funciones_admin_service import obtener_funciones
@@ -32,8 +34,10 @@ app.register_blueprint(estadisticas_bp)
 app.register_blueprint(peliculas_bp)
 app.register_blueprint(peliculas_admin_bp)
 app.register_blueprint(funciones_admin_bp)
+app.register_blueprint(funciones_cliente_bp)
 app.register_blueprint(locales_salas_bp)
 app.register_blueprint(servicios_admin_bp)
+app.register_blueprint(servicios_cliente_bp)
 app.register_blueprint(usuarios_cliente_bp)
 app.register_blueprint(usuarios_admin_bp)
 app.register_blueprint(escaner_bp)
