@@ -10,7 +10,7 @@
 <main class="pagina-servicios">
 
     <!-- Volver a butacas -->
-    <a href="{{ url_for('cartelera') }}" class="volver">
+    <a href="{{ url_for('funciones_cliente.seleccionar_butacas', id=funcion.id) }}" class="volver">
         <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="volver-icono">
         <span>Volver a butacas</span>
     </a>
@@ -30,6 +30,37 @@
         </ol>
     </div>
 
+    <!-- Contador de 5 minutos -->
+    {% if segundos_restantes is defined and segundos_restantes > 0 %}
+    <div id="banner-temporizador" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:0.9rem 1.25rem; margin-bottom:1.5rem; border-radius:8px; background:rgba(215, 169, 75, 0.14); border:1px solid #d7a94b; color:#f5e6c4;">
+        <span>⏳ Tenés tiempo limitado para completar tu compra antes de que se liberen las butacas:</span>
+        <strong id="reloj-reserva" style="font-size:1.2rem; font-variant-numeric:tabular-nums; color:#ffd166;">05:00</strong>
+    </div>
+
+    <script>
+    (function () {
+        let restantes = {{ segundos_restantes | int }};
+        const reloj = document.getElementById("reloj-reserva");
+        const urlExpirado = "{{ url_for('servicios_cliente.compra_expirada') }}";
+
+        function tick() {
+            if (restantes <= 0) {
+                reloj.textContent = "00:00";
+                window.location.href = urlExpirado;
+                return;
+            }
+            const min = String(Math.floor(restantes / 60)).padStart(2, "0");
+            const seg = String(restantes % 60).padStart(2, "0");
+            reloj.textContent = `${min}:${seg}`;
+            restantes--;
+        }
+
+        tick();
+        setInterval(tick, 1000);
+    })();
+    </script>
+    {% endif %}
+
     <!-- Cuerpo (catálogo y resumen) -->
     <div class="servicios">
 
@@ -48,7 +79,7 @@
             <!-- Grilla de productos -->
             <div class="productos-grilla">
                 {% for servicio in servicios %}
-                <article class="producto-card" data-categoria="{{ servicio.tipo }}" data-id="{{ servicio.id }}"
+                <article class="producto-card" data-categoria="{{ servicio.categoria_tab }}" data-id="{{ servicio.id }}"
                     data-precio="{{ servicio.precio }}" data-nombre="{{ servicio.nombre }}">
 
                     <!-- Imagen servicios -->
@@ -159,7 +190,7 @@
             </div>
 
             <!-- Botón continuar -->
-            <form action="{{ url_for('pago') }}" method="get" id="form-servicios">
+            <form action="{{ url_for('servicios_cliente.elegir_servicios') }}" method="post" id="form-servicios">
                 <input type="hidden" name="funcion_id" value="{{ request.args.get('funcion_id', '') }}">
                 {% for b in request.args.getlist('butacas') %}
                 <input type="hidden" name="butacas" value="{{ b }}">
