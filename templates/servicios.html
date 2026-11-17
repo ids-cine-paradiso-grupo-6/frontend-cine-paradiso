@@ -30,6 +30,37 @@
         </ol>
     </div>
 
+    <!-- Contador de 5 minutos -->
+    {% if segundos_restantes is defined and segundos_restantes > 0 %}
+    <div id="banner-temporizador" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:0.9rem 1.25rem; margin-bottom:1.5rem; border-radius:8px; background:rgba(215, 169, 75, 0.14); border:1px solid #d7a94b; color:#f5e6c4;">
+        <span>⏳ Tenés tiempo limitado para completar tu compra antes de que se liberen las butacas:</span>
+        <strong id="reloj-reserva" style="font-size:1.2rem; font-variant-numeric:tabular-nums; color:#ffd166;">05:00</strong>
+    </div>
+
+    <script>
+    (function () {
+        let restantes = {{ segundos_restantes | int }};
+        const reloj = document.getElementById("reloj-reserva");
+        const urlExpirado = "{{ url_for('servicios_cliente.compra_expirada') }}";
+
+        function tick() {
+            if (restantes <= 0) {
+                reloj.textContent = "00:00";
+                window.location.href = urlExpirado;
+                return;
+        }
+        const min = String(Math.floor(restantes / 60)).padStart(2, "0");
+        const seg = String(restantes % 60).padStart(2, "0");
+        reloj.textContent = `${min}:${seg}`;
+        restantes--;
+    }
+
+    tick();
+    setInterval(tick, 1000);
+})();
+</script>
+{% endif %}
+
     <!-- Cuerpo (catálogo y resumen) -->
     <div class="servicios">
 
