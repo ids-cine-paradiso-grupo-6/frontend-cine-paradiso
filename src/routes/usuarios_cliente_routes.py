@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, flash, redirect, url_for, session
 from src.services.usuarios_cliente_service import obtener_perfil, modificar_perfil
+from src.services.compras_service import obtener_entradas_activas, obtener_peliculas_vistas
 from src.validators.usuarios_cliente_validator import validar_perfil_form
 from src.utils import sacar_mensaje, sacar_iniciales, sesion_cliente_vencida
 
@@ -36,9 +37,21 @@ def perfil():
         return redirect(url_for("home"))
 
     iniciales = sacar_iniciales(perfil_data.get("nombre_completo", ""))
-    
-    # Mockeos temporales
-    entradas = [] 
-    vistas = []
+
+    entradas, status_entradas = obtener_entradas_activas(token)
+    if status_entradas >= 400:
+        flash(sacar_mensaje(entradas, status_entradas), "danger")
+        entradas = []
+    else:
+        for entrada in entradas:
+            fecha_hora = entrada.get("fecha_hora", "")
+            entrada["fecha"] = fecha_hora[:10]
+            entrada["hora"] = fecha_hora[11:16]
+            entrada["butacas"] = f'{entrada.get("fila", "")}{entrada.get("numero", "")}'
+
+    vistas, status_vistas = obtener_peliculas_vistas(token)
+    if status_vistas >= 400:
+        flash(sacar_mensaje(vistas, status_vistas), "danger")
+        vistas = []
 
     return render_template("perfil.html", usuario=perfil_data, iniciales=iniciales, entradas=entradas, vistas=vistas)
