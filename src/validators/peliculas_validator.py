@@ -4,7 +4,6 @@ def validar_pelicula_form(form):
     errores = []
 
     datos = {
-        "imdb_id": leer_texto(form, "imdb_id", "Código IMDb (único)", errores, obligatorio=True, max_largo=50),
         "titulo": leer_texto(form, "titulo", "Título", errores, obligatorio=True, max_largo=200),
         "sinopsis": leer_texto(form, "sinopsis", "Sinopsis", errores),
         "duracion_min": leer_entero(form, "duracion_min", "Duración (minutos)", errores, obligatorio=True, minimo=1, maximo=1000),
