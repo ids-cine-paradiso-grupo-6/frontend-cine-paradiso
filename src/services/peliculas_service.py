@@ -32,3 +32,6 @@ def modificar_pelicula(id, datos, token):
 
 def eliminar_pelicula(id, token):
     return api_client.delete(f"/peliculas/{id}", token=token)
+
+def importar_pelicula_omdb(busqueda, token):
+    return api_client.post("/peliculas/importar", {"busqueda": busqueda}, token=token)

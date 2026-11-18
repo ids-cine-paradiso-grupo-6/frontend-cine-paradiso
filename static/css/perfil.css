@@ -112,6 +112,10 @@
     background-color: var(--fondo);
 }
 
+.tarjeta-entrada + .tarjeta-entrada {
+    margin-top: 16px;
+}
+
 .entrada-datos {
     display: flex;
     flex: 1;
@@ -124,12 +128,33 @@
     color: var(--blanco);
 }
 
+.entrada-qr summary {
+    width: fit-content;
+    color: var(--dorado);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.entrada-qr code {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--borde);
+    color: var(--blanco);
+    user-select: all;
+}
+
+.entradas-vacias {
+    color: var(--texto-apagado);
+}
+
 /*por ahora un cuadrado gris hasta que tengamos los afiches*/
 .poster {
     width: 112px;
     height: 125px;
     flex-shrink: 0;
     background-color: var(--borde);
+    object-fit: cover;
 }
 
 .poster-chico {

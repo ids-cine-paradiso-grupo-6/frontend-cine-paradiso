@@ -1,4 +1,4 @@
-from flask import Blueprint
+from flask import Blueprint, request, flash, session, redirect, url_for
 
 from src import fechas
 from src.abm import registrar_rutas
@@ -9,14 +9,14 @@ from src.services.peliculas_service import (
     crear_pelicula,
     modificar_pelicula,
     eliminar_pelicula,
+    importar_pelicula_omdb
 )
-from src.utils import celda_estado
+from src.utils import celda_estado, sacar_mensaje, validar_admin
 from src.validators.peliculas_validator import validar_pelicula_form
 
 peliculas_bp = Blueprint("peliculas", __name__)
 
 CAMPOS = [
-    {"nombre": "imdb_id", "etiqueta": "Código IMDb (único)", "tipo": "texto", "obligatorio": True, "max_largo": 50},
     {"nombre": "titulo", "etiqueta": "Título", "tipo": "texto", "obligatorio": True, "max_largo": 200},
     {"nombre": "sinopsis", "etiqueta": "Sinopsis", "tipo": "textarea"},
     {"nombre": "duracion_min", "etiqueta": "Duración (minutos)", "tipo": "entero", "obligatorio": True, "minimo": 1, "maximo": 1000},
@@ -115,3 +115,23 @@ CONFIG = {
 }
 
 registrar_rutas(peliculas_bp, CONFIG)
+
+@peliculas_bp.route("/admin/peliculas/importar", methods=["POST"])
+def importar_imdb():
+    acceso = validar_admin()
+    if acceso:
+        return acceso
+
+    busqueda = request.form.get("busqueda", "").strip()
+    if not busqueda:
+        flash("Ingresá un título o un código de IMDb.", "danger")
+        return redirect(url_for("peliculas.listar_peliculas"))
+
+    respuesta, status = importar_pelicula_omdb(busqueda, session["token"])
+    if status >= 400:
+        flash(sacar_mensaje(respuesta, status), "danger")
+        return redirect(url_for("peliculas.listar_peliculas"))
+
+    mensaje = respuesta.get("mensaje") or "Película importada correctamente."
+    flash(mensaje, "success")
+    return redirect(url_for("peliculas.listar_peliculas"))

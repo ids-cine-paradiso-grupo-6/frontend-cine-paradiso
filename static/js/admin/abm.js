@@ -1,8 +1,23 @@
-// Pide confirmación antes de enviar los formularios que tienen data-confirmar
-// (por ejemplo el botón "Eliminar"). No hace ningún pedido al backend:
-// solo muestra un cuadro de confirmación del navegador.
-//
-// Todo está dentro de una función para no dejar variables globales.
+document.addEventListener("DOMContentLoaded", () => {
+    const btnAbrir = document.getElementById("btn-abrir-imdb");
+    const modalImdb = document.getElementById("modal-imdb");
+    const btnCerrar = document.getElementById("btn-cerrar-modal");
+    const inputBuscar = document.getElementById("input-imdb-modal");
+
+    if (btnAbrir && modalImdb) {
+        btnAbrir.addEventListener("click", (e) => {
+            e.preventDefault();
+            modalImdb.style.display = "flex";
+            if (inputBuscar) inputBuscar.focus();
+        });
+    }
+
+    if (btnCerrar && modalImdb) {
+        btnCerrar.addEventListener("click", () => {
+            modalImdb.style.display = "none";
+        });
+    }
+});
 
 function iniciarConfirmaciones() {
     var formularios = document.querySelectorAll("form[data-confirmar]");
