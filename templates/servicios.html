@@ -189,12 +189,19 @@
                 </div>
             </div>
 
-            <!-- Botón continuar -->
-            <form action="{{ url_for('servicios_cliente.elegir_servicios') }}" method="post" id="form-servicios">
-                <input type="hidden" name="funcion_id" value="{{ request.args.get('funcion_id', '') }}">
-                {% for b in request.args.getlist('butacas') %}
-                <input type="hidden" name="butacas" value="{{ b }}">
-                {% endfor %}
+            <!-- Botón continuar: vuelve a GET a /pago con los datos por query string -->
+            <form action="{{ url_for('pago') }}" method="get" id="form-servicios">
+                <input type="hidden" name="funcion_id" value="{{ request.args.get('funcion_id', funcion.id) }}">
+                {% set butacas_qs = request.args.getlist('butacas') %}
+                {% if butacas_qs %}
+                    {% for b in butacas_qs %}
+                    <input type="hidden" name="butacas" value="{{ b }}">
+                    {% endfor %}
+                {% else %}
+                    {% for b in butacas %}
+                    <input type="hidden" name="butacas" value="{{ b }}">
+                    {% endfor %}
+                {% endif %}
                 <input type="hidden" name="servicios_json" id="servicios-json" value="[]">
                 <button type="submit" class="boton-continuar" id="btn-continuar">
                     CONTINUAR AL PAGO

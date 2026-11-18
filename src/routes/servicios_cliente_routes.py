@@ -71,7 +71,28 @@ def elegir_servicios():
         session["compra_en_curso"] = compra
         session.modified = True
 
-        return redirect(url_for("pago"))
+        # CAMBIO: propagar funcion_id, butacas y servicios_json por query string
+        # para que el flujo GET funcione aunque la sesión falle o se pierda.
+        servicios_json_final = json.dumps([
+            {"id_servicio": s["servicio_id"], "cantidad": s["cantidad"]}
+            for s in seleccionados
+        ])
+        return redirect(url_for(
+            "pago",
+            funcion_id=compra["funcion_id"],
+            butacas=compra["butacas_codigos"],
+            servicios_json=servicios_json_final,
+        ))
+
+    # Fallback para GET directo a /servicios?funcion_id=...&butacas=...
+    # (por si el usuario refresca o vuelve atrás).
+    funcion_id_args = request.args.get("funcion_id")
+    butacas_args = request.args.getlist("butacas")
+
+    if funcion_id_args:
+        compra["funcion_id"] = int(funcion_id_args)
+    if butacas_args:
+        compra["butacas_codigos"] = butacas_args
 
     return render_template(
         "servicios.html",
