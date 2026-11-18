@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session, flash
 
 from src.cartelera import armar_cartelera, armar_dias, armar_generos
 from src.constants import CANTIDAD_DIAS_CARTELERA, SECRET_KEY
@@ -9,10 +9,13 @@ from src.routes.auth_cliente_routes import auth_cliente_bp
 from src.routes.escaner_routes import escaner_bp
 from src.routes.estadisticas_routes import estadisticas_bp
 from src.routes.funciones_admin_routes import funciones_admin_bp
+from src.routes.funciones_cliente_routes import funciones_cliente_bp
 from src.routes.locales_salas_routes import locales_salas_bp
 from src.routes.peliculas_routes import peliculas_bp
+from src.routes.compras_routes import compras_bp
 from src.routes.peliculas_admin_routes import peliculas_admin_bp
 from src.routes.servicios_admin_routes import servicios_admin_bp
+from src.routes.servicios_cliente_routes import servicios_cliente_bp
 from src.routes.usuarios_cliente_routes import usuarios_cliente_bp
 from src.routes.usuarios_admin_routes import usuarios_admin_bp
 from src.services.funciones_admin_service import obtener_funciones
@@ -31,11 +34,14 @@ app.register_blueprint(estadisticas_bp)
 app.register_blueprint(peliculas_bp)
 app.register_blueprint(peliculas_admin_bp)
 app.register_blueprint(funciones_admin_bp)
+app.register_blueprint(funciones_cliente_bp)
 app.register_blueprint(locales_salas_bp)
 app.register_blueprint(servicios_admin_bp)
+app.register_blueprint(servicios_cliente_bp)
 app.register_blueprint(usuarios_cliente_bp)
 app.register_blueprint(usuarios_admin_bp)
 app.register_blueprint(escaner_bp)
+app.register_blueprint(compras_bp)
 
 def mostrar_cartelera(tab):
     # dia es cuantos dias despues de hoy (0 hoy, 1 mañana...), si viene cualquier cosa uso hoy
@@ -204,43 +210,79 @@ def proximamente():
 def experiencias():
     return render_template("base.html")
 
-@app.route("/funcion/<id>/butacas")
-def funcion(id):
-    funcion_data = {
-        "id": id,
-        "pelicula": "La noche del cazador",
-        "fecha_texto": "Jueves, 18 de septiembre",
-        "hora_texto": "20:45 hs",
-        "duracion_texto": "1h33m",
-        "local": "Palermo",
-        "sala": "Sala 3",
-        "precio": 7500
-    }
+@app.route("/pago", methods=["GET", "POST"])
+def pago():
+    token = session.get("token")
+    if not token:
+        return redirect(url_for("auth_cliente.login"))
 
-    letras = ["A", "B", "C", "D", "E", "F"]
-    ocupadas = {"A3", "B4", "B5", "C9", "D1", "D6", "E4", "E9", "F3"}
-    seleccionadas = ["D4", "D5"]
+    if request.method == "POST":
+        funcion_id_raw = request.form.get("funcion_id")
+        butacas_codigos = request.form.getlist("butacas")
+        servicios_json_raw = request.form.get("servicios_json", "[]")
+    else:
+        funcion_id_raw = request.args.get("funcion_id")
+        butacas_codigos = request.args.getlist("butacas")
+        servicios_json_raw = request.args.get("servicios_json", "[]")
 
-    filas = []
-    for letra in letras:
-        butacas = []
-        for num in range(1, 13):
-            cod = f"{letra}{num}"
-            butacas.append({"codigo": cod, "ocupada": cod in ocupadas})
-        filas.append({"letra": letra, "butacas": butacas})
-
-    total = f"{len(seleccionadas) * 7500:,}".replace(",", ".")
-
-    return render_template(
-        "funcion.html",
-        funcion=funcion_data,
-        filas=filas,
-        seleccionadas=seleccionadas,
-        total=total
+    from src.validators.compras_validator import (
+        validar_datos_pago_form,
+        parsear_servicios_json,
+        resolver_butacas_por_codigos,
+        detectar_paso_error_backend,
     )
+    from src.services import api_client
+    from src.services.compras_service import crear_compra
 
-@app.route("/servicios")
-def servicios():
+    try:
+        datos = validar_datos_pago_form(funcion_id_raw, butacas_codigos)
+    except ValueError as exc:
+        flash(str(exc), "error")
+        return redirect(url_for("cartelera"))
+
+    id_funcion = datos["id_funcion"]
+    butacas_codigos = datos["butacas"]
+    servicios_payload = parsear_servicios_json(servicios_json_raw)
+
+    def _redirigir_al_paso(paso):
+        if paso == "butacas":
+            return redirect(url_for("funcion", id=id_funcion))
+        if paso == "servicios":
+            return redirect(url_for(
+                "servicios",
+                funcion_id=id_funcion,
+                butacas=butacas_codigos,
+                servicios_json=servicios_json_raw,
+            ))
+        if paso == "pago":
+            return redirect(url_for(
+                "pago",
+                funcion_id=id_funcion,
+                butacas=butacas_codigos,
+                servicios_json=servicios_json_raw,
+            ))
+        return redirect(url_for("cartelera"))
+
+    if request.method == "POST":
+        butacas_backend, status = api_client.get(f"/funciones/{id_funcion}/butacas", token=token)
+        if status >= 400 or not isinstance(butacas_backend, list):
+            flash("No se pudieron obtener las butacas de la función.", "error")
+            return _redirigir_al_paso("butacas")
+
+        butacas_ids, faltantes = resolver_butacas_por_codigos(butacas_backend, butacas_codigos)
+        if faltantes:
+            flash(f"No existen las butacas: {', '.join(faltantes)}.", "error")
+            return _redirigir_al_paso("butacas")
+
+        respuesta, status = crear_compra(id_funcion, butacas_ids, servicios_payload, token)
+        if status >= 400 or not isinstance(respuesta, dict) or "id" not in respuesta:
+            mensaje = sacar_mensaje(respuesta, status)
+            paso = detectar_paso_error_backend(mensaje)
+            flash(mensaje, "error")
+            return _redirigir_al_paso(paso)
+
+        return redirect(url_for("compras.detalle_compra", id_compra=respuesta["id"]))
+
     funcion_data = {
         "pelicula": "La noche del cazador",
         "fecha_texto": "Jueves, 18 de septiembre",
@@ -250,127 +292,51 @@ def servicios():
         "sala": "Sala 3"
     }
 
-    butacas = ["D4", "D5"]
-    entradas_total = f"{len(butacas) * 7500:,}".replace(",", ".")
+    catalogo_por_id = {s["id"]: s for s in _catalogo_servicios_hardcodeado()}
+    servicios_elegidos = []
+    servicios_total_num = 0.0
+    for s in servicios_payload:
+        info = catalogo_por_id.get(s["id_servicio"])
+        if not info:
+            continue
+        subtotal = info["precio"] * s["cantidad"]
+        servicios_total_num += subtotal
+        servicios_elegidos.append({
+            "nombre": info["nombre"],
+            "cantidad": s["cantidad"],
+            "subtotal_fmt": f"{subtotal:,.0f}".replace(",", "."),
+        })
 
-    servicios_data = [
-        {
-            "id": 1,
-            "nombre": "Combo Pochoclo Grande + 2 Gaseosas",
-            "descripcion": "Balde gigante de pochoclo y dos vasos de 500ml",
-            "precio": 10000,
-            "precio_fmt": "10.000",
-            "tipo": "combos",
-            "disponible": True
-        },
-        {
-            "id": 2,
-            "nombre": "Combo Pochoclo Mediano + Gaseosa",
-            "descripcion": "Pochoclo mediano y un vaso de gaseosa de 350ml",
-            "precio": 7500,
-            "precio_fmt": "7.500",
-            "tipo": "combos",
-            "disponible": True
-        },
-        {
-            "id": 3,
-            "nombre": "Combo Nachos + 2 Gaseosas",
-            "descripcion": "Porción grande de nachos con dip de queso y dos gaseosas",
-            "precio": 9000,
-            "precio_fmt": "9.000",
-            "tipo": "combos",
-            "disponible": True
-        },
-        {
-            "id": 4,
-            "nombre": "Nachos con Queso",
-            "descripcion": "Porción de nachos crujientes con dip de queso cheddar caliente",
-            "precio": 8000,
-            "precio_fmt": "8.000",
-            "tipo": "snacks",
-            "disponible": True
-        },
-        {
-            "id": 5,
-            "nombre": "Pochoclo Grande",
-            "descripcion": "Balde gigante de pochoclo salado o dulce",
-            "precio": 6000,
-            "precio_fmt": "6.000",
-            "tipo": "snacks",
-            "disponible": True
-        },
-        {
-            "id": 6,
-            "nombre": "Pancho con Papas",
-            "descripcion": "Pancho clásico con mostaza y kétchup acompañado de papas fritas",
-            "precio": 5500,
-            "precio_fmt": "5.500",
-            "tipo": "snacks",
-            "disponible": True
-        },
-        {
-            "id": 7,
-            "nombre": "Agua Mineral 500ml",
-            "descripcion": "Botella de agua mineral sin gas",
-            "precio": 1500,
-            "precio_fmt": "1.500",
-            "tipo": "bebidas",
-            "disponible": True
-        },
-        {
-            "id": 8,
-            "nombre": "Gaseosa 500ml",
-            "descripcion": "Vaso de gaseosa a elección: Coca-Cola, Sprite o Fanta",
-            "precio": 2000,
-            "precio_fmt": "2.000",
-            "tipo": "bebidas",
-            "disponible": True
-        },
-        {
-            "id": 9,
-            "nombre": "Cerveza Artesanal",
-            "descripcion": "Pinta de cerveza artesanal IPA o Golden de tirada",
-            "precio": 4500,
-            "precio_fmt": "4.500",
-            "tipo": "bebidas",
-            "disponible": True
-        },
-        {
-            "id": 10,
-            "nombre": "Estacionamiento por Función",
-            "descripcion": "Estacionamiento cubierto exclusivo dentro del complejo durante la función",
-            "precio": 2000,
-            "precio_fmt": "2.000",
-            "tipo": "estacionamiento",
-            "disponible": True
-        },
-        {
-            "id": 11,
-            "nombre": "Acceso VIP Sala Lounge",
-            "descripcion": "Acceso a la sala de espera preferencial con bebidas de cortesía",
-            "precio": 15000,
-            "precio_fmt": "15.000",
-            "tipo": "vip",
-            "disponible": True
-        },
-        {
-            "id": 12,
-            "nombre": "Butaca VIP Reclinable",
-            "descripcion": "Upgrade a butaca reclinable premium con mayor espacio y apoyabrazos doble",
-            "precio": 5000,
-            "precio_fmt": "5.000",
-            "tipo": "vip",
-            "disponible": True
-        }
-    ]
+    entradas_total_num = len(butacas_codigos) * 7500
+    total_num = entradas_total_num + servicios_total_num
 
     return render_template(
-        "servicios.html",
+        "pago.html",
+        reserva_id=1,
         funcion=funcion_data,
-        butacas=butacas,
-        entradas_total=entradas_total,
-        servicios=servicios_data
+        butacas=butacas_codigos,
+        servicios=servicios_elegidos,
+        entradas_total=f"{entradas_total_num:,.0f}".replace(",", "."),
+        servicios_total=f"{servicios_total_num:,.0f}".replace(",", "."),
+        total=f"{total_num:,.0f}".replace(",", ".")
     )
-    
+
+
+def _catalogo_servicios_hardcodeado():
+    return [
+        {"id": 1, "nombre": "Combo Pochoclo Grande + 2 Gaseosas", "precio": 10000},
+        {"id": 2, "nombre": "Combo Pochoclo Mediano + Gaseosa", "precio": 7500},
+        {"id": 3, "nombre": "Combo Nachos + 2 Gaseosas", "precio": 9000},
+        {"id": 4, "nombre": "Nachos con Queso", "precio": 8000},
+        {"id": 5, "nombre": "Pochoclo Grande", "precio": 6000},
+        {"id": 6, "nombre": "Pancho con Papas", "precio": 5500},
+        {"id": 7, "nombre": "Agua Mineral 500ml", "precio": 1500},
+        {"id": 8, "nombre": "Gaseosa 500ml", "precio": 2000},
+        {"id": 9, "nombre": "Cerveza Artesanal", "precio": 4500},
+        {"id": 10, "nombre": "Estacionamiento por Función", "precio": 2000},
+        {"id": 11, "nombre": "Acceso VIP Sala Lounge", "precio": 15000},
+        {"id": 12, "nombre": "Butaca VIP Reclinable", "precio": 5000},
+    ]
+
 if __name__ == "__main__":
     app.run("127.0.0.1", port=8080, debug=True)

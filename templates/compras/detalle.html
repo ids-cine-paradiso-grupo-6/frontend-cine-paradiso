@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Compra confirmada - Cine Paradiso{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/compras.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="pagina-ticket">
+
+    <div class="ticket">
+        <p class="ticket-eyebrow">COMPRA CONFIRMADA</p>
+        <h1 class="ticket-titulo">Todo listo.</h1>
+        <p class="ticket-subtitulo">Guardá este ticket. También lo enviamos a tu correo.</p>
+
+        <div class="ticket-hero">
+            <p class="ticket-fecha">JUEVES 18 SEP</p>
+            <h2 class="ticket-pelicula">La noche del cazador</h2>
+            <p class="ticket-funcion">20:45 · Sala 3</p>
+        </div>
+
+        {% if compra.entradas %}
+        <div class="ticket-qr">
+            <p class="ticket-qr-codigo">{{ compra.entradas[0].qr_codigo }}</p>
+            <p class="ticket-qr-ayuda">Presentá este código al ingresar</p>
+        </div>
+        {% endif %}
+
+        <dl class="ticket-datos">
+            <div class="ticket-dato">
+                <dt>SEDE</dt>
+                <dd>Palermo</dd>
+            </div>
+            <div class="ticket-dato">
+                <dt>BUTACAS</dt>
+                <dd>
+                    {% for e in compra.entradas %}
+                    {{ e.fila }}{{ e.numero }}{% if not loop.last %} · {% endif %}
+                    {% endfor %}
+                </dd>
+            </div>
+            <div class="ticket-dato">
+                <dt>FORMATO</dt>
+                <dd>4K · 2D</dd>
+            </div>
+        </dl>
+
+        <div class="ticket-precios">
+            <div class="ticket-precios-linea">
+                <span>Entradas</span>
+                <span>${{ compra.total }}</span>
+            </div>
+            {% if compra.servicios %}
+            <div class="ticket-precios-linea">
+                <span>Servicios</span>
+                <span>
+                    {% for s in compra.servicios %}
+                    {{ s.cantidad }} × {{ s.nombre }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </span>
+            </div>
+            {% endif %}
+            <div class="ticket-precios-total">
+                <span>TOTAL</span>
+                <span>${{ compra.total }}</span>
+            </div>
+        </div>
+
+        <div class="ticket-acciones">
+            <button type="button" class="boton-primario" onclick="window.print()">Guardar ticket</button>
+            <a href="{{ url_for('cartelera') }}" class="boton-secundario">Volver a cartelera</a>
+        </div>
+
+        {% if compra.estado != 'cancelada' %}
+        <p class="ticket-cancelar">
+            <button type="button" id="boton-cancelar" data-id="{{ compra.id }}" class="link-cancelar">
+                Cancelar entrada
+            </button>
+            <span class="ticket-cancelar-ayuda">Disponible hasta 2 h antes</span>
+        </p>
+        {% else %}
+        <p class="ticket-cancelada">Esta compra fue cancelada</p>
+        {% endif %}
+    </div>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/detalle_compra.js') }}"></script>
+{% endblock %}

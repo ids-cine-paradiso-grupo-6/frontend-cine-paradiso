@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, flash, redirect, url_for,
 from src.services.usuarios_cliente_service import obtener_perfil, modificar_perfil
 from src.services.compras_service import obtener_entradas_activas, obtener_peliculas_vistas
 from src.validators.usuarios_cliente_validator import validar_perfil_form
-from src.utils import sacar_mensaje, sacar_iniciales
+from src.utils import sacar_mensaje, sacar_iniciales, sesion_cliente_vencida
 
 usuarios_cliente_bp = Blueprint("usuarios_cliente", __name__)
 
@@ -19,6 +19,8 @@ def perfil():
                 flash(err, "danger")
         else:
             resultado, status = modificar_perfil(datos, token)
+            if status == 401:
+                return sesion_cliente_vencida()
             if status >= 400:
                 flash(sacar_mensaje(resultado, status), "danger")
             else:
@@ -28,6 +30,8 @@ def perfil():
                 session.modified = True
 
     perfil_data, status = obtener_perfil(token)
+    if status == 401:
+        return sesion_cliente_vencida()
     if status >= 400:
         flash("No se pudo cargar el perfil.", "danger")
         return redirect(url_for("home"))
