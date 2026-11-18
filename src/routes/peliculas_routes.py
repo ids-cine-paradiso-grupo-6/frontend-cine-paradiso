@@ -1,4 +1,4 @@
-from flask import Blueprint, request, flash, session
+from flask import Blueprint, request, flash, session, redirect, url_for
 
 from src import fechas
 from src.abm import registrar_rutas
@@ -116,23 +116,22 @@ CONFIG = {
 
 registrar_rutas(peliculas_bp, CONFIG)
 
-@peliculas_bp.route("/admin/peliculas/importar", methods=['POST'])
+@peliculas_bp.route("/admin/peliculas/importar", methods=["POST"])
 def importar_imdb():
     acceso = validar_admin()
     if acceso:
-        return {"error": "No autorizado."}, 401
+        return acceso
 
-    datos_frontend = request.get_json(silent=True) or {}
-    busqueda = (datos_frontend.get("busqueda") or "").strip()
+    busqueda = request.form.get("busqueda", "").strip()
     if not busqueda:
-        return {"error": "Ingresa un titulo o un codigo de IMDB"}, 400
+        flash("Ingresá un título o un código de IMDb.", "danger")
+        return redirect(url_for("peliculas.listar_peliculas"))
 
     respuesta, status = importar_pelicula_omdb(busqueda, session["token"])
     if status >= 400:
-        return{"error": sacar_mensaje(respuesta, status)}, status
+        flash(sacar_mensaje(respuesta, status), "danger")
+        return redirect(url_for("peliculas.listar_peliculas"))
 
-    mensaje = respuesta.get("mensaje") or "Pelicula importada correctamente."
-    flash(mensaje, "succes")
-
-    pelicula = respuesta.get("datos") or {}
-    return {"ok": True, "pelicula_id": pelicula.get("id")}, 200
+    mensaje = respuesta.get("mensaje") or "Película importada correctamente."
+    flash(mensaje, "success")
+    return redirect(url_for("peliculas.listar_peliculas"))
