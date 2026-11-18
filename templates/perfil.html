@@ -45,19 +45,31 @@
     </form>
 
     <section class="entradas">
-        <h2>Mis entradas activas <span class="badge">{{ entradas|length }}</span></h2>
+        <h2>Mis Entradas activas <span class="badge">{{ entradas|length }}</span></h2>
+        {% if entradas %}
         {% for entrada in entradas %}
         <div class="tarjeta-entrada">
-            <div class="poster"></div>
+            {% if entrada.poster_url %}
+            <img src="{{ entrada.poster_url }}" alt="Afiche de {{ entrada.pelicula }}" class="poster">
+            {% else %}
+            <div class="poster" aria-hidden="true"></div>
+            {% endif %}
             <div class="entrada-datos">
                 <span class="letras-resaltadas">PRÓXIMA FUNCIÓN</span>
                 <h3>{{ entrada.pelicula }}</h3>
-                <span>{{ entrada.fecha }} · {{ entrada.hora }} · {{ entrada.sucursal }}</span>
+                <span>{{ entrada.fecha }} · {{ entrada.hora }} · {{ entrada.sucursal }} · {{ entrada.sala }}</span>
                 <strong>Butacas {{ entrada.butacas }}</strong>
+                <details class="entrada-qr">
+                    <summary>VER CÓDIGO DE ENTRADA</summary>
+                    <code>{{ entrada.qr_codigo }}</code>
+                </details>
             </div>
             <button type="button" class="boton-primario">VER QR</button>
         </div>
         {% endfor %}
+        {% else %}
+        <p class="entradas-vacias">No tenés entradas activas para próximas funciones.</p>
+        {% endif %}
     </section>
 
     <span class="letras-resaltadas">TU HISTORIA</span>
@@ -65,13 +77,20 @@
     <div class="vistas">
         {% for pelicula in vistas %}
         <div class="vista">
-            <div class="poster poster-chico"></div>
+            {% if pelicula.poster_url %}
+            <img src="{{ pelicula.poster_url }}" alt="Afiche de {{ pelicula.titulo }}" class="poster poster-chico">
+            {% else %}
+            <div class="poster poster-chico" aria-hidden="true"></div>
+            {% endif %}
             <div class="vista-datos">
                 <h3>{{ pelicula.titulo }}</h3>
-                <span>{{ pelicula.generos }}</span>
+                <span>{{ pelicula.generos or "Géneros no disponibles" }}</span>
+                <span>Asististe el {{ pelicula.fecha_vista[:10] }}</span>
             </div>
             <img src="{{ url_for('static', filename='img/estrella.svg') }}" alt="" class="estrella">
         </div>
+        {% else %}
+        <p class="entradas-vacias">Todavía no tenés funciones a las que hayas asistido.</p>
         {% endfor %}
     </div>
 </main>
