@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 20px;">
+    <dialog open class="popup-login restablecer">
+        <div class="encabezado-login">
+            <h1 class="titulo-login">Cine Paradiso</h1>
+            <h5 class="subtitulo-login">Tu cine de confianza</h5>
+        </div>
+
+        <div id="panel-restablecer">
+            <h1>Creá tu nueva contraseña.</h1>
+            <h5>Ingresá la nueva contraseña para tu cuenta.</h5>
+
+            {% if error %}
+            <p class="mensaje-error">{{ error }}</p>
+            {% endif %}
+
+            <form class="formulario" method="post" action="{{ url_for('restablecer_submit', token=token) }}" onsubmit="this.querySelector('button[type=submit]').disabled = true; this.querySelector('button[type=submit]').innerText = 'Guardando...';">
+                <label class="etiqueta" for="restablecer-clave">NUEVA CONTRASEÑA</label>
+                <div class="campo">
+                    <img src="{{ url_for('static', filename='img/candado.svg') }}" alt="" class="campo-icono">
+                    <input type="password" id="restablecer-clave" name="nueva_clave" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                    <button type="button" class="ver-clave" aria-label="Mostrar contraseña">
+                        <img src="{{ url_for('static', filename='img/ojo.svg') }}" alt="" class="campo-icono">
+                    </button>
+                </div>
+
+                <button type="submit" class="boton-primario">
+                    <img src="{{ url_for('static', filename='img/candado.svg') }}" alt="" class="campo-icono">
+                    GUARDAR CONTRASEÑA
+                </button>
+
+                <a href="{{ url_for('auth_cliente.login') }}" class="link-dorado volver">← Volver al inicio de sesión</a>
+            </form>
+        </div>
+    </dialog>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const btnVerClave = document.querySelector('.ver-clave');
+        if (btnVerClave) {
+            btnVerClave.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('input');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                } else {
+                    input.type = 'password';
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

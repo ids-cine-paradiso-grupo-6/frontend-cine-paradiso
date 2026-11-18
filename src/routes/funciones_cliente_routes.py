@@ -128,7 +128,12 @@ def seleccionar_butacas(id):
         }
         session.modified = True
 
-        return redirect(url_for("servicios_cliente.elegir_servicios"))
+        # CAMBIO: redirigir con los datos por query string (flujo GET restaurado).
+        return redirect(url_for(
+            "servicios_cliente.elegir_servicios",
+            funcion_id=id,
+            butacas=codigos_elegidos,
+        ))
 
     return render_template(
         "funcion.html",

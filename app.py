@@ -1,4 +1,5 @@
 from datetime import date, timedelta
+import json
 
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 
@@ -20,7 +21,7 @@ from src.routes.usuarios_cliente_routes import usuarios_cliente_bp
 from src.routes.usuarios_admin_routes import usuarios_admin_bp
 from src.services.funciones_admin_service import obtener_funciones
 from src.services.peliculas_service import obtener_peliculas
-from src.utils import sacar_iniciales, sacar_mensaje
+from src.utils import sacar_iniciales, sacar_mensaje, formatear_numero
 
 app = Flask(__name__)
 
@@ -42,6 +43,7 @@ app.register_blueprint(usuarios_cliente_bp)
 app.register_blueprint(usuarios_admin_bp)
 app.register_blueprint(escaner_bp)
 app.register_blueprint(compras_bp)
+
 
 def mostrar_cartelera(tab):
     # dia es cuantos dias despues de hoy (0 hoy, 1 mañana...), si viene cualquier cosa uso hoy
@@ -70,13 +72,26 @@ def mostrar_cartelera(tab):
                            generos=armar_generos(peliculas), genero=genero,
                            en_cartel=en_cartel, proximas=proximas)
 
+
 @app.route("/")
 def home():
     return mostrar_cartelera("cartelera")
 
+
 @app.route("/cartelera")
 def cartelera():
     return mostrar_cartelera("cartelera")
+
+
+# Alias para mantener compatibilidad con las plantillas que utilizan url_for("funcion").
+# La ruta real está registrada en el blueprint funciones_cliente.
+app.add_url_rule(
+    "/funcion/<int:id>/butacas",
+    endpoint="funcion",
+    view_func=app.view_functions["funciones_cliente.seleccionar_butacas"],
+    methods=["GET", "POST"],
+)
+
 
 @app.route("/pelicula/<int:id>")
 def pelicula(id):
@@ -130,6 +145,7 @@ def pelicula(id):
             "activa": True,
         }
     }
+
     locales_funciones = [
         {
             "id": 1,
@@ -195,6 +211,7 @@ def pelicula(id):
             ]
         }
     ]
+
     pelicula = peliculas.get(id, peliculas[1])
     return render_template(
         "pelicula.html",
@@ -202,28 +219,26 @@ def pelicula(id):
         locales=locales_funciones
     )
 
+
 @app.route("/proximamente")
 def proximamente():
     return mostrar_cartelera("proximos")
+
 
 @app.route("/experiencias")
 def experiencias():
     return render_template("base.html")
 
+
 @app.route("/pago", methods=["GET", "POST"])
 def pago():
+    import time
     token = session.get("token")
+
     if not token:
         return redirect(url_for("auth_cliente.login"))
 
-    if request.method == "POST":
-        funcion_id_raw = request.form.get("funcion_id")
-        butacas_codigos = request.form.getlist("butacas")
-        servicios_json_raw = request.form.get("servicios_json", "[]")
-    else:
-        funcion_id_raw = request.args.get("funcion_id")
-        butacas_codigos = request.args.getlist("butacas")
-        servicios_json_raw = request.args.get("servicios_json", "[]")
+    compra = session.get("compra_en_curso") or {}
 
     from src.validators.compras_validator import (
         validar_datos_pago_form,
@@ -234,92 +249,254 @@ def pago():
     from src.services import api_client
     from src.services.compras_service import crear_compra
 
+    # Recuperar los datos enviados por el formulario o la URL.
+    if request.method == "POST":
+        funcion_id_raw = request.form.get("funcion_id")
+        butacas_codigos = request.form.getlist("butacas")
+        servicios_json_raw = request.form.get("servicios_json")
+    else:
+        funcion_id_raw = request.args.get("funcion_id")
+        butacas_codigos = request.args.getlist("butacas")
+        servicios_json_raw = request.args.get("servicios_json")
+
+    # Fallback a la sesión si no llegaron datos por form/URL.
+    if not funcion_id_raw:
+        funcion_id_raw = compra.get("funcion_id")
+
+    if not butacas_codigos:
+        butacas_codigos = compra.get("butacas_codigos", [])
+
+    if not servicios_json_raw:
+        servicios_sesion = compra.get("servicios", [])
+        servicios_para_pago = [
+            {
+                "id_servicio": servicio.get("servicio_id"),
+                "cantidad": servicio.get("cantidad", 1)
+            }
+            for servicio in servicios_sesion
+            if servicio.get("servicio_id") is not None
+        ]
+        servicios_json_raw = json.dumps(servicios_para_pago)
+
+    # Actualizar la sesión con lo que llegó por URL (GET), para que el timer siga vivo.
+    if request.method == "GET" and funcion_id_raw and butacas_codigos:
+        if not compra:
+            # Reconstruir la compra básica a partir de la URL.
+            compra = {
+                "funcion_id": int(funcion_id_raw),
+                "funcion": compra.get("funcion", {}),
+                "butacas_codigos": butacas_codigos,
+                "subtotal_entradas": 0.0,
+                "entradas_total_fmt": "0",
+                "servicios": [],
+                "subtotal_servicios": 0.0,
+                "servicios_total_fmt": "0",
+                "total_fmt": "0",
+                "bloqueo_expira": time.time() + 300,
+            }
+        else:
+            compra["funcion_id"] = int(funcion_id_raw)
+            compra["butacas_codigos"] = butacas_codigos
+        session["compra_en_curso"] = compra
+        session.modified = True
+
     try:
         datos = validar_datos_pago_form(funcion_id_raw, butacas_codigos)
     except ValueError as exc:
         flash(str(exc), "error")
+        if compra:
+            return redirect(url_for("servicios_cliente.elegir_servicios"))
         return redirect(url_for("cartelera"))
 
     id_funcion = datos["id_funcion"]
     butacas_codigos = datos["butacas"]
+
     servicios_payload = parsear_servicios_json(servicios_json_raw)
 
     def _redirigir_al_paso(paso):
         if paso == "butacas":
             return redirect(url_for("funcion", id=id_funcion))
         if paso == "servicios":
-            return redirect(url_for(
-                "servicios",
-                funcion_id=id_funcion,
-                butacas=butacas_codigos,
-                servicios_json=servicios_json_raw,
-            ))
+            return redirect(url_for("servicios_cliente.elegir_servicios"))
         if paso == "pago":
-            return redirect(url_for(
-                "pago",
-                funcion_id=id_funcion,
-                butacas=butacas_codigos,
-                servicios_json=servicios_json_raw,
-            ))
+            return redirect(url_for("pago"))
         return redirect(url_for("cartelera"))
 
     if request.method == "POST":
-        butacas_backend, status = api_client.get(f"/funciones/{id_funcion}/butacas", token=token)
+        butacas_backend, status = api_client.get(
+            f"/funciones/{id_funcion}/butacas",
+            token=token
+        )
+
         if status >= 400 or not isinstance(butacas_backend, list):
             flash("No se pudieron obtener las butacas de la función.", "error")
             return _redirigir_al_paso("butacas")
 
-        butacas_ids, faltantes = resolver_butacas_por_codigos(butacas_backend, butacas_codigos)
+        butacas_ids, faltantes = resolver_butacas_por_codigos(
+            butacas_backend,
+            butacas_codigos
+        )
+
         if faltantes:
             flash(f"No existen las butacas: {', '.join(faltantes)}.", "error")
             return _redirigir_al_paso("butacas")
 
-        respuesta, status = crear_compra(id_funcion, butacas_ids, servicios_payload, token)
+        respuesta, status = crear_compra(
+            id_funcion,
+            butacas_ids,
+            servicios_payload,
+            token
+        )
+
         if status >= 400 or not isinstance(respuesta, dict) or "id" not in respuesta:
             mensaje = sacar_mensaje(respuesta, status)
             paso = detectar_paso_error_backend(mensaje)
             flash(mensaje, "error")
             return _redirigir_al_paso(paso)
 
-        return redirect(url_for("compras.detalle_compra", id_compra=respuesta["id"]))
+        # Limpiar la compra en curso una vez confirmada.
+        session.pop("compra_en_curso", None)
 
-    funcion_data = {
+        return redirect(
+            url_for(
+                "compras.detalle_compra",
+                id_compra=respuesta["id"]
+            )
+        )
+
+    # GET: mostrar el resumen con los datos reales.
+    funcion_data = compra.get("funcion") or {
         "pelicula": "La noche del cazador",
         "fecha_texto": "Jueves, 18 de septiembre",
         "hora_texto": "20:45 hs",
         "duracion_texto": "1h33m",
         "local": "Palermo",
-        "sala": "Sala 3"
+        "sala": "Sala 3",
+        "precio_unitario": 7500,
     }
 
-    catalogo_por_id = {s["id"]: s for s in _catalogo_servicios_hardcodeado()}
+    # Servicios: preferir los que vienen en la URL, si no los de sesión.
     servicios_elegidos = []
     servicios_total_num = 0.0
-    for s in servicios_payload:
-        info = catalogo_por_id.get(s["id_servicio"])
-        if not info:
-            continue
-        subtotal = info["precio"] * s["cantidad"]
-        servicios_total_num += subtotal
-        servicios_elegidos.append({
-            "nombre": info["nombre"],
-            "cantidad": s["cantidad"],
-            "subtotal_fmt": f"{subtotal:,.0f}".replace(",", "."),
-        })
 
-    entradas_total_num = len(butacas_codigos) * 7500
+    if servicios_payload:
+        # Necesitamos el precio real, así que pedimos los servicios al backend.
+        catalogo, status_cat = api_client.get("/servicios", token=token)
+        if status_cat < 400 and isinstance(catalogo, list):
+            mapa = {s["id"]: s for s in catalogo if s.get("disponible", True)}
+            for item in servicios_payload:
+                srv = mapa.get(item["id_servicio"])
+                if not srv:
+                    continue
+                cantidad = item["cantidad"]
+                precio_unitario = float(srv.get("precio") or 0)
+                subtotal = precio_unitario * cantidad
+                servicios_total_num += subtotal
+                servicios_elegidos.append({
+                    "nombre": srv.get("nombre", ""),
+                    "cantidad": cantidad,
+                    "subtotal_fmt": formatear_numero(subtotal),
+                })
+    else:
+        for servicio in compra.get("servicios", []):
+            subtotal = float(servicio.get("subtotal", 0) or 0)
+            servicios_total_num += subtotal
+            servicios_elegidos.append({
+                "nombre": servicio.get("nombre", ""),
+                "cantidad": servicio.get("cantidad", 1),
+                "subtotal_fmt": servicio.get(
+                    "subtotal_fmt",
+                    formatear_numero(subtotal)
+                ),
+            })
+
+    # Entradas: usar el subtotal real de sesión o, si no hay, precio_unitario × cantidad.
+    precio_unitario = float(
+        (funcion_data.get("precio_unitario")
+         or funcion_data.get("precio")
+         or 7500)
+    )
+    entradas_total_num = float(
+        compra.get("subtotal_entradas")
+        or (precio_unitario * len(butacas_codigos))
+    )
+
+    entradas_total_fmt = formatear_numero(entradas_total_num)
+    servicios_total_fmt = formatear_numero(servicios_total_num)
     total_num = entradas_total_num + servicios_total_num
+    total_fmt = formatear_numero(total_num)
+
+    # Calcular segundos restantes del bloqueo (si existe).
+    segundos_restantes = 0
+    if compra.get("bloqueo_expira"):
+        segundos_restantes = int(compra["bloqueo_expira"] - time.time())
+        if segundos_restantes < 0:
+            segundos_restantes = 0
 
     return render_template(
         "pago.html",
-        reserva_id=1,
+        reserva_id=None,
         funcion=funcion_data,
         butacas=butacas_codigos,
         servicios=servicios_elegidos,
-        entradas_total=f"{entradas_total_num:,.0f}".replace(",", "."),
-        servicios_total=f"{servicios_total_num:,.0f}".replace(",", "."),
-        total=f"{total_num:,.0f}".replace(",", ".")
+        entradas_total=entradas_total_fmt,
+        servicios_total=servicios_total_fmt,
+        total=total_fmt,
+        segundos_restantes=segundos_restantes,
     )
+
+# ============================================================================
+# Confirmación de cuenta y restablecimiento de contraseña (links de mails)
+# ============================================================================
+
+@app.route("/confirmar/<token>")
+def confirmar_cuenta(token):
+    """El usuario hace click en el link del mail de bienvenida.
+    Llama al backend para confirmar la cuenta y redirige al login."""
+    from src.services import api_client
+
+    # La ruta en el backend es /auth/confirmar-cuenta y recibe el token por query param
+    respuesta, status = api_client.get(f"/auth/confirmar-cuenta?token={token}")
+    if status >= 400:
+        mensaje = sacar_mensaje(respuesta, status) if respuesta else "Token inválido o expirado."
+        flash(mensaje, "error")
+        return redirect(url_for("auth_cliente.login"))
+
+    flash("¡Cuenta confirmada! Ya podés iniciar sesión.", "success")
+    return redirect(url_for("auth_cliente.login"))
+
+
+@app.route("/restablecer/<token>")
+def restablecer_form(token):
+    """Muestra el form para cargar la nueva contraseña."""
+    return render_template("login/restablecer.html", token=token, error=None)
+
+
+@app.route("/restablecer/<token>", methods=["POST"])
+def restablecer_submit(token):
+    """Envía la nueva contraseña al backend."""
+    from src.services import api_client
+
+    nueva_clave = (request.form.get("nueva_clave") or "").strip()
+    if not nueva_clave or len(nueva_clave) < 6:
+        return render_template(
+            "login/restablecer.html",
+            token=token,
+            error="La contraseña debe tener al menos 6 caracteres.",
+        )
+
+    # La ruta en el backend es /auth/restablecer-clave
+    respuesta, status = api_client.post(
+        "/auth/restablecer-clave",
+        {"token": token, "nueva_clave": nueva_clave},
+    )
+
+    if status >= 400:
+        mensaje = sacar_mensaje(respuesta, status) if respuesta else "Token inválido o expirado."
+        return render_template("login/restablecer.html", token=token, error=mensaje)
+
+    flash("Contraseña restablecida. Iniciá sesión con tu nueva clave.", "success")
+    return redirect(url_for("auth_cliente.login"))
 
 
 def _catalogo_servicios_hardcodeado():
@@ -337,6 +514,7 @@ def _catalogo_servicios_hardcodeado():
         {"id": 11, "nombre": "Acceso VIP Sala Lounge", "precio": 15000},
         {"id": 12, "nombre": "Butaca VIP Reclinable", "precio": 5000},
     ]
+
 
 if __name__ == "__main__":
     app.run("127.0.0.1", port=8080, debug=True)
