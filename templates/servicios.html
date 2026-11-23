@@ -189,7 +189,7 @@
             </div>
 
             <!-- Botón confirmar: envía directamente el POST para registrar la compra sin paso de tarjeta -->
-            <form action="{{ url_for('servicios_cliente.confirmar_compra') }}" method="post" id="form-servicios">
+            <form action="{{ url_for('pago') }}" method="post" id="form-servicios">
                 <input type="hidden" name="funcion_id" value="{{ request.args.get('funcion_id', funcion.id) }}">
                 {% set butacas_qs = request.args.getlist('butacas') %}
                 {% if butacas_qs %}
