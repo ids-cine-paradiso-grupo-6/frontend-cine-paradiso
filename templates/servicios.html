@@ -18,7 +18,7 @@
     <!-- Encabezado (título e indicador de pasos) -->
     <div class="encabezado-compra">
         <div class="encabezado-compra-titulos">
-            <p class="paso-texto">PASO 3 DE 4</p>
+            <p class="paso-texto">PASO 3 DE 3</p>
             <h1 class="encabezado-compra-titulo">Agregá servicios</h1>
         </div>
 
@@ -26,7 +26,6 @@
             <li class="pasos-item pasos-item-completado" aria-label="Paso 1 completado">✓</li>
             <li class="pasos-item pasos-item-completado" aria-label="Paso 2 completado">✓</li>
             <li class="pasos-item pasos-item-actual" aria-current="step">3</li>
-            <li class="pasos-item">4</li>
         </ol>
     </div>
 
@@ -189,8 +188,8 @@
                 </div>
             </div>
 
-            <!-- Botón continuar: vuelve a GET a /pago con los datos por query string -->
-            <form action="{{ url_for('pago') }}" method="get" id="form-servicios">
+            <!-- Botón confirmar: envía directamente el POST para registrar la compra sin paso de tarjeta -->
+            <form action="{{ url_for('pago') }}" method="post" id="form-servicios">
                 <input type="hidden" name="funcion_id" value="{{ request.args.get('funcion_id', funcion.id) }}">
                 {% set butacas_qs = request.args.getlist('butacas') %}
                 {% if butacas_qs %}
@@ -204,14 +203,14 @@
                 {% endif %}
                 <input type="hidden" name="servicios_json" id="servicios-json" value="[]">
                 <button type="submit" class="boton-continuar" id="btn-continuar">
-                    CONTINUAR AL PAGO
+                    CONFIRMAR COMPRA
                     <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="boton-continuar-flecha">
                 </button>
             </form>
 
             <!-- Seguridad -->
             <p class="resumen-seguridad">
-                🔒 Compra protegida y pago seguro
+                🎟️ Confirmación inmediata de tus entradas
             </p>
 
         </aside>

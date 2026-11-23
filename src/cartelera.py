@@ -140,6 +140,10 @@ def armar_cartelera(peliculas, funciones, fecha, genero):
     proximas = []
 
     for pelicula in peliculas:
+        # Si la pelicula fue dada de baja en el backoffice, no se mostrará
+        if pelicula.get("activa") is False:
+            continue
+        
         if genero and genero not in nombres_generos(pelicula):
             continue
 
@@ -148,7 +152,9 @@ def armar_cartelera(peliculas, funciones, fecha, genero):
         if es_proxima(pelicula):
             proximas.append((fechas.leer_fecha(pelicula.get("fecha_estreno")), tarjeta))
         else:
-            en_cartel.append(tarjeta)
+            # Se mostrará la pelicula en la sección "En cartelera" si tiene al menos una función cargada
+            if tarjeta["horarios"]:
+                en_cartel.append(tarjeta)
 
     # los proximos los ordeno por fecha de estreno, el que sale antes primero
     proximas.sort(key=lambda par: par[0])
