@@ -42,10 +42,20 @@
         </div>
         <button type="button" class="burgerbutton" id="btn-menu">☰</button>
         {% if session.get("token") %}
-        <a href="{{ url_for('usuarios_cliente.perfil') }}" class="boton-icono" aria-label="Mi perfil">
-            <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
-            <span class="boton-texto">Mi perfil</span>
-        </a>
+            {% set usuario_actual = session.get("usuario") or {} %}
+            <div style="display: flex; align-items: center; gap: 10px; margin-left: auto;">
+                {% if usuario_actual.get("rol") == "admin" or usuario_actual.get("es_admin") %}
+                <a href="{{ url_for('estadisticas.dashboard') }}" class="boton-icono"
+                    style="border-color: var(--dorado); color: var(--dorado);" aria-label="Backoffice">
+                    <span class="boton-texto" style="display: inline; color: var(--dorado); font-weight: 700;">Backoffice</span>
+                </a>
+                {% endif %}
+                
+                <a href="{{ url_for('usuarios_cliente.perfil') }}" class="boton-icono" aria-label="Mi perfil">
+                    <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
+                    <span class="boton-texto">Mi perfil</span>
+                </a>
+            </div>
         {% else %}
         <button type="button" class="boton-icono" id="btn-login" aria-label="Iniciar sesión">
             <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
