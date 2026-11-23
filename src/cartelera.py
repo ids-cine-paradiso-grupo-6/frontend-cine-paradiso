@@ -153,7 +153,7 @@ def armar_cartelera(peliculas, funciones, fecha, genero):
             proximas.append((fechas.leer_fecha(pelicula.get("fecha_estreno")), tarjeta))
         else:
             # Se mostrará la pelicula en la sección "En cartelera" si tiene al menos una función cargada
-            if tarjeta["funciones_por_dia"]:
+            if tarjeta["horarios"]:
                 en_cartel.append(tarjeta)
 
     # los proximos los ordeno por fecha de estreno, el que sale antes primero
