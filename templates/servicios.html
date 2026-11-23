@@ -188,8 +188,8 @@
                 </div>
             </div>
 
-            <!-- Botón continuar: vuelve a GET a /pago con los datos por query string -->
-            <form action="{{ url_for('pago') }}" method="get" id="form-servicios">
+            <!-- Botón confirmar: envía directamente el POST para registrar la compra sin paso de tarjeta -->
+            <form action="{{ url_for('servicios_cliente.confirmar_compra') }}" method="post" id="form-servicios">
                 <input type="hidden" name="funcion_id" value="{{ request.args.get('funcion_id', funcion.id) }}">
                 {% set butacas_qs = request.args.getlist('butacas') %}
                 {% if butacas_qs %}
@@ -203,14 +203,14 @@
                 {% endif %}
                 <input type="hidden" name="servicios_json" id="servicios-json" value="[]">
                 <button type="submit" class="boton-continuar" id="btn-continuar">
-                    CONTINUAR AL PAGO
+                    CONFIRMAR COMPRA
                     <img src="{{ url_for('static', filename='img/flecha.svg') }}" alt="" class="boton-continuar-flecha">
                 </button>
             </form>
 
             <!-- Seguridad -->
             <p class="resumen-seguridad">
-                🔒 Compra protegida y pago seguro
+                🎟️ Confirmación inmediata de tus entradas
             </p>
 
         </aside>
