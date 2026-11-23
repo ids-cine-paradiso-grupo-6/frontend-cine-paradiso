@@ -316,10 +316,8 @@ def pago():
     def _redirigir_al_paso(paso):
         if paso == "butacas":
             return redirect(url_for("funcion", id=id_funcion))
-        if paso == "servicios":
+        if paso in ("servicios", "pago"):
             return redirect(url_for("servicios_cliente.elegir_servicios"))
-        if paso == "pago":
-            return redirect(url_for("pago"))
         return redirect(url_for("cartelera"))
 
     if request.method == "POST":
