@@ -443,6 +443,11 @@ def pago():
         segundos_restantes=segundos_restantes,
     )
 
+    # Ya no existe la pantalla de tarjeta: si entran por GET a /pago, redirigimos
+    if compra:
+        return redirect(url_for("servicios_cliente.elegir_servicios"))
+    return redirect(url_for("cartelera"))
+
 # ============================================================================
 # Confirmación de cuenta y restablecimiento de contraseña (links de mails)
 # ============================================================================
