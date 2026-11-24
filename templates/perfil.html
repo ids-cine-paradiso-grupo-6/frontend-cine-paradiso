@@ -65,6 +65,9 @@
                 </details>
             </div>
             <button type="button" class="boton-primario">VER QR</button>
+            <a href="{{ url_for('compras.descargar_entrada_pdf', id_compra=entrada.id_compra) }}" class="boton-primario">
+            DESCARGAR PDF
+        </a>
         </div>
         {% endfor %}
         {% else %}

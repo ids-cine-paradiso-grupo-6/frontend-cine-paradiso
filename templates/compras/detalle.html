@@ -15,22 +15,28 @@
         <p class="ticket-subtitulo">Guardá este ticket. También lo enviamos a tu correo.</p>
 
         <div class="ticket-hero">
-            <p class="ticket-fecha">JUEVES 18 SEP</p>
-            <h2 class="ticket-pelicula">La noche del cazador</h2>
-            <p class="ticket-funcion">20:45 · Sala 3</p>
+            <p class="ticket-fecha">{{ compra.funcion.fecha_hora[:10] if compra.funcion.fecha_hora else '-' }}</p>
+            <h2 class="ticket-pelicula">{{ compra.funcion.titulo_pelicula }}</h2>
+            <p class="ticket-funcion">{{ compra.funcion.fecha_hora[11:16] if compra.funcion.fecha_hora else '-' }} · {{ compra.funcion.nombre_sala }}</p>
         </div>
 
         {% if compra.entradas %}
         <div class="ticket-qr">
-            <p class="ticket-qr-codigo">{{ compra.entradas[0].qr_codigo }}</p>
-            <p class="ticket-qr-ayuda">Presentá este código al ingresar</p>
+            {% for e in compra.entradas %}
+            <p class="ticket-qr-codigo">
+                Butaca {{ e.fila }}{{ e.numero }}: {{ e.qr_codigo }}
+            </p>
+            {% endfor %}
+            <p class="ticket-qr-ayuda">
+                Presentá {{ 'este código' if compra.entradas|length == 1 else 'estos códigos' }} al ingresar
+            </p>
         </div>
         {% endif %}
 
         <dl class="ticket-datos">
             <div class="ticket-dato">
                 <dt>SEDE</dt>
-                <dd>Palermo</dd>
+                <dd>{{ compra.funcion.nombre_local }}</dd>
             </div>
             <div class="ticket-dato">
                 <dt>BUTACAS</dt>
@@ -68,7 +74,9 @@
         </div>
 
         <div class="ticket-acciones">
-            <button type="button" class="boton-primario" onclick="window.print()">Guardar ticket</button>
+            <a href="{{ url_for('compras.descargar_entrada_pdf', id_compra=compra.id) }}" class="boton-secundario">
+                Descargar PDF
+            </a>
             <a href="{{ url_for('cartelera') }}" class="boton-secundario">Volver a cartelera</a>
         </div>
 
