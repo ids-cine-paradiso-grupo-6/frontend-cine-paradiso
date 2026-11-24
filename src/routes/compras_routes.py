@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, session, flash
+from flask import Blueprint, render_template, request, redirect, url_for, session, flash, send_file
 
 from src.services.compras_service import (
     crear_compra,
@@ -6,10 +6,12 @@ from src.services.compras_service import (
     obtener_compra,
     cancelar_compra,
     validar_qr,
+    obtener_detalle_compra
 )
 from src.services.funciones_admin_service import obtener_funcion
 from src.validators.compras_validator import validar_compra_form, validar_cancelacion_form
 from src.utils import sacar_mensaje
+from src.routes.pdf_entrada import generar_pdf_compra
 
 compras_bp = Blueprint("compras", __name__)
 
@@ -98,3 +100,23 @@ def escanear():
 
     respuesta, status = validar_qr(codigo, token)
     return respuesta, status
+
+
+@compras_bp.route("/mis-compras/<int:id_compra>/pdf")
+def descargar_entrada_pdf(id_compra):
+    token = _token()
+    if not token:
+        return redirect(url_for("auth.login"))
+
+    respuesta, status = obtener_compra(id_compra, token)
+    if status >= 400:
+        flash(sacar_mensaje(respuesta, status), "error")
+        return redirect(url_for("compras.mis_compras"))
+
+    pdf_buffer = generar_pdf_compra(respuesta)
+    return send_file(
+        pdf_buffer,
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name=f"entrada_cine_paradiso_{id_compra}.pdf",
+    )
