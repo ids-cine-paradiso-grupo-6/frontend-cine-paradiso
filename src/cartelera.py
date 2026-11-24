@@ -4,6 +4,35 @@ from src import fechas
 from src.constants import CANTIDAD_DIAS_CARTELERA, DIAS_CORTOS, MESES_CORTOS
 from src.utils import a_numero, formatear_numero
 
+TRAILERS_YOUTUBE = {
+    # Por imdb_id
+    "tt0114709": "v-PJGYDrg70",  # Toy Story
+    "tt0133093": "vKQi3bBA1y8",  # Matrix
+    "tt0106062": "vKQi3bBA1y8",  # Matrix (variante OMDb)
+    "tt0120338": "kVrqfYjkTdQ",  # Titanic
+    "tt0048424": "e5_101m-4vI",  # La noche del cazador
+    "tt0017136": "gdtZv3XROBY",  # Metrópolis
+    "tt0095765": "C2-GX0Tltgw",  # Cinema Paradiso
+    "tt0021749": "7vl7F8S4cpQ",  # Luces de la ciudad
+    # Por título en minúsculas
+    "toy story": "v-PJGYDrg70",
+    "matrix": "vKQi3bBA1y8",
+    "the matrix": "vKQi3bBA1y8",
+    "titanic": "kVrqfYjkTdQ",
+    "la noche del cazador": "e5_101m-4vI",
+    "metrópolis": "gdtZv3XROBY",
+    "cinema paradiso": "C2-GX0Tltgw",
+    "luces de la ciudad": "7vl7F8S4cpQ",
+}
+
+def obtener_trailer_embed(pelicula):
+    imdb_id = (pelicula.get("imdb_id") or "").strip()
+    titulo = (pelicula.get("titulo") or "").strip().lower()
+    video_id = TRAILERS_YOUTUBE.get(imdb_id) or TRAILERS_YOUTUBE.get(titulo)
+    if video_id:
+        return f"https://www.youtube.com/embed/{video_id}"
+    return ""
+
 # armo los 7 dias del calendario: el 0 es hoy, el 1 mañana y asi
 def armar_dias(dia_elegido):
     dias = []
@@ -130,6 +159,7 @@ def armar_tarjeta(pelicula, funciones, fecha):
         "generos": nombres_generos(pelicula),
         "duracion": armar_duracion(pelicula),
         "estreno": fechas.para_mostrar_fecha(pelicula.get("fecha_estreno")),
+        "trailer_embed": obtener_trailer_embed(pelicula),
         "horarios": armar_horarios(funciones_pelicula, fecha),
         "funciones_por_dia": armar_funciones_por_dia(funciones_pelicula),
     }
