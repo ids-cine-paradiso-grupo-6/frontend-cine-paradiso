@@ -14,6 +14,9 @@
         <button type="button" class="abrir-popup-poster" data-popup="popup-pelicula-{{ pelicula.id }}"
             aria-label="Ver información de {{ pelicula.titulo }}"></button>
         <button class="play-trailer-btn">
+            data-trailer-titulo="{{ pelicula.titulo }}"
+            data-trailer-embed="{{ pelicula.trailer_embed }}"
+            aria-label="Ver tráiler de {{ pelicula.titulo }}">
             <img src="{{ url_for('static', filename='img/play_arrow.svg') }}" alt="Play" class="icono-svg icono-blanco">
         </button>
     </div>
