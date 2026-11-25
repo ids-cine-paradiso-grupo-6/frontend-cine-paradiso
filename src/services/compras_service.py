@@ -1,8 +1,5 @@
 from src.services import api_client
 
-def obtener_detalle_compra(id_compra, token):
-    return api_client.get(f"/compras/{id_compra}", token=token)
-
 def obtener_entradas_activas(token):
     return api_client.get_lista("/compras/activas", token=token)
 
