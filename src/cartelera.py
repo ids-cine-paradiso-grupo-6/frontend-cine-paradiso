@@ -118,6 +118,8 @@ def armar_funciones_por_dia(funciones_pelicula):
 def armar_tarjeta(pelicula, funciones, fecha):
     clasificacion = pelicula.get("clasificacion") or ""
     funciones_pelicula = armar_funciones_pelicula(funciones, pelicula.get("id"))
+    estreno_dt = fechas.leer_fecha(pelicula.get("fecha_estreno"))
+    generos = nombres_generos(pelicula)
 
     return {
         "id": pelicula.get("id"),
@@ -127,8 +129,10 @@ def armar_tarjeta(pelicula, funciones, fecha):
         "clasificacion": clasificacion,
         "es_atp": clasificacion.upper() == "ATP",
         "detalle": armar_detalle(pelicula),
-        "generos": nombres_generos(pelicula),
+        "generos": generos,
+        "generos_texto": " · ".join(generos),
         "duracion": armar_duracion(pelicula),
+        "anio": pelicula.get("anio") or (estreno_dt.year if estreno_dt else ""),
         "estreno": fechas.para_mostrar_fecha(pelicula.get("fecha_estreno")),
         "horarios": armar_horarios(funciones_pelicula, fecha),
         "funciones_por_dia": armar_funciones_por_dia(funciones_pelicula),
