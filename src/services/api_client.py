@@ -44,6 +44,10 @@ def post(ruta, datos=None, token=None):
 def patch(ruta, datos=None, token=None):
     return llamar_api("PATCH", ruta, datos=datos, token=token)
 
+# <-- CORRECCIÓN: Función put que faltaba y que usa cancelar_compra
+def put(ruta, datos=None, token=None):
+    return llamar_api("PUT", ruta, datos=datos, token=token)
+
 def delete(ruta, token=None):
     return llamar_api("DELETE", ruta, token=token)
 
