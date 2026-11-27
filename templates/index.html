@@ -66,14 +66,6 @@
         </button>
     </section>
 
-    <!-- PESTAÑAS (TABS) -->
-    <section class="seccion-tabs">
-        <div class="tabs-home">
-            <button type="button" class="tab-home {{ 'activo' if tab == 'cartelera' }}" onclick="cambiarTab('cartelera', event)">CARTELERA</button>
-            <button type="button" class="tab-home {{ 'activo' if tab == 'proximos' }}" onclick="cambiarTab('proximos', event)">PRÓXIMOS ESTRENOS</button>
-        </div>
-    </section>
-
     {% if error %}
     <p class="mensaje-cartelera">No pudimos cargar la cartelera: {{ error }}</p>
     {% endif %}
@@ -87,19 +79,6 @@
             {% else %}
             {% if not error %}
             <p class="mensaje-cartelera">No hay películas en cartelera{{ ' de ' ~ genero if genero }}.</p>
-            {% endif %}
-            {% endfor %}
-        </div>
-    </div>
-
-    <!-- PANEL: PRÓXIMOS ESTRENOS -->
-    <div id="panel-proximos" class="contenido-tab" style="display: {{ 'block' if tab == 'proximos' else 'none' }};">
-        <div class="grid-peliculas-figma">
-            {% for pelicula in proximas %}
-            {% include "tarjeta_pelicula.html" %}
-            {% else %}
-            {% if not error %}
-            <p class="mensaje-cartelera">No hay próximos estrenos{{ ' de ' ~ genero if genero }}.</p>
             {% endif %}
             {% endfor %}
         </div>

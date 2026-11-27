@@ -1,6 +1,5 @@
 from src.services import api_client
 
-
 def obtener_entradas_activas(token):
     return api_client.get_lista("/compras/activas", token=token)
 

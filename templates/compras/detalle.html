@@ -15,22 +15,36 @@
         <p class="ticket-subtitulo">Guardá este ticket. También lo enviamos a tu correo.</p>
 
         <div class="ticket-hero">
-            <p class="ticket-fecha">JUEVES 18 SEP</p>
-            <h2 class="ticket-pelicula">La noche del cazador</h2>
-            <p class="ticket-funcion">20:45 · Sala 3</p>
+            <p class="ticket-fecha">{{ compra.funcion.fecha_funcion_txt if compra.funcion else 'FECHA' }}</p>
+            <h2 class="ticket-pelicula">{{ compra.funcion.titulo_pelicula if compra.funcion else 'Película' }}</h2>
+            <p class="ticket-funcion">
+                {% if compra.funcion and compra.funcion.fecha_hora %}
+                    {% set fh = compra.funcion.fecha_hora %}
+                    {# Si es string (como viene del backend), hacemos split. Si es datetime, usamos strftime #}
+                    {{ fh.split(' ')[1][:5] if fh is string else fh.strftime('%H:%M') }} · {{ compra.funcion.nombre_sala }}
+                {% else %}
+                    Hora · Sala
+                {% endif %}
+            </p>
         </div>
 
         {% if compra.entradas %}
         <div class="ticket-qr">
-            <p class="ticket-qr-codigo">{{ compra.entradas[0].qr_codigo }}</p>
-            <p class="ticket-qr-ayuda">Presentá este código al ingresar</p>
+            {% for e in compra.entradas %}
+            <p class="ticket-qr-codigo">
+                Butaca {{ e.fila }}{{ e.numero }}: {{ e.qr_codigo }}
+            </p>
+            {% endfor %}
+            <p class="ticket-qr-ayuda">
+                Presentá {{ 'este código' if compra.entradas|length == 1 else 'estos códigos' }} al ingresar
+            </p>
         </div>
         {% endif %}
 
         <dl class="ticket-datos">
             <div class="ticket-dato">
                 <dt>SEDE</dt>
-                <dd>Palermo</dd>
+                <dd>{{ compra.funcion.nombre_local if compra.funcion else 'Sede' }}</dd>
             </div>
             <div class="ticket-dato">
                 <dt>BUTACAS</dt>
@@ -68,15 +82,21 @@
         </div>
 
         <div class="ticket-acciones">
-            <button type="button" class="boton-primario" onclick="window.print()">Guardar ticket</button>
+            <a href="{{ url_for('compras.descargar_pdf', id_compra=compra.id) }}" class="boton-secundario">
+                Descargar PDF
+            </a>
             <a href="{{ url_for('cartelera') }}" class="boton-secundario">Volver a cartelera</a>
         </div>
 
         {% if compra.estado != 'cancelada' %}
         <p class="ticket-cancelar">
-            <button type="button" id="boton-cancelar" data-id="{{ compra.id }}" class="link-cancelar">
-                Cancelar entrada
-            </button>
+            <!-- FORMULARIO HTML PURO PARA CANCELAR (SIN JS) -->
+            <form action="{{ url_for('compras.cancelar', id_compra=compra.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('¿Seguro que querés cancelar la compra? Esta acción no se puede deshacer.');">
+                <input type="hidden" name="estado" value="cancelada">
+                <button type="submit" class="link-cancelar" style="background: none; border: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; padding: 0;">
+                    Cancelar entrada
+                </button>
+            </form>
             <span class="ticket-cancelar-ayuda">Disponible hasta 2 h antes</span>
         </p>
         {% else %}
@@ -87,6 +107,4 @@
 </main>
 {% endblock %}
 
-{% block scripts %}
-<script src="{{ url_for('static', filename='js/detalle_compra.js') }}"></script>
-{% endblock %}
+<!-- Se eliminó el bloque scripts ya que no se usa JS para esta acción -->

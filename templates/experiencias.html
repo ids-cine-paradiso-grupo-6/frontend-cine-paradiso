@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}Experiencias - Cine Paradiso{% endblock %}
+
+{% block head %}
+<style>
+.pagina-experiencias {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 5rem;
+}
+.exp-hero {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3.5rem;
+}
+.exp-titulo {
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+}
+.exp-subtitulo {
+    color: #9e9e9e;
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0;
+}
+.exp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+.exp-card {
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.exp-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+.exp-imagen {
+    aspect-ratio: 16 / 10;
+    background: #1d1d1d;
+    overflow: hidden;
+}
+.exp-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.88);
+}
+.exp-cuerpo {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.exp-icono-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.1rem;
+    border: 1px solid currentColor;
+    background: rgba(255, 255, 255, 0.03);
+}
+.exp-etiqueta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+}
+.exp-card-titulo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 0.65rem;
+}
+.exp-descripcion {
+    color: #9e9e9e;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin: 0 0 1.1rem;
+    flex: 1;
+}
+.exp-detalle-extra {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #d4d4d4;
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 2px solid currentColor;
+    padding: 0.7rem 0.85rem;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 1rem;
+}
+.btn-saber-mas {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+}
+.btn-saber-mas svg {
+    transition: transform 0.2s ease;
+}
+.btn-saber-mas.abierto svg {
+    transform: rotate(180deg);
+}
+
+/* Variantes de acento según Figma */
+.acento-dorado { color: #d7a94b; }
+.acento-rojo   { color: #e53935; }
+.acento-azul   { color: #4a90e2; }
+.acento-verde  { color: #38b26f; }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="pagina-experiencias">
+    <header class="exp-hero">
+        <h1 class="exp-titulo">Vivencias que no caben<br>en una pantalla chica</h1>
+        <p class="exp-subtitulo">
+            Cada función de Cine Paradiso es única, irrepetible y diseñada para que el cine siga siendo el arte colectivo
+            más poderoso del mundo.
+        </p>
+    </header>
+
+    <section class="exp-grid">
+        {% for exp in experiencias %}
+        <article class="exp-card">
+            <div class="exp-imagen">
+                <img src="{{ exp.imagen }}" alt="{{ exp.titulo }}" loading="lazy">
+            </div>
+
+            <div class="exp-cuerpo">
+                <div class="exp-icono-box acento-{{ exp.color }}">
+                    {% if exp.icono == 'film' %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="2.18"></rect>
+                        <line x1="7" y1="2" x2="7" y2="22"></line>
+                        <line x1="17" y1="2" x2="17" y2="22"></line>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                    </svg>
+                    {% elif exp.icono == 'moon' %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    {% elif exp.icono == 'users' %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    {% elif exp.icono == 'sparkles' %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path>
+                    </svg>
+                    {% elif exp.icono == 'globe' %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    {% elif exp.icono == 'chat' %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    {% elif exp.icono == 'bolt' %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    {% else %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                    </svg>
+                    {% endif %}
+                </div>
+
+                <span class="exp-etiqueta acento-{{ exp.color }}">{{ exp.etiqueta }}</span>
+                <h2 class="exp-card-titulo">{{ exp.titulo }}</h2>
+                <p class="exp-descripcion">{{ exp.descripcion }}</p>
+
+                <div class="exp-detalle-extra acento-{{ exp.color }}" hidden>
+                    {{ exp.detalle_extra }}
+                </div>
+
+                <button type="button" class="btn-saber-mas acento-{{ exp.color }}">
+                    <span>Saber más</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll(".btn-saber-mas").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const extra = btn.previousElementSibling;
+        const abierto = extra.hidden;
+        extra.hidden = !abierto;
+        btn.classList.toggle("abierto", abierto);
+        btn.querySelector("span").textContent = abierto ? "Ver menos" : "Saber más";
+    });
+});
+</script>
+{% endblock %}
