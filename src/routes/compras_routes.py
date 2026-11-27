@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, session, flash, send_file
+from flask import Blueprint, render_template, request, redirect, url_for, session, flash, send_file, Response, make_response
 
 from src.services.compras_service import (
     crear_compra,
@@ -121,7 +121,12 @@ def escanear():
 
 @compras_bp.route("/mis-compras/<int:id_compra>/pdf")
 def descargar_pdf(id_compra):
-    """Descarga el PDF de la compra (viene de main)."""
+    """Descarga el PDF de la compra.
+
+    `generar_pdf_compra` puede devolver bytes, str o una Response ya armada.
+    Envolvemos con los headers correctos para que el navegador lo descargue
+    en vez de mostrarlo como texto.
+    """
     token = _token()
     if not token:
         return redirect(url_for("auth_cliente.login"))
@@ -129,4 +134,19 @@ def descargar_pdf(id_compra):
     if status >= 400:
         flash(sacar_mensaje(respuesta, status), "error")
         return redirect(url_for("compras.mis_compras"))
-    return generar_pdf_compra(respuesta)
+
+    pdf = generar_pdf_compra(respuesta)
+
+    # Si ya es una Response armada, la respetamos.
+    if isinstance(pdf, Response):
+        return pdf
+
+    # Si es str, lo pasamos a bytes.
+    if isinstance(pdf, str):
+        pdf = pdf.encode("latin-1")
+
+    # Si es bytes, le ponemos los headers de descarga.
+    response = make_response(pdf)
+    response.headers["Content-Type"] = "application/pdf"
+    response.headers["Content-Disposition"] = f"attachment; filename=entrada_{id_compra}.pdf"
+    return response
