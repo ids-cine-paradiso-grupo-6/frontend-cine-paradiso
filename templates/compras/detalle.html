@@ -30,8 +30,14 @@
 
         {% if compra.entradas %}
         <div class="ticket-qr">
-            <p class="ticket-qr-codigo">{{ compra.entradas[0].qr_codigo }}</p>
-            <p class="ticket-qr-ayuda">Presentá este código al ingresar</p>
+            {% for e in compra.entradas %}
+            <p class="ticket-qr-codigo">
+                Butaca {{ e.fila }}{{ e.numero }}: {{ e.qr_codigo }}
+            </p>
+            {% endfor %}
+            <p class="ticket-qr-ayuda">
+                Presentá {{ 'este código' if compra.entradas|length == 1 else 'estos códigos' }} al ingresar
+            </p>
         </div>
         {% endif %}
 
@@ -76,7 +82,9 @@
         </div>
 
         <div class="ticket-acciones">
-            <button type="button" class="boton-primario" onclick="window.print()">Guardar ticket</button>
+            <a href="{{ url_for('compras.descargar_pdf', id_compra=compra.id) }}" class="boton-secundario">
+                Descargar PDF
+            </a>
             <a href="{{ url_for('cartelera') }}" class="boton-secundario">Volver a cartelera</a>
         </div>
 
