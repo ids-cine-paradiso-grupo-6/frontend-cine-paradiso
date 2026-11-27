@@ -219,16 +219,106 @@ def pelicula(id):
         locales=locales_funciones
     )
 
+EXPERIENCIAS_CINE = [
+    {
+        "etiqueta": "TODOS LOS JUEVES",
+        "color": "dorado",
+        "icono": "film",
+        "titulo": "Ciclos Retro en 35mm",
+        "descripcion": "Proyecciones en película de 35mm con el grano y la calidez del cine analógico. Una experiencia que ninguna pantalla doméstica puede replicar.",
+        "detalle_extra": "Proyectores originales restaurados en Sala 1 (Abasto). Incluye ficha técnica impresa de colección y presentación previa a la función.",
+        "imagen": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+        "etiqueta": "VIERNES DE CADA MES",
+        "color": "rojo",
+        "icono": "moon",
+        "titulo": "Noches de Terror",
+        "descripcion": "Maratón de medianoche con clásicos del horror, efectos de sonido en vivo y sala completamente a oscuras. Para los verdaderos valientes.",
+        "detalle_extra": "Funciones trasnoche desde las 23:45 hs en Abasto y Caballito. Ambientación sonora envolvente y clásicos sin cortes.",
+        "imagen": "https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+        "etiqueta": "SÁBADOS 15:00 HS",
+        "color": "azul",
+        "icono": "users",
+        "titulo": "Funciones Inclusivas",
+        "descripcion": "Funciones con audiodescripción, subtítulos ampliados, luz tenue y volumen moderado. El cine es para todxs.",
+        "detalle_extra": "Sala adaptada sensorialmente, acceso prioritario sin filas y libertad de movimiento durante toda la proyección en todas nuestras sedes.",
+        "imagen": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+        "etiqueta": "VIE Y SÁB · RESERVA PREVIA",
+        "color": "dorado",
+        "icono": "sparkles",
+        "titulo": "Acceso VIP con Cena",
+        "descripcion": "Butacas premium reclinables, menú de autor a la butaca y sommelier de vinos. El cine como nunca lo imaginaste.",
+        "detalle_extra": "Disponible combinando tu entrada con nuestros servicios VIP Sala Lounge o Butaca Reclinable en el paso de servicios.",
+        "imagen": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+        "etiqueta": "SEDE PALERMO · VERANO",
+        "color": "verde",
+        "icono": "globe",
+        "titulo": "Cine al Aire Libre",
+        "descripcion": "Proyecciones bajo las estrellas en nuestra terraza de Abasto. Ambiente distendido, frazadas y picada incluida para una noche perfecta.",
+        "detalle_extra": "Proyección láser 4K en pantalla gigante exterior con auriculares inalámbricos de alta fidelidad. Se reprograma en caso de lluvia.",
+        "imagen": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+        "etiqueta": "QUINCENAL",
+        "color": "azul",
+        "icono": "chat",
+        "titulo": "Cine-Debate con Especialistas",
+        "descripcion": "Post-función con críticos y directores. Analizamos lenguaje cinematográfico, contexto histórico y simbolismos de cada obra.",
+        "detalle_extra": "30 minutos de charla abierta con el público al finalizar los créditos. Ideal para estudiantes de cine y cinéfilos.",
+        "imagen": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+        "etiqueta": "DOMINGOS SELECTOS",
+        "color": "rojo",
+        "icono": "bolt",
+        "titulo": "Maratones de Trilogías",
+        "descripcion": "3 películas seguidas, mismas butacas, sin interrupciones. Snacks especiales y material inédito entre funciones.",
+        "detalle_extra": "Incluye intervalos de 20 minutos entre entregas, combos exclusivos en confitería y credencial conmemorativa del evento.",
+        "imagen": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+        "etiqueta": "RESERVA CON 48 HS",
+        "color": "dorado",
+        "icono": "cup",
+        "titulo": "Experiencia Gourmet en Butaca",
+        "descripcion": "Menú degustación de 5 pasos maridado con la película. La gastronomía como extensión del relato cinematográfico.",
+        "detalle_extra": "Platos inspirados en la época y estética del film, servidos de forma silenciosa en momentos clave de la proyección.",
+        "imagen": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+    },
+]
 
 @app.route("/proximamente")
 def proximamente():
-    return mostrar_cartelera("proximos")
+    genero = request.args.get("genero", "")
+    peliculas, status = obtener_peliculas(None)
+    if status >= 400:
+        return render_template(
+            "proximamente.html",
+            error=sacar_mensaje(peliculas, status),
+            generos=[],
+            genero=genero,
+            proximas=[],
+        )
 
+    _, proximas = armar_cartelera(peliculas, [], date.today(), genero)
+    return render_template(
+        "proximamente.html",
+        error=None,
+        generos=armar_generos(peliculas),
+        genero=genero,
+        proximas=proximas,
+    )
 
 @app.route("/experiencias")
 def experiencias():
-    return render_template("base.html")
-
+    return render_template("experiencias.html", experiencias=EXPERIENCIAS_CINE)
 
 @app.route("/pago", methods=["GET", "POST"])
 def pago():
