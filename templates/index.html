@@ -84,4 +84,96 @@
         </div>
     </div>
 </main>
+
+<script>
+function cambiarTab(tabId, event) {
+    document.getElementById('panel-cartelera').style.display = 'none';
+    document.getElementById('panel-proximos').style.display = 'none';
+    document.querySelectorAll('.tab-home').forEach(btn => btn.classList.remove('activo'));
+    document.getElementById('panel-' + tabId).style.display = 'block';
+    event.currentTarget.classList.add('activo');
+}
+</script>
+
+<dialog id="popup-trailer" class="popup-trailer">
+    <div class="popup-trailer-contenido">
+        <div class="popup-trailer-header">
+            <h3 id="titulo-trailer">Tráiler</h3>
+            <button type="button" id="btn-cerrar-trailer" aria-label="Cerrar tráiler">✕</button>
+        </div>
+        <div class="popup-trailer-video">
+            <iframe id="iframe-trailer" src="" title="Reproductor de tráiler"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            <div id="sin-trailer-box" class="sin-trailer-box" hidden>
+                <p>No hay un tráiler embebido cargado para esta película.</p>
+                <a id="link-youtube-fallback" href="#" target="_blank" rel="noopener noreferrer" class="boton-primario">
+                    Buscar tráiler en YouTube ↗
+                </a>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+<style>
+.popup-trailer {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: #141414;
+    color: #fff;
+    padding: 0;
+    width: min(92vw, 860px);
+    margin: auto;
+}
+.popup-trailer::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+}
+.popup-trailer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.popup-trailer-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+#btn-cerrar-trailer {
+    background: transparent;
+    border: none;
+    color: #ccc;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+#btn-cerrar-trailer:hover {
+    color: #fff;
+}
+.popup-trailer-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+.popup-trailer-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+.sin-trailer-box {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    text-align: center;
+}
+.sin-trailer-box[hidden],
+.popup-trailer-video iframe[hidden] {
+    display: none;
+}
+</style>
 {% endblock %}

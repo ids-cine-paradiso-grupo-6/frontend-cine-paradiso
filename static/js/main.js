@@ -76,3 +76,52 @@ document.querySelectorAll(".popup-pelicula").forEach((popup) => {
         }
     });
 });
+
+const popupTrailer = document.getElementById("popup-trailer");
+if (popupTrailer) {
+    const iframeTrailer = document.getElementById("iframe-trailer");
+    const tituloTrailer = document.getElementById("titulo-trailer");
+    const sinTrailerBox = document.getElementById("sin-trailer-box");
+    const linkYoutubeFallback = document.getElementById("link-youtube-fallback");
+
+    const cerrarModalTrailer = () => {
+        iframeTrailer.src = "";
+        popupTrailer.close();
+    };
+
+    document.querySelectorAll(".play-trailer-btn").forEach((boton) => {
+        boton.addEventListener("click", (evento) => {
+            evento.stopPropagation();
+            const titulo = boton.dataset.trailerTitulo || "Tráiler";
+            const embedUrl = boton.dataset.trailerEmbed || "";
+
+            tituloTrailer.textContent = `Tráiler · ${titulo}`;
+
+            if (embedUrl) {
+                iframeTrailer.src = `${embedUrl}?autoplay=1`;
+                iframeTrailer.hidden = false;
+                sinTrailerBox.hidden = true;
+            } else {
+                iframeTrailer.src = "";
+                iframeTrailer.hidden = true;
+                linkYoutubeFallback.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(titulo + " trailer oficial")}`;
+                sinTrailerBox.hidden = false;
+            }
+
+            popupTrailer.showModal();
+        });
+    });
+
+    document.getElementById("btn-cerrar-trailer").addEventListener("click", cerrarModalTrailer);
+
+    popupTrailer.addEventListener("click", (evento) => {
+        if (evento.target === popupTrailer) {
+            cerrarModalTrailer();
+        }
+    });
+
+    popupTrailer.addEventListener("cancel", (evento) => {
+        evento.preventDefault();
+        cerrarModalTrailer();
+    });
+}
