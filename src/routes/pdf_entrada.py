@@ -1,7 +1,7 @@
 import io
 import qrcode
 from fpdf import FPDF
-
+from src import fechas
 
 def _generar_qr_buffer(texto_qr: str) -> io.BytesIO:
     qr = qrcode.QRCode(version=1, box_size=8, border=2)
@@ -22,9 +22,9 @@ def generar_pdf_compra(compra: dict) -> io.BytesIO:
     pelicula = funcion.get("titulo_pelicula") or "Película"
     complejo = funcion.get("nombre_local") or "Cine Paradiso"
     sala = funcion.get("nombre_sala") or "-"
-    fecha_hora = str(funcion.get("fecha_hora") or "")
-    fecha = fecha_hora[:10] if len(fecha_hora) >= 10 else "-"
-    hora = fecha_hora[11:16] if len(fecha_hora) >= 16 else "-"
+    dt_funcion = fechas.leer_fecha(funcion.get("fecha_hora"))
+    fecha = dt_funcion.strftime("%d/%m/%Y") if dt_funcion else "-"
+    hora = dt_funcion.strftime("%H:%M") if dt_funcion else "-"
 
     pdf = FPDF(orientation="P", unit="mm", format="A4")
     pdf.set_auto_page_break(auto=True, margin=15)
