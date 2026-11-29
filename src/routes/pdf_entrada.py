@@ -40,11 +40,11 @@ def generar_pdf_compra(compra: dict) -> io.BytesIO:
 
     # Compra cancelada/anulada
     if (compra.get("estado") or "").lower() == "cancelada":
-    pdf.set_fill_color(220, 38, 38)
-    pdf.set_text_color(255, 255, 255)
-    pdf.set_font("Helvetica", "B", 10)
-    pdf.set_xy(15, 33.5)
-    pdf.cell(180, 6.5, "COMPRA CANCELADA / ANULADA - QR SIN VALIDEZ", align="C", fill=True)
+        pdf.set_fill_color(220, 38, 38)
+        pdf.set_text_color(255, 255, 255)
+        pdf.set_font("Helvetica", "B", 10)
+        pdf.set_xy(15, 33.5)
+        pdf.cell(180, 6.5, "COMPRA CANCELADA / ANULADA - QR SIN VALIDEZ", align="C", fill=True)
 
     # Datos de la función
     pdf.set_text_color(30, 30, 30)
