@@ -1,8 +1,9 @@
 from datetime import datetime
 
-from flask import Blueprint, flash, render_template, session
+from flask import Blueprint, flash, redirect, render_template, send_file, session, url_for
 
 from src import fechas
+from src.routes.pdf_reporte import generar_pdf_estadisticas
 from src.services.estadisticas_service import obtener_estadisticas
 from src.utils import a_numero, formatear_numero, sacar_mensaje, sesion_vencida, validar_admin
 
@@ -192,4 +193,29 @@ def dashboard():
         generos=generos,
         top_cartelera=armar_top_cartelera(estadisticas),
         datos_graficos=armar_datos_graficos(estadisticas, generos),
+    )
+    
+@estadisticas_bp.route("/admin/estadisticas/pdf")
+def descargar_reporte_pdf():
+    acceso = validar_admin()
+    if acceso:
+        return acceso
+
+    estadisticas, status = obtener_estadisticas(session["token"])
+    if status == 401:
+        return sesion_vencida()
+
+    if status >= 400:
+        flash(sacar_mensaje(estadisticas, status), "danger")
+        return redirect(url_for("estadisticas.dashboard"))
+
+    periodo = armar_periodo(estadisticas)
+    pdf_buffer = generar_pdf_estadisticas(estadisticas, periodo)
+    nombre_archivo = f"reporte_ventas_cine_paradiso_{datetime.now().strftime('%Y%m%d')}.pdf"
+
+    return send_file(
+        pdf_buffer,
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name=nombre_archivo,
     )
