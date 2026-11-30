@@ -21,6 +21,7 @@ from src.routes.usuarios_cliente_routes import usuarios_cliente_bp
 from src.routes.usuarios_admin_routes import usuarios_admin_bp
 from src.services.funciones_admin_service import obtener_funciones
 from src.services.peliculas_service import obtener_peliculas
+from src.services.locales_salas_service import obtener_locales
 from src.utils import sacar_iniciales, sacar_mensaje, formatear_numero
 
 app = Flask(__name__)
@@ -46,32 +47,45 @@ app.register_blueprint(compras_bp)
 
 
 def mostrar_cartelera(tab):
-    # dia es cuantos dias despues de hoy (0 hoy, 1 mañana...), si viene cualquier cosa uso hoy
+    q = request.args.get("q", "").strip().lower()
     dia = request.args.get("dia", 0, type=int)
     if dia < 0 or dia >= CANTIDAD_DIAS_CARTELERA:
         dia = 0
     fecha = date.today() + timedelta(days=dia)
 
     genero = request.args.get("genero", "")
+    idioma = request.args.get("idioma", "").strip()
+    local_id = request.args.get("local_id", type=int)
 
-    # los GET de peliculas y funciones son publicos, no hace falta token
+    locales, status_locales = obtener_locales(None)
+    if status_locales >= 400:
+        locales = []
+
     peliculas, status = obtener_peliculas(None)
     if status >= 400:
         return render_template("index.html", tab=tab, error=sacar_mensaje(peliculas, status),
                                dias=armar_dias(dia), generos=[], genero=genero,
-                               en_cartel=[], proximas=[])
+                               idiomas=[], idioma=idioma,
+                               en_cartel=[], proximas=[], locales=locales, local_seleccionado=local_id)
 
-    # si fallan las funciones igual muestro las pelis, sin horarios
-    funciones, status = obtener_funciones(None)
+    funciones, status = obtener_funciones(None, local_id=local_id)
     if status >= 400:
         funciones = []
+
+    idiomas = sorted({f.get("idioma") for f in funciones if f.get("idioma")})
+
+    if idioma:
+        funciones = [f for f in funciones if (f.get("idioma") or "").lower() == idioma.lower()]
+
+    if q:
+        peliculas = [p for p in peliculas if q in p.get("titulo", "").lower()]
 
     en_cartel, proximas = armar_cartelera(peliculas, funciones, fecha, genero)
 
     return render_template("index.html", tab=tab, error=None, dias=armar_dias(dia),
                            generos=armar_generos(peliculas), genero=genero,
-                           en_cartel=en_cartel, proximas=proximas)
-
+                           idiomas=idiomas, idioma=idioma,
+                           en_cartel=en_cartel, proximas=proximas, locales=locales, local_seleccionado=local_id)
 
 @app.route("/")
 def home():

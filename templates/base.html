@@ -25,17 +25,36 @@
             <div class="spacer"></div>
             <div class="campo">
                 <img src="{{ url_for('static', filename='img/lupa.svg') }}" alt="" class="campo-icono">
-                <input class="buscador" placeholder="Buscar Peliculas" ,>
+                <form method="GET" action="{{ url_for('home') }}" style="display: contents;">
+                    {% if request.args.get('dia') %}
+                        <input type="hidden" name="dia" value="{{ request.args.get('dia') }}">
+                    {% endif %}
+                    <input type="search" name="q" class="buscador" placeholder="Buscar Peliculas" value="{{ request.args.get('q', '') }}">
+                </form>
             </div>
             <div class="campo">
                 <img src="{{ url_for('static', filename='img/pin.svg') }}" alt="" class="campo-icono">
 
-                <select name="sucursal" id="sucursal">
-                    <option value="1">Palermo</option>
-                    <option value="2">Belgrano</option>
-                    <option value="3">Caballito</option>
-                </select>
+                <form method="GET" action="{{ url_for('home') }}">
+                     {% if request.args.get('idioma') %}
+                        <input type="hidden" name="idioma" value="{{ request.args.get('idioma') }}">
+                    {% endif %}
+                    {% if request.args.get('dia') %}
+                        <input type="hidden" name="dia" value="{{ request.args.get('dia') }}">
+                    {% endif %}
+                    {% if request.args.get('genero') %}
+                        <input type="hidden" name="genero" value="{{ request.args.get('genero') }}">
+                    {% endif %}
 
+                    <select name="local_id" id="sucursal" onchange="this.form.submit()">
+                        <option value="">Todas las sucursales</option>
+                        {% for local in locales %}
+                            <option value="{{ local.id }}" {% if local_seleccionado == local.id %}selected{% endif %}>
+                                {{ local.nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </form>
             </div>
         </div>
         <button type="button" class="burgerbutton" id="btn-menu">☰</button>
