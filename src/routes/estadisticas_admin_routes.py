@@ -4,10 +4,10 @@ from flask import Blueprint, flash, redirect, render_template, send_file, sessio
 
 from src import fechas
 from src.routes.pdf_reporte import generar_pdf_estadisticas
-from src.services.estadisticas_service import obtener_estadisticas
+from src.services.estadisticas_admin_service import obtener_estadisticas
 from src.utils import a_numero, formatear_numero, sacar_mensaje, sesion_vencida, validar_admin
 
-estadisticas_bp = Blueprint("estadisticas", __name__)
+estadisticas_admin_bp = Blueprint("estadisticas", __name__)
 
 COLORES_GENERO = ["#d7a94b", "#f03d37", "#4285f4", "#6b6b75", "#37a76e"]
 
@@ -156,7 +156,7 @@ def armar_datos_graficos(estadisticas, generos):
         },
     }
 
-@estadisticas_bp.route("/admin", strict_slashes=False)
+@estadisticas_admin_bp.route("/admin", strict_slashes=False)
 def dashboard():
     acceso = validar_admin()
     if acceso:
@@ -195,7 +195,7 @@ def dashboard():
         datos_graficos=armar_datos_graficos(estadisticas, generos),
     )
     
-@estadisticas_bp.route("/admin/estadisticas/pdf")
+@estadisticas_admin_bp.route("/admin/estadisticas/pdf")
 def descargar_reporte_pdf():
     acceso = validar_admin()
     if acceso:

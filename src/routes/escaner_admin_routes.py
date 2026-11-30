@@ -3,7 +3,7 @@ from flask import Blueprint, render_template, request, session
 from src.services.compras_service import validar_qr
 from src.utils import sacar_mensaje, sesion_vencida, validar_admin
 
-escaner_bp = Blueprint("escaner", __name__)
+escaner_admin_bp = Blueprint("escaner", __name__)
 
 MAX_LARGO_CODIGO = 255
 
@@ -43,7 +43,7 @@ def mostrar_pantalla(codigo="", resultado=None, estado=200):
         resultado=resultado,
     ), estado
 
-@escaner_bp.route("/admin/escaner", methods=["GET", "POST"])
+@escaner_admin_bp.route("/admin/escaner", methods=["GET", "POST"])
 def escanear_entrada():
     acceso = validar_admin()
     if acceso:

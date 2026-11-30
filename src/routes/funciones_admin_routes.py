@@ -4,7 +4,7 @@ from src import fechas
 from src.abm import registrar_rutas
 from src.constants import PESTANAS_FUNCIONES_Y_SALAS
 from src.services.funciones_admin_service import obtener_funciones, obtener_funcion, crear_funcion, modificar_funcion, eliminar_funcion
-from src.services.locales_salas_service import obtener_salas
+from src.services.locales_salas_admin_service import obtener_salas
 from src.services.peliculas_service import obtener_peliculas
 from src.validators.funciones_admin_validator import validar_funcion_form
 

@@ -2,11 +2,11 @@ from flask import Blueprint
 
 from src.abm import registrar_rutas
 from src.constants import PESTANAS_FUNCIONES_Y_SALAS
-from src.services.locales_salas_service import obtener_locales, obtener_salas, crear_sala, modificar_sala
-from src.validators.locales_salas_validator import validar_sala_form
+from src.services.locales_salas_admin_service import obtener_locales, obtener_salas, crear_sala, modificar_sala
+from src.validators.locales_salas_admin_validator import validar_sala_form
 
 
-locales_salas_bp = Blueprint("locales_salas", __name__)
+locales_salas_admin_bp = Blueprint("locales_salas", __name__)
 
 def armar_campos(token):
     locales, status = obtener_locales(token)
@@ -55,4 +55,4 @@ CONFIG = {
     "armar_campos": armar_campos,
 }
 
-registrar_rutas(locales_salas_bp, CONFIG)
+registrar_rutas(locales_salas_admin_bp, CONFIG)

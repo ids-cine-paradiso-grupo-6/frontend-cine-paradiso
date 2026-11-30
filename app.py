@@ -7,11 +7,11 @@ from src.cartelera import armar_cartelera, armar_dias, armar_generos
 from src.constants import CANTIDAD_DIAS_CARTELERA, SECRET_KEY
 from src.routes.auth_admin_routes import auth_admin_bp
 from src.routes.auth_cliente_routes import auth_cliente_bp
-from src.routes.escaner_routes import escaner_bp
-from src.routes.estadisticas_routes import estadisticas_bp
+from src.routes.escaner_admin_routes import escaner_admin_bp
+from src.routes.estadisticas_admin_routes import estadisticas_admin_bp
 from src.routes.funciones_admin_routes import funciones_admin_bp
 from src.routes.funciones_cliente_routes import funciones_cliente_bp
-from src.routes.locales_salas_routes import locales_salas_bp
+from src.routes.locales_salas_admin_routes import locales_salas_admin_bp
 from src.routes.peliculas_routes import peliculas_bp
 from src.routes.compras_routes import compras_bp
 from src.routes.peliculas_admin_routes import peliculas_admin_bp
@@ -32,17 +32,17 @@ app.secret_key = SECRET_KEY
 
 app.register_blueprint(auth_admin_bp)
 app.register_blueprint(auth_cliente_bp)
-app.register_blueprint(estadisticas_bp)
+app.register_blueprint(estadisticas_admin_bp)
 app.register_blueprint(peliculas_bp)
 app.register_blueprint(peliculas_admin_bp)
 app.register_blueprint(funciones_admin_bp)
 app.register_blueprint(funciones_cliente_bp)
-app.register_blueprint(locales_salas_bp)
+app.register_blueprint(locales_salas_admin_bp)
 app.register_blueprint(servicios_admin_bp)
 app.register_blueprint(servicios_cliente_bp)
 app.register_blueprint(usuarios_cliente_bp)
 app.register_blueprint(usuarios_admin_bp)
-app.register_blueprint(escaner_bp)
+app.register_blueprint(escaner_admin_bp)
 app.register_blueprint(compras_bp)
 
 
