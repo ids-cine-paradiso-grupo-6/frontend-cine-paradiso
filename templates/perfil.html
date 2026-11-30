@@ -64,10 +64,12 @@
                     <code>{{ entrada.qr_codigo }}</code>
                 </details>
             </div>
-            <button type="button" class="boton-primario">VER QR</button>
+            <a href="{{ url_for('compras.detalle_compra', id_compra=entrada.id_compra) }}" class="boton-primario">
+                VER DETALLE
+            </a>
             <a href="{{ url_for('compras.descargar_pdf', id_compra=entrada.id_compra) }}" class="boton-primario">
-            DESCARGAR PDF
-        </a>
+                DESCARGAR PDF
+            </a>
         </div>
         {% endfor %}
         {% else %}
