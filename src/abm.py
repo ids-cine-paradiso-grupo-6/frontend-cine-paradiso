@@ -51,7 +51,7 @@ def mostrar_formulario(config, titulo, valores, codigo_http=200):
     return render_template(
         "admin/formulario.html",
         titulo=titulo,
-        eyebrow=config.get("eyebrow_form", config["titulo"]),
+        etiqueta_superior=config.get("eyebrow_form", config["titulo"]),
         ruta=config["ruta"],
         campos=campos,
         valores=valores,
@@ -91,7 +91,7 @@ def listar_registros(config):
         "admin/lista.html",
         titulo=config["titulo"],
         subtitulo=config["subtitulo"],
-        eyebrow=config.get("eyebrow", "Gestión de contenido"),
+        etiqueta_superior=config.get("eyebrow", "Gestión de contenido"),
         ruta=config["ruta"],
         nombre_singular=config["nombre_singular"],
         texto_nuevo=config["texto_nuevo"],

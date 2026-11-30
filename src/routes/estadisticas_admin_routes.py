@@ -161,7 +161,7 @@ def dashboard():
 
     usuario = session.get("usuario") or {}
     titulo = armar_saludo(usuario.get("nombre_completo", ""))
-    eyebrow = fechas.texto_de_hoy()
+    etiqueta_superior = fechas.texto_de_hoy()
     subtitulo = "Este es el pulso de Cine Paradiso."
 
     estadisticas, status = obtener_estadisticas(session["token"])
@@ -172,7 +172,7 @@ def dashboard():
         flash(sacar_mensaje(estadisticas, status), "danger")
         return render_template(
             "admin/dashboard.html",
-            titulo=titulo, eyebrow=eyebrow, subtitulo=subtitulo, hay_datos=False,
+            titulo=titulo, etiqueta_superior=etiqueta_superior, subtitulo=subtitulo, hay_datos=False,
         ), status
 
     generos = armar_generos(estadisticas)
@@ -181,7 +181,7 @@ def dashboard():
     return render_template(
         "admin/dashboard.html",
         titulo=titulo,
-        eyebrow=eyebrow,
+        etiqueta_superior=etiqueta_superior,
         subtitulo=subtitulo,
         hay_datos=True,
         periodo=armar_periodo(estadisticas),

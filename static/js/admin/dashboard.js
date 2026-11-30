@@ -6,7 +6,7 @@
 //
 // Todo está dentro de una función para no dejar variables globales.
 
-function iniciarGraficos() {
+function iniciar_graficos() {
     var datos = JSON.parse(document.getElementById("datos-dashboard").textContent);
 
     // Si la librería no se pudo descargar, avisamos en lugar de dejar los cuadros vacíos
@@ -18,14 +18,14 @@ function iniciarGraficos() {
     }
 
     // Dibuja un gráfico con lo que tienen en común todos (fondo oscuro, sin barra de herramientas)
-    function dibujar(idElemento, opciones) {
+    function dibujar(id_elemento, opciones) {
         opciones.chart.background = "transparent";
         opciones.chart.toolbar = { show: false };
         opciones.theme = { mode: "dark" };
         opciones.noData = { text: "Sin datos en el período" };
         opciones.dataLabels = { enabled: false };
 
-        new ApexCharts(document.getElementById(idElemento), opciones).render();
+        new ApexCharts(document.getElementById(id_elemento), opciones).render();
     }
 
     // Barras: ventas ($) de cada día
@@ -68,4 +68,4 @@ function iniciarGraficos() {
     });
 }
 
-iniciarGraficos();
+iniciar_graficos();

@@ -36,7 +36,7 @@ def mostrar_pantalla(codigo="", resultado=None, codigo_http=200):
         "admin/escaner.html",
         titulo="Validación de ingreso",
         subtitulo="Escaneá el QR o ingresá el código manualmente.",
-        eyebrow="Control de acceso",
+        etiqueta_superior="Control de acceso",
         codigo=codigo,
         resultado=resultado,
     ), codigo_http

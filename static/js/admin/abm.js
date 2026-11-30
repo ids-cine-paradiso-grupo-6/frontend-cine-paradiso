@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-function iniciarConfirmaciones() {
+function iniciar_confirmaciones() {
     var formularios = document.querySelectorAll("form[data-confirmar]");
 
     formularios.forEach(function (formulario) {
@@ -34,4 +34,4 @@ function iniciarConfirmaciones() {
     });
 }
 
-iniciarConfirmaciones();
+iniciar_confirmaciones();
