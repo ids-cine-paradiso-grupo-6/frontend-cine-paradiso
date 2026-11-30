@@ -118,3 +118,31 @@
 .dash-sin-datos {
     color: var(--cp-texto-suave);
 }
+
+/* ----- Tablas de ocupación ----- */
+.dash-tabla {
+    width: 100%;
+    margin-top: 1rem;
+    border-collapse: collapse;
+    font-size: .85rem;
+}
+
+.dash-tabla th {
+    padding: .6rem .5rem;
+    font-size: .65rem;
+    font-weight: 400;
+    letter-spacing: .12em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--cp-texto-suave);
+}
+
+.dash-tabla td {
+    padding: .7rem .5rem;
+    border-top: 1px solid var(--cp-borde);
+}
+
+.dash-tabla .dash-numero {
+    text-align: right;
+    white-space: nowrap;
+}

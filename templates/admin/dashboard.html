@@ -107,6 +107,74 @@
             </ol>
         </section>
 
+        {# ----- Ocupación por película ----- #}
+        <section class="admin-card mt-3">
+            <p class="admin-etiqueta-superior">Ocupación</p>
+            <h2 class="dash-bloque-titulo">Por película</h2>
+
+            <div class="table-responsive">
+                <table class="dash-tabla">
+                    <thead>
+                        <tr>
+                            <th>Película</th>
+                            <th class="dash-numero">Funciones</th>
+                            <th class="dash-numero">Entradas</th>
+                            <th class="dash-numero">Butacas</th>
+                            <th class="dash-numero">Ocupación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for pelicula in ocupacion_por_pelicula %}
+                            <tr>
+                                <td>{{ pelicula.titulo }}</td>
+                                <td class="dash-numero">{{ pelicula.funciones }}</td>
+                                <td class="dash-numero">{{ pelicula.entradas }}</td>
+                                <td class="dash-numero">{{ pelicula.butacas }}</td>
+                                <td class="dash-numero"><strong>{{ pelicula.porcentaje }}</strong></td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="5" class="dash-sin-datos">Sin datos en el período.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        {# ----- Ocupación por función ----- #}
+        <section class="admin-card mt-3">
+            <p class="admin-etiqueta-superior">Ocupación</p>
+            <h2 class="dash-bloque-titulo">Por función (últimas 10)</h2>
+
+            <div class="table-responsive">
+                <table class="dash-tabla">
+                    <thead>
+                        <tr>
+                            <th>Película</th>
+                            <th>Sala</th>
+                            <th>Fecha y hora</th>
+                            <th class="dash-numero">Entradas</th>
+                            <th class="dash-numero">Butacas</th>
+                            <th class="dash-numero">Ocupación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for funcion in ocupacion_por_funcion %}
+                            <tr>
+                                <td>{{ funcion.titulo }}</td>
+                                <td>{{ funcion.sala }}</td>
+                                <td>{{ funcion.fecha_hora }}</td>
+                                <td class="dash-numero">{{ funcion.entradas }}</td>
+                                <td class="dash-numero">{{ funcion.butacas }}</td>
+                                <td class="dash-numero"><strong>{{ funcion.porcentaje }}</strong></td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="6" class="dash-sin-datos">Sin datos en el período.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
         <script id="datos-dashboard" type="application/json">{{ datos_graficos | tojson }}</script>
     {% else %}
         <div class="admin-card admin-vacio">

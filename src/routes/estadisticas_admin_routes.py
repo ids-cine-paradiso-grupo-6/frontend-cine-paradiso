@@ -113,6 +113,42 @@ def armar_top_cartelera(estadisticas):
 
     return top
 
+def armar_ocupacion_por_pelicula(estadisticas):
+    filas = estadisticas.get("ocupacion_por_pelicula") or []
+
+    ocupacion = []
+    for fila in filas:
+        porcentaje = a_numero(fila.get("ocupacion_pct"))
+
+        ocupacion.append({
+            "titulo": fila.get("pelicula"),
+            "funciones": formatear_numero(a_numero(fila.get("funciones"))),
+            "entradas": formatear_numero(a_numero(fila.get("entradas_vendidas"))),
+            "butacas": formatear_numero(a_numero(fila.get("butacas_ofertadas"))),
+            "porcentaje": f"{formatear_numero(porcentaje, 1)}%",
+        })
+
+    return ocupacion
+
+def armar_ocupacion_por_funcion(estadisticas):
+    # El backend las manda de la más nueva a la más vieja: se muestran las últimas 10
+    filas = estadisticas.get("ocupacion_por_funcion") or []
+
+    ocupacion = []
+    for fila in filas[:10]:
+        porcentaje = a_numero(fila.get("ocupacion_pct"))
+
+        ocupacion.append({
+            "titulo": fila.get("pelicula"),
+            "sala": fila.get("sala"),
+            "fecha_hora": fechas.para_mostrar(fila.get("fecha_hora")),
+            "entradas": formatear_numero(a_numero(fila.get("butacas_vendidas"))),
+            "butacas": formatear_numero(a_numero(fila.get("butacas_totales"))),
+            "porcentaje": f"{formatear_numero(porcentaje, 1)}%",
+        })
+
+    return ocupacion
+
 def armar_datos_graficos(estadisticas, generos):
     ventas_por_dia = estadisticas.get("ventas_por_dia") or []
     franjas = estadisticas.get("franjas_horarias") or []
@@ -189,6 +225,8 @@ def dashboard():
         total_ventas=f"${formatear_numero(a_numero(resumen.get('ventas_totales')))}",
         generos=generos,
         top_cartelera=armar_top_cartelera(estadisticas),
+        ocupacion_por_pelicula=armar_ocupacion_por_pelicula(estadisticas),
+        ocupacion_por_funcion=armar_ocupacion_por_funcion(estadisticas),
         datos_graficos=armar_datos_graficos(estadisticas, generos),
     )
 
