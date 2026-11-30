@@ -21,45 +21,28 @@ def leer_fecha(texto):
     except (TypeError, ValueError):
         return None
 
-def para_mostrar(texto):
+def dar_formato(texto, formato, si_falla):
     fecha = leer_fecha(texto)
 
     if fecha is None:
-        return texto or ""
+        return si_falla
 
-    return fecha.strftime("%d/%m/%Y %H:%M")
+    return fecha.strftime(formato)
+
+def para_mostrar(texto):
+    return dar_formato(texto, "%d/%m/%Y %H:%M", texto or "")
 
 def para_mostrar_fecha(texto):
-    fecha = leer_fecha(texto)
-
-    if fecha is None:
-        return texto or ""
-
-    return fecha.strftime("%d/%m/%Y")
+    return dar_formato(texto, "%d/%m/%Y", texto or "")
 
 def para_mostrar_dia_mes(texto):
-    fecha = leer_fecha(texto)
-
-    if fecha is None:
-        return texto or ""
-
-    return fecha.strftime("%d/%m")
+    return dar_formato(texto, "%d/%m", texto or "")
 
 def para_input_fechahora(texto):
-    fecha = leer_fecha(texto)
-
-    if fecha is None:
-        return ""
-
-    return fecha.strftime("%Y-%m-%dT%H:%M")
+    return dar_formato(texto, "%Y-%m-%dT%H:%M", "")
 
 def para_input_fecha(texto):
-    fecha = leer_fecha(texto)
-
-    if fecha is None:
-        return ""
-
-    return fecha.strftime("%Y-%m-%d")
+    return dar_formato(texto, "%Y-%m-%d", "")
 
 def del_input_al_backend(texto):
     for formato in ("%Y-%m-%dT%H:%M", "%Y-%m-%dT%H:%M:%S"):
