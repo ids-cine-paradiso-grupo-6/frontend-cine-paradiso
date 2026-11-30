@@ -40,7 +40,7 @@
         <!-- el dia viaja por la url como numero asi flask arma los horarios de ese dia -->
         <div class="calendario-dias">
             {% for dia in dias %}
-            <a href="{{ url_for(request.endpoint, dia=dia.valor, genero=genero or None) }}"
+            <a href="{{ url_for(request.endpoint, dia=dia.valor, genero=genero or None, local_id=local_seleccionado or None, idioma=idioma or None, q=request.args.get('q') or None) }}"
                 class="dia-card {{ 'activo' if dia.activo }}">
                 <span class="dia-nombre">{{ dia.nombre }}</span>
                 <span class="dia-numero">{{ dia.numero }}</span>
@@ -50,20 +50,24 @@
         </div>
     </section>
 
-    <!-- FILTROS DE GÉNERO -->
     <section class="seccion-filtros-genero">
         <div class="grupo-filtros">
-            <a href="{{ url_for(request.endpoint, dia=request.args.get('dia')) }}"
+            <a href="{{ url_for(request.endpoint, dia=request.args.get('dia'), local_id=local_seleccionado or None, q=request.args.get('q') or None, idioma=idioma or None) }}"
                 class="filtro-btn {{ 'activo' if not genero }}">Todas</a>
             {% for nombre in generos %}
-            <a href="{{ url_for(request.endpoint, dia=request.args.get('dia'), genero=nombre) }}"
+            <a href="{{ url_for(request.endpoint, dia=request.args.get('dia'), genero=nombre, local_id=local_seleccionado or None, q=request.args.get('q') or None, idioma=idioma or None) }}"
                 class="filtro-btn {{ 'activo' if genero == nombre }}">{{ nombre }}</a>
             {% endfor %}
         </div>
-        <button type="button" class="filtro-btn mas-filtros">
-            <img src="{{ url_for('static', filename='img/tune.svg') }}" alt="Filtros" class="icono-svg">
-            Más filtros
-        </button>
+
+        <div id="contenedor-filtro-idioma" style="position: relative; display: inline-block;">
+                {% for opt_idioma in idiomas %}
+                <a href="{{ url_for(request.endpoint, dia=request.args.get('dia'), genero=genero or None, local_id=local_seleccionado or None, q=request.args.get('q') or None, idioma=opt_idioma) }}"
+                    class="filtro-btn {{ 'activo' if idioma == opt_idioma }}" style="display: block; margin-bottom: 4px; text-align: left;">
+                    {{ opt_idioma }}
+                </a>
+                {% endfor %}
+        </div>
     </section>
 
     {% if error %}
@@ -86,6 +90,8 @@
 </main>
 
 <script>
+const SCROLL_KEY = "cartelera_scroll_y";
+
 function cambiarTab(tabId, event) {
     document.getElementById('panel-cartelera').style.display = 'none';
     document.getElementById('panel-proximos').style.display = 'none';
@@ -93,6 +99,41 @@ function cambiarTab(tabId, event) {
     document.getElementById('panel-' + tabId).style.display = 'block';
     event.currentTarget.classList.add('activo');
 }
+
+function toggleMenuIdioma(event) {
+    event.stopPropagation();
+    const menu = document.getElementById("menu-idioma");
+    menu.style.display = menu.style.display === "none" ? "block" : "none";
+}
+
+document.addEventListener("click", (event) => {
+    const contenedor = document.getElementById("contenedor-filtro-idioma");
+    const menu = document.getElementById("menu-idioma");
+    if (contenedor && menu && !contenedor.contains(event.target)) {
+        menu.style.display = "none";
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const savedY = sessionStorage.getItem(SCROLL_KEY);
+    if (savedY !== null) {
+        window.scrollTo({ top: parseInt(savedY, 10), behavior: "instant" });
+        sessionStorage.removeItem(SCROLL_KEY);
+    }
+
+    document.querySelectorAll(".calendario-dias a, .grupo-filtros a, #menu-idioma a").forEach(link => {
+        link.addEventListener("click", () => {
+            sessionStorage.setItem(SCROLL_KEY, window.scrollY);
+        });
+    });
+
+    const selectSucursal = document.getElementById("sucursal");
+    if (selectSucursal) {
+        selectSucursal.addEventListener("change", () => {
+            sessionStorage.setItem(SCROLL_KEY, window.scrollY);
+        });
+    }
+});
 </script>
 
 <dialog id="popup-trailer" class="popup-trailer">
