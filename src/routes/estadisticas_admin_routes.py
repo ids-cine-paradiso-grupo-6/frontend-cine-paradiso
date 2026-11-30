@@ -9,10 +9,6 @@ from src.utils import a_numero, formatear_numero, sacar_mensaje, sesion_vencida,
 
 estadisticas_admin_bp = Blueprint("estadisticas", __name__)
 
-COLORES_GENERO = ["#d7a94b", "#f03d37", "#4285f4", "#6b6b75", "#37a76e"]
-
-CANTIDAD_TOP = 5
-
 def armar_saludo(nombre_completo):
     hora = datetime.now().hour
 
@@ -24,7 +20,7 @@ def armar_saludo(nombre_completo):
         saludo = "Buenas noches"
 
     if nombre_completo.strip() == "":
-        return saludo + "."
+        return f"{saludo}."
 
     return f"{saludo}, {nombre_completo.split()[0]}."
 
@@ -52,12 +48,12 @@ def armar_tarjetas(estadisticas):
     return [
         {
             "titulo": "Ventas totales",
-            "valor": "$" + formatear_numero(ventas),
+            "valor": f"${formatear_numero(ventas)}",
             "detalle": "",
         },
         {
             "titulo": "Ocupación promedio",
-            "valor": formatear_numero(ocupacion, 1) + "%",
+            "valor": f"{formatear_numero(ocupacion, 1)}%",
             "detalle": "",
         },
         {
@@ -68,11 +64,12 @@ def armar_tarjetas(estadisticas):
         {
             "titulo": "Cancelaciones",
             "valor": formatear_numero(cantidad_cancelaciones),
-            "detalle": "$" + formatear_numero(monto_cancelado) + " cancelados",
+            "detalle": f"${formatear_numero(monto_cancelado)} cancelados",
         },
     ]
 
 def armar_generos(estadisticas):
+    colores = ["#d7a94b", "#f03d37", "#4285f4", "#6b6b75", "#37a76e"]
     filas = estadisticas.get("ventas_por_genero") or []
 
     total = 0
@@ -88,7 +85,7 @@ def armar_generos(estadisticas):
         else:
             porcentaje = 0
 
-        color = COLORES_GENERO[posicion % len(COLORES_GENERO)]
+        color = colores[posicion % len(colores)]
 
         generos.append({
             "nombre": fila.get("genero"),
@@ -103,15 +100,15 @@ def armar_top_cartelera(estadisticas):
     filas = estadisticas.get("peliculas_mejor_rendimiento") or []
 
     top = []
-    for posicion, fila in enumerate(filas[:CANTIDAD_TOP], start=1):
+    for posicion, fila in enumerate(filas[:5], start=1):
         entradas = a_numero(fila.get("entradas_vendidas"))
         ocupacion = a_numero(fila.get("ocupacion_pct"))
 
         top.append({
             "posicion": f"{posicion:02d}",
             "titulo": fila.get("pelicula"),
-            "detalle": formatear_numero(entradas) + " entradas",
-            "ocupacion": formatear_numero(ocupacion) + "%",
+            "detalle": f"{formatear_numero(entradas)} entradas",
+            "ocupacion": f"{formatear_numero(ocupacion)}%",
         })
 
     return top
@@ -189,12 +186,12 @@ def dashboard():
         hay_datos=True,
         periodo=armar_periodo(estadisticas),
         tarjetas=armar_tarjetas(estadisticas),
-        total_ventas="$" + formatear_numero(a_numero(resumen.get("ventas_totales"))),
+        total_ventas=f"${formatear_numero(a_numero(resumen.get('ventas_totales')))}",
         generos=generos,
         top_cartelera=armar_top_cartelera(estadisticas),
         datos_graficos=armar_datos_graficos(estadisticas, generos),
     )
-    
+
 @estadisticas_admin_bp.route("/admin/estadisticas/pdf")
 def descargar_reporte_pdf():
     acceso = validar_admin()

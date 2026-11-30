@@ -116,3 +116,10 @@ def formatear_numero(valor, decimales=0):
     texto = texto.replace("X", ".")
 
     return texto
+
+def armar_opciones(registros, campo_etiqueta):
+    opciones = []
+    for registro in registros:
+        opciones.append({"valor": registro.get("id"), "etiqueta": registro.get(campo_etiqueta)})
+
+    return opciones

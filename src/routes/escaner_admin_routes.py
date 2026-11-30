@@ -5,13 +5,6 @@ from src.utils import sacar_mensaje, sesion_vencida, validar_admin
 
 escaner_admin_bp = Blueprint("escaner", __name__)
 
-MAX_LARGO_CODIGO = 255
-
-TITULOS_DE_ERROR = {
-    404: "Código no encontrado",
-    409: "Entrada rechazada",
-}
-
 def armar_resultado_ok(respuesta):
     return {
         "tipo": "exito",
@@ -25,15 +18,20 @@ def armar_resultado_ok(respuesta):
     }
 
 def armar_resultado_error(mensaje, status=None):
+    titulos_de_error = {
+        404: "Código no encontrado",
+        409: "Entrada rechazada",
+    }
+
     return {
         "tipo": "error",
         "icono": "✕",
-        "titulo": TITULOS_DE_ERROR.get(status, "No se pudo validar"),
+        "titulo": titulos_de_error.get(status, "No se pudo validar"),
         "mensaje": mensaje,
         "detalles": {},
     }
 
-def mostrar_pantalla(codigo="", resultado=None, estado=200):
+def mostrar_pantalla(codigo="", resultado=None, codigo_http=200):
     return render_template(
         "admin/escaner.html",
         titulo="Validación de ingreso",
@@ -41,10 +39,12 @@ def mostrar_pantalla(codigo="", resultado=None, estado=200):
         eyebrow="Control de acceso",
         codigo=codigo,
         resultado=resultado,
-    ), estado
+    ), codigo_http
 
 @escaner_admin_bp.route("/admin/escaner", methods=["GET", "POST"])
 def escanear_entrada():
+    max_largo_codigo = 255
+
     acceso = validar_admin()
     if acceso:
         return acceso
@@ -56,11 +56,11 @@ def escanear_entrada():
 
     if codigo == "":
         resultado = armar_resultado_error("Escaneá un QR o ingresá el código de la entrada.")
-        return mostrar_pantalla(resultado=resultado, estado=400)
+        return mostrar_pantalla(resultado=resultado, codigo_http=400)
 
-    if len(codigo) > MAX_LARGO_CODIGO:
-        resultado = armar_resultado_error(f"El código admite hasta {MAX_LARGO_CODIGO} caracteres.")
-        return mostrar_pantalla(codigo=codigo, resultado=resultado, estado=400)
+    if len(codigo) > max_largo_codigo:
+        resultado = armar_resultado_error(f"El código admite hasta {max_largo_codigo} caracteres.")
+        return mostrar_pantalla(codigo=codigo, resultado=resultado, codigo_http=400)
 
     respuesta, status = validar_qr(codigo, session["token"])
     if status == 401:
@@ -68,6 +68,6 @@ def escanear_entrada():
 
     if status >= 400:
         resultado = armar_resultado_error(sacar_mensaje(respuesta, status), status)
-        return mostrar_pantalla(codigo=codigo, resultado=resultado, estado=status)
+        return mostrar_pantalla(codigo=codigo, resultado=resultado, codigo_http=status)
 
     return mostrar_pantalla(resultado=armar_resultado_ok(respuesta))
