@@ -83,8 +83,11 @@
 
                     <!-- Imagen servicios -->
                     <div class="producto-img-contenedor">
-                        <img src="{{ url_for('static', filename='img/servicios.svg') }}" alt=""
-                            class="producto-img-icono">
+                        <img
+                            src="{{ url_for('static', filename='img/servicio_' ~ servicio.categoria_tab ~ '.jpg') }}"
+                            alt="{{ servicio.nombre }}"
+                            class="producto-img-foto"
+                            onerror="this.onerror=null; this.src='{{ url_for('static', filename='img/servicios.svg') }}'; this.className='producto-img-icono';">
                     </div>
 
                     <!-- Informacion del producto -->
