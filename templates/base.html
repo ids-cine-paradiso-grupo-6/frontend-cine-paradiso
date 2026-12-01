@@ -7,6 +7,124 @@
     <title>{% block title %}Cine Paradiso{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <style>
+        .header-acciones {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+        .notif-public-wrap {
+            position: relative;
+        }
+        .btn-campana-public {
+            position: relative;
+            padding: 8px 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .notif-badge-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #e50914;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        .notif-badge-count[hidden] {
+            display: none;
+        }
+        .notif-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: min(320px, calc(100vw - 24px));
+            background: #161616;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+            z-index: 1200;
+            overflow: hidden;
+        }
+        .notif-dropdown[hidden] {
+            display: none;
+        }
+        .notif-dd-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .notif-dd-clear {
+            background: none;
+            border: none;
+            color: #d7a94b;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+        .notif-dd-clear[hidden] {
+            display: none;
+        }
+        .notif-dd-lista {
+            max-height: 290px;
+            overflow-y: auto;
+        }
+        .notif-dd-item {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 11px 14px;
+            color: #e5e5e5;
+            cursor: pointer;
+            display: block;
+            transition: background 0.15s ease;
+        }
+        .notif-dd-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .notif-dd-tag {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #141414;
+            background: #d7a94b;
+            padding: 2px 7px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+        .notif-dd-texto {
+            margin: 0;
+            font-size: 0.84rem;
+            line-height: 1.4;
+        }
+        .notif-dd-vacio {
+            padding: 22px 14px;
+            text-align: center;
+            color: #8c8c8c;
+            font-size: 0.84rem;
+            margin: 0;
+        }
+    </style>
     {% block head %}{% endblock %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
 </head>
@@ -59,27 +177,43 @@
             </div>
         </div>
         <button type="button" class="burgerbutton" id="btn-menu">☰</button>
-        {% if session.get("token") %}
-            {% set usuario_actual = session.get("usuario") or {} %}
-            <div style="display: flex; align-items: center; gap: 10px; margin-left: auto;">
+
+        <div class="header-acciones">
+            <div class="notif-public-wrap" id="notifPublicWrap">
+                <button type="button" class="boton-icono btn-campana-public" id="btnNotifPublic" aria-label="Notificaciones">
+                    <img src="{{ url_for('static', filename='img/campana.svg') }}" alt="" class="campo-icono">
+                    <span class="notif-badge-count" id="notifPublicBadge" hidden>0</span>
+                </button>
+
+                <div class="notif-dropdown" id="notifPublicDropdown" hidden>
+                    <div class="notif-dd-header">
+                        <span>Notificaciones</span>
+                        <button type="button" class="notif-dd-clear" id="btnLimpiarNotifPublic" hidden>Marcar leídas</button>
+                    </div>
+                    <div class="notif-dd-lista" id="notifPublicLista"></div>
+                </div>
+            </div>
+
+            {% if session.get("token") %}
+                {% set usuario_actual = session.get("usuario") or {} %}
                 {% if usuario_actual.get("rol") == "admin" or usuario_actual.get("es_admin") %}
                 <a href="{{ url_for('estadisticas.dashboard') }}" class="boton-icono"
                     style="border-color: var(--dorado); color: var(--dorado);" aria-label="Backoffice">
                     <span class="boton-texto" style="display: inline; color: var(--dorado); font-weight: 700;">Backoffice</span>
                 </a>
                 {% endif %}
-                
+
                 <a href="{{ url_for('usuarios_cliente.perfil') }}" class="boton-icono" aria-label="Mi perfil">
                     <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
                     <span class="boton-texto">Mi perfil</span>
                 </a>
-            </div>
-        {% else %}
-        <button type="button" class="boton-icono" id="btn-login" aria-label="Iniciar sesión">
-            <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
-            <span class="boton-texto">Iniciar sesión</span>
-        </button>
-        {% endif %}
+            {% else %}
+            <button type="button" class="boton-icono" id="btn-login" aria-label="Iniciar sesión">
+                <img src="{{ url_for('static', filename='img/usuario.svg') }}" alt="" class="campo-icono">
+                <span class="boton-texto">Iniciar sesión</span>
+            </button>
+            {% endif %}
+        </div>
 
     </header>
     {% with mensajes = get_flashed_messages(with_categories=true) %}
@@ -103,6 +237,91 @@
 
     </footer>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        (function () {
+            const STORAGE_KEY = "cp_notifs_estrenos";
+            const wrap = document.getElementById("notifPublicWrap");
+            const btn = document.getElementById("btnNotifPublic");
+            const dropdown = document.getElementById("notifPublicDropdown");
+            const badge = document.getElementById("notifPublicBadge");
+            const lista = document.getElementById("notifPublicLista");
+            const btnLimpiar = document.getElementById("btnLimpiarNotifPublic");
+
+            window.cpObtenerNotifs = function () {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                } catch {
+                    return [];
+                }
+            };
+
+            window.cpGuardarNotifs = function (items) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+                window.dispatchEvent(new Event("cp:notifs-updated"));
+            };
+
+            function renderizarNotifs() {
+                const pendientes = window.cpObtenerNotifs().filter((n) => !n.leida);
+
+                if (pendientes.length > 0) {
+                    badge.textContent = pendientes.length;
+                    badge.hidden = false;
+                    btnLimpiar.hidden = false;
+                } else {
+                    badge.hidden = true;
+                    btnLimpiar.hidden = true;
+                }
+
+                lista.innerHTML = "";
+
+                if (pendientes.length === 0) {
+                    const vacio = document.createElement("p");
+                    vacio.className = "notif-dd-vacio";
+                    vacio.textContent = "No tenés notificaciones pendientes.";
+                    lista.appendChild(vacio);
+                    return;
+                }
+
+                pendientes.forEach((item) => {
+                    const el = document.createElement("button");
+                    el.type = "button";
+                    el.className = "notif-dd-item";
+                    el.innerHTML = `
+                        <span class="notif-dd-tag">Recordatorio de estreno</span>
+                        <p class="notif-dd-texto">Te avisaremos para <strong>${item.titulo}</strong> (${item.estreno}).</p>
+                    `;
+                    el.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        const actualizadas = window.cpObtenerNotifs().map((n) =>
+                            n.id === item.id ? { ...n, leida: true } : n
+                        );
+                        window.cpGuardarNotifs(actualizadas);
+                    });
+                    lista.appendChild(el);
+                });
+            }
+
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                dropdown.hidden = !dropdown.hidden;
+            });
+
+            btnLimpiar.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const actualizadas = window.cpObtenerNotifs().map((n) => ({ ...n, leida: true }));
+                window.cpGuardarNotifs(actualizadas);
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!wrap.contains(e.target)) {
+                    dropdown.hidden = true;
+                }
+            });
+
+            window.addEventListener("cp:notifs-updated", renderizarNotifs);
+            renderizarNotifs();
+        })();
+    </script>
 </body>
 
 </html>
