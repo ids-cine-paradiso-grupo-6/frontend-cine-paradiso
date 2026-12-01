@@ -81,11 +81,12 @@
                             </button>
                         </div>
 
-                        <div class="list-group list-group-flush">
+                        <div id="listaNotificacionesAdmin" class="list-group list-group-flush">
                             {% if tarjetas is defined and tarjetas|length >= 4 %}
                             <a
                                 href="{{ url_for('estadisticas.dashboard') }}"
-                                class="list-group-item list-group-item-action bg-transparent text-light border-secondary-subtle py-2 px-3">
+                                data-notif-id="resumen-30d"
+                                class="notif-item list-group-item list-group-item-action bg-transparent text-light border-secondary-subtle py-2 px-3">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="badge text-bg-warning" style="font-size: 0.68rem;">Resumen 30 días</span>
                                     <small class="text-secondary">Hoy</small>
@@ -99,7 +100,8 @@
 
                             <a
                                 href="{{ url_for('estadisticas.descargar_reporte_pdf') }}"
-                                class="list-group-item list-group-item-action bg-transparent text-light border-secondary-subtle py-2 px-3">
+                                data-notif-id="reporte-pdf"
+                                class="notif-item list-group-item list-group-item-action bg-transparent text-light border-secondary-subtle py-2 px-3">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="badge text-bg-success" style="font-size: 0.68rem;">Reportes</span>
                                     <small class="text-secondary">Disponible</small>
@@ -111,7 +113,8 @@
 
                             <a
                                 href="{{ url_for('peliculas.listar_peliculas') }}"
-                                class="list-group-item list-group-item-action bg-transparent text-light py-2 px-3">
+                                data-notif-id="cartelera-7d"
+                                class="notif-item list-group-item list-group-item-action bg-transparent text-light py-2 px-3">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="badge text-bg-info" style="font-size: 0.68rem;">Cartelera</span>
                                     <small class="text-secondary">Recordatorio</small>
@@ -120,6 +123,10 @@
                                     Revisá las películas activas y funciones programadas para los próximos 7 días.
                                 </p>
                             </a>
+                        </div>
+
+                        <div id="sinNotificacionesAdmin" class="px-3 py-4 text-center text-secondary small d-none">
+                            No tenés notificaciones pendientes.
                         </div>
                     </div>
                 </div>
@@ -141,20 +148,63 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            const STORAGE_KEY = "admin_notifs_leidas";
             const badge = document.getElementById("badgeNotificacionesAdmin");
             const btnMarcar = document.getElementById("btnMarcarLeidas");
+            const emptyState = document.getElementById("sinNotificacionesAdmin");
 
-            if (sessionStorage.getItem("admin_notif_leidas") === "1" && badge) {
-                badge.classList.add("d-none");
-            }
+            const obtenerLeidas = () => {
+                try {
+                    return JSON.parse(sessionStorage.getItem(STORAGE_KEY)) || [];
+                } catch {
+                    return [];
+                }
+            };
 
-            if (btnMarcar && badge) {
+            const guardarLeidas = (ids) => {
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify([...new Set(ids)]));
+            };
+
+            const actualizarVista = () => {
+                const restantes = document.querySelectorAll(".notif-item").length;
+                const hayPendientes = restantes > 0;
+
+                if (badge) badge.classList.toggle("d-none", !hayPendientes);
+                if (btnMarcar) btnMarcar.classList.toggle("d-none", !hayPendientes);
+                if (emptyState) emptyState.classList.toggle("d-none", hayPendientes);
+            };
+
+            // Ocultar al cargar las que ya fueron leídas en la sesión
+            const leidasIniciales = obtenerLeidas();
+            document.querySelectorAll(".notif-item").forEach((item) => {
+                const id = item.dataset.notifId;
+                if (leidasIniciales.includes(id)) {
+                    item.remove();
+                } else {
+                    item.addEventListener("click", () => {
+                        const actuales = obtenerLeidas();
+                        actuales.push(id);
+                        guardarLeidas(actuales);
+                        item.remove();
+                        actualizarVista();
+                    });
+                }
+            });
+
+            if (btnMarcar) {
                 btnMarcar.addEventListener("click", (e) => {
                     e.stopPropagation();
-                    badge.classList.add("d-none");
-                    sessionStorage.setItem("admin_notif_leidas", "1");
+                    const actuales = obtenerLeidas();
+                    document.querySelectorAll(".notif-item").forEach((item) => {
+                        actuales.push(item.dataset.notifId);
+                        item.remove();
+                    });
+                    guardarLeidas(actuales);
+                    actualizarVista();
                 });
             }
+
+            actualizarVista();
         });
     </script>
 
