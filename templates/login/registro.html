@@ -1,4 +1,13 @@
 <div id="panel-registro">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            {% for categoria, mensaje in mensajes %}
+                {% if categoria in ['danger', 'success'] %}
+                    <p class="mensaje-error mensaje-{{ categoria }}">{{ mensaje }}</p>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
     <form class="formulario" method="post" action="{{ url_for('auth_cliente.registro') }}">
         <label class="etiqueta" for="registro-nombre">NOMBRE COMPLETO</label>
         <div class="campo">
