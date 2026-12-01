@@ -48,11 +48,82 @@
                 </button>
                 <div class="admin-local me-auto">
                     <span class="admin-local-marca">Cine Paradiso</span>
-                    <strong class="admin-local-nombre">Palermo</strong>
+                    <strong class="admin-local-nombre">Panel de Administración</strong>
                 </div>
-                <button type="button" class="admin-btn-cuadrado" aria-label="Notificaciones">
-                    <img src="{{ url_for('static', filename='img/campana.svg') }}" alt="" class="admin-icono">
-                </button>
+
+                <div class="dropdown">
+                    <button
+                        type="button"
+                        id="btnNotificacionesAdmin"
+                        class="admin-btn-cuadrado position-relative"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        aria-label="Notificaciones">
+                        <img src="{{ url_for('static', filename='img/campana.svg') }}" alt="" class="admin-icono">
+                        <span
+                            id="badgeNotificacionesAdmin"
+                            class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-dark rounded-circle">
+                            <span class="visually-hidden">Nuevas notificaciones</span>
+                        </span>
+                    </button>
+
+                    <div
+                        class="dropdown-menu dropdown-menu-end shadow-lg p-0"
+                        style="width: 320px; background-color: #161616; border: 1px solid rgba(255, 255, 255, 0.12);">
+                        <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom border-secondary-subtle">
+                            <span class="fw-semibold small text-white">Notificaciones</span>
+                            <button
+                                type="button"
+                                id="btnMarcarLeidas"
+                                class="btn btn-link btn-sm text-decoration-none p-0"
+                                style="color: #d7a94b; font-size: 0.78rem;">
+                                Marcar leídas
+                            </button>
+                        </div>
+
+                        <div class="list-group list-group-flush">
+                            {% if tarjetas is defined and tarjetas|length >= 4 %}
+                            <a
+                                href="{{ url_for('estadisticas.dashboard') }}"
+                                class="list-group-item list-group-item-action bg-transparent text-light border-secondary-subtle py-2 px-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="badge text-bg-warning" style="font-size: 0.68rem;">Resumen 30 días</span>
+                                    <small class="text-secondary">Hoy</small>
+                                </div>
+                                <p class="mb-0 small">
+                                    Se registran <strong>{{ tarjetas[2].valor }}</strong> entradas vendidas y
+                                    <strong>{{ tarjetas[3].valor }}</strong> cancelaciones.
+                                </p>
+                            </a>
+                            {% endif %}
+
+                            <a
+                                href="{{ url_for('estadisticas.descargar_reporte_pdf') }}"
+                                class="list-group-item list-group-item-action bg-transparent text-light border-secondary-subtle py-2 px-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="badge text-bg-success" style="font-size: 0.68rem;">Reportes</span>
+                                    <small class="text-secondary">Disponible</small>
+                                </div>
+                                <p class="mb-0 small">
+                                    El reporte ejecutivo de ventas y películas más vistas está listo para descargar en PDF.
+                                </p>
+                            </a>
+
+                            <a
+                                href="{{ url_for('peliculas.listar_peliculas') }}"
+                                class="list-group-item list-group-item-action bg-transparent text-light py-2 px-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="badge text-bg-info" style="font-size: 0.68rem;">Cartelera</span>
+                                    <small class="text-secondary">Recordatorio</small>
+                                </div>
+                                <p class="mb-0 small">
+                                    Revisá las películas activas y funciones programadas para los próximos 7 días.
+                                </p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <a href="{{ url_for('home') }}" class="btn btn-outline-light admin-btn-ver">Ver sitio</a>
             </header>
 
@@ -68,6 +139,24 @@
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const badge = document.getElementById("badgeNotificacionesAdmin");
+            const btnMarcar = document.getElementById("btnMarcarLeidas");
+
+            if (sessionStorage.getItem("admin_notif_leidas") === "1" && badge) {
+                badge.classList.add("d-none");
+            }
+
+            if (btnMarcar && badge) {
+                btnMarcar.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    badge.classList.add("d-none");
+                    sessionStorage.setItem("admin_notif_leidas", "1");
+                });
+            }
+        });
+    </script>
 
     {% block scripts %}{% endblock %}
 </body>
