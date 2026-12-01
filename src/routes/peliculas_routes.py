@@ -94,7 +94,7 @@ def armar_config():
         "nombre_singular": "película",
         "articulo": "la",
         "texto_nuevo": "Nueva película",
-        "texto_eliminar": "Dar de baja",
+        "texto_eliminar": "Eliminar pelicula",
         "mensaje_eliminado": "Se dio de baja la película.",
         "campo_nombre": "titulo",
         "campos_busqueda": ["titulo", "clasificacion", "imdb_id"],

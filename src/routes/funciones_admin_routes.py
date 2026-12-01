@@ -77,7 +77,7 @@ def armar_config():
         "nombre_singular": "función",
         "articulo": "la",
         "texto_nuevo": "Nueva función",
-        "texto_eliminar": "Eliminar",
+        "texto_eliminar": "Dar de baja la funcion",
         "mensaje_eliminado": "Se eliminó la función.",
         "ayuda_al_eliminar": "Si ya tiene entradas vendidas, no se puede eliminar.",
         "campo_nombre": "pelicula_titulo",
