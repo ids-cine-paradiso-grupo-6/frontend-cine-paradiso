@@ -19,6 +19,32 @@ iframe {
     }
 }
 
+/* ---------- Menú hamburguesa y buscador en móviles/tablets (hasta 900 px) ---------- */
+@media (max-width: 900px) {
+    .menu.abierto {
+        z-index: 1100;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .menu.abierto .campo:has(.buscador) {
+        display: flex;
+        width: 100%;
+    }
+
+    .menu.abierto .campo:has(select) {
+        width: 100%;
+    }
+
+    .menu.abierto .campo input,
+    .menu.abierto .campo select {
+        width: 100%;
+    }
+
+    .header-acciones .boton-icono {
+        margin-left: 0;
+    }
+}
+
 /* ---------- Celulares (hasta 600 px) ---------- */
 @media (max-width: 600px) {
     /* Encabezado más compacto para que entren el logo, el perfil y el menú */
