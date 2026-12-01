@@ -8,49 +8,49 @@
 //
 // Todo está dentro de una función para no dejar variables globales.
 
-function iniciarLector() {
+function iniciar_lector() {
     var visor = document.getElementById("visor-qr");
-    var botonCamara = document.getElementById("boton-camara");
-    var mensajeCamara = document.getElementById("mensaje-camara");
-    var campoCodigo = document.getElementById("codigo");
+    var boton_camara = document.getElementById("boton-camara");
+    var mensaje_camara = document.getElementById("mensaje-camara");
+    var campo_codigo = document.getElementById("codigo");
     var formulario = document.getElementById("form-escaner");
 
-    var yaEnviado = false;      // el lector puede leer el mismo QR varias veces: solo enviamos una
+    var ya_enviado = false;      // el lector puede leer el mismo QR varias veces: solo enviamos una
 
-    function mostrarMensaje(texto) {
-        mensajeCamara.textContent = texto;
-        mensajeCamara.hidden = false;
+    function mostrar_mensaje(texto) {
+        mensaje_camara.textContent = texto;
+        mensaje_camara.hidden = false;
     }
 
     // El lector llama a esta función cada vez que lee un QR
-    function alLeerCodigo(textoLeido) {
-        if (yaEnviado) {
+    function al_leer_codigo(texto_leido) {
+        if (ya_enviado) {
             return;
         }
-        yaEnviado = true;
+        ya_enviado = true;
 
-        campoCodigo.value = textoLeido.trim();
+        campo_codigo.value = texto_leido.trim();
 
         // Al enviar el formulario la página se recarga y el navegador apaga la cámara solo
         formulario.submit();
     }
 
     // El lector llama a esta función en cada imagen donde no hay QR: no hacemos nada
-    function alNoLeerCodigo() {
+    function al_no_leer_codigo() {
     }
 
-    function mostrarLector() {
-        mensajeCamara.hidden = true;
+    function mostrar_lector() {
+        mensaje_camara.hidden = true;
 
         // Si el archivo de la librería no se pudo descargar, avisamos y dejamos la carga manual
         if (typeof Html5QrcodeScanner === "undefined") {
-            mostrarMensaje("No se pudo cargar el lector de QR. Ingresá el código manualmente.");
+            mostrar_mensaje("No se pudo cargar el lector de QR. Ingresá el código manualmente.");
             return;
         }
 
         // Los navegadores solo dejan usar la cámara en https o en localhost
         if (!window.isSecureContext || !navigator.mediaDevices) {
-            mostrarMensaje("La cámara solo funciona en https o en localhost. Ingresá el código manualmente.");
+            mostrar_mensaje("La cámara solo funciona en https o en localhost. Ingresá el código manualmente.");
             return;
         }
 
@@ -61,13 +61,13 @@ function iniciarLector() {
             { fps: 10, qrbox: { width: 220, height: 220 } },
             false
         );
-        lector.render(alLeerCodigo, alNoLeerCodigo);
+        lector.render(al_leer_codigo, al_no_leer_codigo);
 
         visor.classList.add("activa");
-        botonCamara.hidden = true;
+        boton_camara.hidden = true;
     }
 
-    botonCamara.addEventListener("click", mostrarLector);
+    boton_camara.addEventListener("click", mostrar_lector);
 }
 
-iniciarLector();
+iniciar_lector();

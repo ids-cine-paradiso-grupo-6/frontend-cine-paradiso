@@ -1,0 +1,62 @@
+/* Ajustes del backoffice para tablets y celulares.
+   Se carga al final para sumar a Bootstrap y a los CSS de cada pantalla. */
+
+@media (max-width: 768px) {
+    /* Botones y campos más cómodos para tocar con el dedo */
+    .btn-sm {
+        padding: 0.5rem 0.85rem;
+        font-size: 0.85rem;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 44px;
+    }
+
+    /* Las tablas se desplazan de costado dentro de su caja, sin mover toda la página */
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* En celulares las listas muestran solo lo principal: el nombre, el último dato y las acciones.
+   El resto de las columnas se ve al editar. Así los botones quedan siempre a la vista. */
+@media (max-width: 576px) {
+    .abm-tabla th:not(:first-child):not(:nth-last-child(-n + 2)),
+    .abm-tabla td:not(:first-child):not(:nth-last-child(-n + 2)):not([colspan]) {
+        display: none;
+    }
+
+    /* Los botones de cada fila se apilan para que entren en pantalla sin desplazar la tabla */
+    .abm-acciones {
+        min-width: 96px;
+        white-space: normal;
+    }
+
+    .abm-acciones .btn {
+        display: block;
+        width: 100%;
+    }
+
+    .abm-acciones form {
+        display: block;
+        margin-top: 6px;
+    }
+
+    /* Las celdas pueden partir el texto en varias líneas para que la tabla entre en la pantalla */
+    .abm-tabla th,
+    .abm-tabla td {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        white-space: normal;
+    }
+
+    .abm-pelicula-textos {
+        min-width: 0;
+    }
+
+    .abm-pelicula {
+        min-width: 0;
+        gap: 0.6rem;
+    }
+}

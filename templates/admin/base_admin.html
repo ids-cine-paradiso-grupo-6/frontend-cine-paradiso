@@ -10,6 +10,7 @@
         rel="stylesheet">
     <link href="{{ url_for('static', filename='css/admin/base.css') }}" rel="stylesheet">
     {% block head %}{% endblock %}
+    <link href="{{ url_for('static', filename='css/admin/responsive.css') }}" rel="stylesheet">
 </head>
 
 <body class="admin-body">
@@ -57,7 +58,7 @@
 
             <main class="admin-contenido">
                 <section class="admin-encabezado">
-                    {% if eyebrow %}<p class="admin-eyebrow">{{ eyebrow }}</p>{% endif %}
+                    {% if etiqueta_superior %}<p class="admin-etiqueta-superior">{{ etiqueta_superior }}</p>{% endif %}
                     <h1 class="admin-titulo">{{ titulo }}</h1>
                     {% if subtitulo %}<p class="admin-subtitulo">{{ subtitulo }}</p>{% endif %}
                 </section>

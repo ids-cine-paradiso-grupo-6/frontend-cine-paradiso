@@ -4,14 +4,10 @@ from flask import Blueprint, flash, redirect, render_template, send_file, sessio
 
 from src import fechas
 from src.routes.pdf_reporte import generar_pdf_estadisticas
-from src.services.estadisticas_service import obtener_estadisticas
+from src.services.estadisticas_admin_service import obtener_estadisticas
 from src.utils import a_numero, formatear_numero, sacar_mensaje, sesion_vencida, validar_admin
 
-estadisticas_bp = Blueprint("estadisticas", __name__)
-
-COLORES_GENERO = ["#d7a94b", "#f03d37", "#4285f4", "#6b6b75", "#37a76e"]
-
-CANTIDAD_TOP = 5
+estadisticas_admin_bp = Blueprint("estadisticas", __name__)
 
 def armar_saludo(nombre_completo):
     hora = datetime.now().hour
@@ -24,7 +20,7 @@ def armar_saludo(nombre_completo):
         saludo = "Buenas noches"
 
     if nombre_completo.strip() == "":
-        return saludo + "."
+        return f"{saludo}."
 
     return f"{saludo}, {nombre_completo.split()[0]}."
 
@@ -52,12 +48,12 @@ def armar_tarjetas(estadisticas):
     return [
         {
             "titulo": "Ventas totales",
-            "valor": "$" + formatear_numero(ventas),
+            "valor": f"${formatear_numero(ventas)}",
             "detalle": "",
         },
         {
             "titulo": "Ocupación promedio",
-            "valor": formatear_numero(ocupacion, 1) + "%",
+            "valor": f"{formatear_numero(ocupacion, 1)}%",
             "detalle": "",
         },
         {
@@ -68,11 +64,12 @@ def armar_tarjetas(estadisticas):
         {
             "titulo": "Cancelaciones",
             "valor": formatear_numero(cantidad_cancelaciones),
-            "detalle": "$" + formatear_numero(monto_cancelado) + " cancelados",
+            "detalle": f"${formatear_numero(monto_cancelado)} cancelados",
         },
     ]
 
 def armar_generos(estadisticas):
+    colores = ["#d7a94b", "#f03d37", "#4285f4", "#6b6b75", "#37a76e"]
     filas = estadisticas.get("ventas_por_genero") or []
 
     total = 0
@@ -88,7 +85,7 @@ def armar_generos(estadisticas):
         else:
             porcentaje = 0
 
-        color = COLORES_GENERO[posicion % len(COLORES_GENERO)]
+        color = colores[posicion % len(colores)]
 
         generos.append({
             "nombre": fila.get("genero"),
@@ -103,18 +100,54 @@ def armar_top_cartelera(estadisticas):
     filas = estadisticas.get("peliculas_mejor_rendimiento") or []
 
     top = []
-    for posicion, fila in enumerate(filas[:CANTIDAD_TOP], start=1):
+    for posicion, fila in enumerate(filas[:5], start=1):
         entradas = a_numero(fila.get("entradas_vendidas"))
         ocupacion = a_numero(fila.get("ocupacion_pct"))
 
         top.append({
             "posicion": f"{posicion:02d}",
             "titulo": fila.get("pelicula"),
-            "detalle": formatear_numero(entradas) + " entradas",
-            "ocupacion": formatear_numero(ocupacion) + "%",
+            "detalle": f"{formatear_numero(entradas)} entradas",
+            "ocupacion": f"{formatear_numero(ocupacion)}%",
         })
 
     return top
+
+def armar_ocupacion_por_pelicula(estadisticas):
+    filas = estadisticas.get("ocupacion_por_pelicula") or []
+
+    ocupacion = []
+    for fila in filas:
+        porcentaje = a_numero(fila.get("ocupacion_pct"))
+
+        ocupacion.append({
+            "titulo": fila.get("pelicula"),
+            "funciones": formatear_numero(a_numero(fila.get("funciones"))),
+            "entradas": formatear_numero(a_numero(fila.get("entradas_vendidas"))),
+            "butacas": formatear_numero(a_numero(fila.get("butacas_ofertadas"))),
+            "porcentaje": f"{formatear_numero(porcentaje, 1)}%",
+        })
+
+    return ocupacion
+
+def armar_ocupacion_por_funcion(estadisticas):
+    # El backend las manda de la más nueva a la más vieja: se muestran las últimas 10
+    filas = estadisticas.get("ocupacion_por_funcion") or []
+
+    ocupacion = []
+    for fila in filas[:10]:
+        porcentaje = a_numero(fila.get("ocupacion_pct"))
+
+        ocupacion.append({
+            "titulo": fila.get("pelicula"),
+            "sala": fila.get("sala"),
+            "fecha_hora": fechas.para_mostrar(fila.get("fecha_hora")),
+            "entradas": formatear_numero(a_numero(fila.get("butacas_vendidas"))),
+            "butacas": formatear_numero(a_numero(fila.get("butacas_totales"))),
+            "porcentaje": f"{formatear_numero(porcentaje, 1)}%",
+        })
+
+    return ocupacion
 
 def armar_datos_graficos(estadisticas, generos):
     ventas_por_dia = estadisticas.get("ventas_por_dia") or []
@@ -156,7 +189,7 @@ def armar_datos_graficos(estadisticas, generos):
         },
     }
 
-@estadisticas_bp.route("/admin", strict_slashes=False)
+@estadisticas_admin_bp.route("/admin", strict_slashes=False)
 def dashboard():
     acceso = validar_admin()
     if acceso:
@@ -164,7 +197,7 @@ def dashboard():
 
     usuario = session.get("usuario") or {}
     titulo = armar_saludo(usuario.get("nombre_completo", ""))
-    eyebrow = fechas.texto_de_hoy()
+    etiqueta_superior = fechas.texto_de_hoy()
     subtitulo = "Este es el pulso de Cine Paradiso."
 
     estadisticas, status = obtener_estadisticas(session["token"])
@@ -175,7 +208,7 @@ def dashboard():
         flash(sacar_mensaje(estadisticas, status), "danger")
         return render_template(
             "admin/dashboard.html",
-            titulo=titulo, eyebrow=eyebrow, subtitulo=subtitulo, hay_datos=False,
+            titulo=titulo, etiqueta_superior=etiqueta_superior, subtitulo=subtitulo, hay_datos=False,
         ), status
 
     generos = armar_generos(estadisticas)
@@ -184,18 +217,20 @@ def dashboard():
     return render_template(
         "admin/dashboard.html",
         titulo=titulo,
-        eyebrow=eyebrow,
+        etiqueta_superior=etiqueta_superior,
         subtitulo=subtitulo,
         hay_datos=True,
         periodo=armar_periodo(estadisticas),
         tarjetas=armar_tarjetas(estadisticas),
-        total_ventas="$" + formatear_numero(a_numero(resumen.get("ventas_totales"))),
+        total_ventas=f"${formatear_numero(a_numero(resumen.get('ventas_totales')))}",
         generos=generos,
         top_cartelera=armar_top_cartelera(estadisticas),
+        ocupacion_por_pelicula=armar_ocupacion_por_pelicula(estadisticas),
+        ocupacion_por_funcion=armar_ocupacion_por_funcion(estadisticas),
         datos_graficos=armar_datos_graficos(estadisticas, generos),
     )
-    
-@estadisticas_bp.route("/admin/estadisticas/pdf")
+
+@estadisticas_admin_bp.route("/admin/estadisticas/pdf")
 def descargar_reporte_pdf():
     acceso = validar_admin()
     if acceso:

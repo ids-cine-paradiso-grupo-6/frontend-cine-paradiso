@@ -11,30 +11,31 @@ from src.services.peliculas_service import (
     eliminar_pelicula,
     importar_pelicula_omdb
 )
-from src.utils import celda_estado, sacar_mensaje, validar_admin
+from src.utils import armar_opciones, celda_estado, sacar_mensaje, validar_admin
 from src.validators.peliculas_validator import validar_pelicula_form
 
 peliculas_bp = Blueprint("peliculas", __name__)
-
-CAMPOS = [
-    {"nombre": "titulo", "etiqueta": "Título", "tipo": "texto", "obligatorio": True, "max_largo": 200},
-    {"nombre": "sinopsis", "etiqueta": "Sinopsis", "tipo": "textarea"},
-    {"nombre": "duracion_min", "etiqueta": "Duración (minutos)", "tipo": "entero", "obligatorio": True, "minimo": 1, "maximo": 1000},
-    {"nombre": "clasificacion", "etiqueta": "Clasificación", "tipo": "texto", "max_largo": 100},
-    {"nombre": "poster_url", "etiqueta": "Enlace del póster", "tipo": "texto", "max_largo": 500},
-    {"nombre": "fecha_estreno", "etiqueta": "Fecha de estreno", "tipo": "fecha"},
-]
 
 def armar_campos(token):
     generos, status = obtener_generos(token)
     if status >= 400:
         return None, generos, status
 
-    opciones = []
-    for genero in generos:
-        opciones.append({"valor": genero.get("id"), "etiqueta": genero.get("nombre", "")})
-
-    campos = CAMPOS + [{"nombre": "generos_ids", "etiqueta": "Géneros", "tipo": "multiple", "opciones": opciones}]
+    campos = [
+        {"nombre": "titulo", "etiqueta": "Título", "tipo": "texto", "obligatorio": True, "max_largo": 200},
+        {"nombre": "sinopsis", "etiqueta": "Sinopsis", "tipo": "textarea"},
+        {
+            "nombre": "duracion_min", "etiqueta": "Duración (minutos)", "tipo": "entero",
+            "obligatorio": True, "minimo": 1, "maximo": 1000,
+        },
+        {"nombre": "clasificacion", "etiqueta": "Clasificación", "tipo": "texto", "max_largo": 100},
+        {"nombre": "poster_url", "etiqueta": "Enlace del póster", "tipo": "texto", "max_largo": 500},
+        {"nombre": "fecha_estreno", "etiqueta": "Fecha de estreno", "tipo": "fecha"},
+        {
+            "nombre": "generos_ids", "etiqueta": "Géneros", "tipo": "multiple",
+            "opciones": armar_opciones(generos, "nombre"),
+        },
+    ]
 
     return campos, None, 200
 
@@ -85,36 +86,32 @@ def valores_desde_form(form):
 
     return valores
 
-CONFIG = {
-    "plural": "peliculas",
-    "ruta": "/admin/peliculas",
-    "titulo": "Películas y cartelera",
-    "subtitulo": "Administrá títulos, funciones y períodos de proyección.",
-    "eyebrow": "Gestión de contenido",
-    "eyebrow_form": "Películas y cartelera",
-    "pestanas": None,
-    "nombre_singular": "película",
-    "articulo": "la",
-    "texto_nuevo": "Nueva película",
-    "texto_eliminar": "Dar de baja",
-    "mensaje_eliminado": "Se dio de baja la película.",
-    "campo_nombre": "titulo",
-    "campos_busqueda": ["titulo", "clasificacion", "imdb_id"],
-    "columnas": ["Película", "Clasificación", "Estreno", "Estado"],
-    "valores_nuevo": {},
-    "obtener_lista": obtener_peliculas,
-    "obtener_uno": obtener_pelicula,
-    "crear": crear_pelicula,
-    "modificar": modificar_pelicula,
-    "eliminar": eliminar_pelicula,
-    "validar_form": validar_pelicula_form,
-    "armar_celdas": armar_celdas,
-    "armar_campos": armar_campos,
-    "valores_desde_item": valores_desde_item,
-    "valores_desde_form": valores_desde_form,
-}
+def armar_config():
+    return {
+        "ruta": "/admin/peliculas",
+        "titulo": "Películas y cartelera",
+        "subtitulo": "Administrá títulos, funciones y períodos de proyección.",
+        "nombre_singular": "película",
+        "articulo": "la",
+        "texto_nuevo": "Nueva película",
+        "texto_eliminar": "Dar de baja",
+        "mensaje_eliminado": "Se dio de baja la película.",
+        "campo_nombre": "titulo",
+        "campos_busqueda": ["titulo", "clasificacion", "imdb_id"],
+        "columnas": ["Película", "Clasificación", "Estreno", "Estado"],
+        "obtener_lista": obtener_peliculas,
+        "obtener_uno": obtener_pelicula,
+        "crear": crear_pelicula,
+        "modificar": modificar_pelicula,
+        "eliminar": eliminar_pelicula,
+        "validar_form": validar_pelicula_form,
+        "armar_celdas": armar_celdas,
+        "armar_campos": armar_campos,
+        "valores_desde_item": valores_desde_item,
+        "valores_desde_form": valores_desde_form,
+    }
 
-registrar_rutas(peliculas_bp, CONFIG)
+registrar_rutas(peliculas_bp, armar_config())
 
 @peliculas_bp.route("/admin/peliculas/importar", methods=["POST"])
 def importar_imdb():

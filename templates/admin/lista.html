@@ -23,8 +23,8 @@
         <form method="get" class="abm-busqueda">
             <input
                 type="search"
-                name="q"
-                value="{{ q }}"
+                name="busqueda"
+                value="{{ busqueda }}"
                 class="form-control"
                 placeholder="Buscar..."
                 aria-label="Buscar">
@@ -109,8 +109,8 @@
                 {% else %}
                     <tr>
                         <td colspan="{{ columnas|length + 1 }}" class="abm-vacio">
-                            {% if q %}
-                                No se encontraron resultados para «{{ q }}».
+                            {% if busqueda %}
+                                No se encontraron resultados para «{{ busqueda }}».
                             {% else %}
                                 Todavía no hay datos cargados.
                             {% endif %}

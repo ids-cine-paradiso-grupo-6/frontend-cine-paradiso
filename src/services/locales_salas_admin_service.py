@@ -9,5 +9,5 @@ def obtener_salas(token):
 def crear_sala(datos, token):
     return api_client.post("/salas", datos, token=token)
 
-def modificar_sala(id, datos, token):
-    return api_client.patch(f"/salas/{id}", datos, token=token)
+def modificar_sala(id_sala, datos, token):
+    return api_client.patch(f"/salas/{id_sala}", datos, token=token)

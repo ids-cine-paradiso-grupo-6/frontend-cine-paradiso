@@ -3,24 +3,24 @@
 //
 // Todo está dentro de una función para no dejar variables globales.
 
-function iniciarBotonVerClave() {
-    var campoClave = document.getElementById("clave");
+function iniciar_boton_ver_clave() {
+    var campo_clave = document.getElementById("clave");
     var boton = document.getElementById("boton-ver-clave");
-    var iconoOjo = document.getElementById("icono-ojo");
+    var icono_ojo = document.getElementById("icono-ojo");
 
     boton.addEventListener("click", function () {
-        var estaOculta = campoClave.type === "password";
+        var esta_oculta = campo_clave.type === "password";
 
-        if (estaOculta) {
-            campoClave.type = "text";
-            iconoOjo.src = boton.dataset.iconoOcultar;   // ojo tachado
+        if (esta_oculta) {
+            campo_clave.type = "text";
+            icono_ojo.src = boton.getAttribute("data-icono-ocultar");   // ojo tachado
             boton.setAttribute("aria-label", "Ocultar contraseña");
         } else {
-            campoClave.type = "password";
-            iconoOjo.src = boton.dataset.iconoVer;       // ojo abierto
+            campo_clave.type = "password";
+            icono_ojo.src = boton.getAttribute("data-icono-ver");       // ojo abierto
             boton.setAttribute("aria-label", "Mostrar contraseña");
         }
     });
 }
 
-iniciarBotonVerClave();
+iniciar_boton_ver_clave();

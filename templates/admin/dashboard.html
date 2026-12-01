@@ -38,7 +38,7 @@
         <section class="admin-card mb-3">
             <div class="dash-bloque-encabezado">
                 <div>
-                    <p class="admin-eyebrow">Rendimiento</p>
+                    <p class="admin-etiqueta-superior">Rendimiento</p>
                     <h2 class="dash-bloque-titulo">Ventas por día</h2>
                 </div>
                 <div class="text-end">
@@ -52,7 +52,7 @@
         <div class="row g-3 mb-3">
             <div class="col-lg-6">
                 <section class="admin-card h-100">
-                    <p class="admin-eyebrow">Ventas</p>
+                    <p class="admin-etiqueta-superior">Ventas</p>
                     <h2 class="dash-bloque-titulo">Por género</h2>
                     <div id="grafico-generos"></div>
 
@@ -70,7 +70,7 @@
 
             <div class="col-lg-6">
                 <section class="admin-card h-100">
-                    <p class="admin-eyebrow">Horarios</p>
+                    <p class="admin-etiqueta-superior">Horarios</p>
                     <h2 class="dash-bloque-titulo">Franjas más vendidas</h2>
                     <div id="grafico-franjas"></div>
                 </section>
@@ -80,7 +80,7 @@
         <section class="admin-card">
             <div class="dash-bloque-encabezado">
                 <div>
-                    <p class="admin-eyebrow">Top cartelera</p>
+                    <p class="admin-etiqueta-superior">Top cartelera</p>
                     <h2 class="dash-bloque-titulo">Películas con mejor rendimiento</h2>
                 </div>
                 <a
@@ -105,6 +105,74 @@
                     <li class="dash-sin-datos">Todavía no hay ventas en el período.</li>
                 {% endfor %}
             </ol>
+        </section>
+
+        {# ----- Ocupación por película ----- #}
+        <section class="admin-card mt-3">
+            <p class="admin-etiqueta-superior">Ocupación</p>
+            <h2 class="dash-bloque-titulo">Por película</h2>
+
+            <div class="table-responsive">
+                <table class="dash-tabla">
+                    <thead>
+                        <tr>
+                            <th>Película</th>
+                            <th class="dash-numero">Funciones</th>
+                            <th class="dash-numero">Entradas</th>
+                            <th class="dash-numero">Butacas</th>
+                            <th class="dash-numero">Ocupación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for pelicula in ocupacion_por_pelicula %}
+                            <tr>
+                                <td>{{ pelicula.titulo }}</td>
+                                <td class="dash-numero">{{ pelicula.funciones }}</td>
+                                <td class="dash-numero">{{ pelicula.entradas }}</td>
+                                <td class="dash-numero">{{ pelicula.butacas }}</td>
+                                <td class="dash-numero"><strong>{{ pelicula.porcentaje }}</strong></td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="5" class="dash-sin-datos">Sin datos en el período.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        {# ----- Ocupación por función ----- #}
+        <section class="admin-card mt-3">
+            <p class="admin-etiqueta-superior">Ocupación</p>
+            <h2 class="dash-bloque-titulo">Por función (últimas 10)</h2>
+
+            <div class="table-responsive">
+                <table class="dash-tabla">
+                    <thead>
+                        <tr>
+                            <th>Película</th>
+                            <th>Sala</th>
+                            <th>Fecha y hora</th>
+                            <th class="dash-numero">Entradas</th>
+                            <th class="dash-numero">Butacas</th>
+                            <th class="dash-numero">Ocupación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for funcion in ocupacion_por_funcion %}
+                            <tr>
+                                <td>{{ funcion.titulo }}</td>
+                                <td>{{ funcion.sala }}</td>
+                                <td>{{ funcion.fecha_hora }}</td>
+                                <td class="dash-numero">{{ funcion.entradas }}</td>
+                                <td class="dash-numero">{{ funcion.butacas }}</td>
+                                <td class="dash-numero"><strong>{{ funcion.porcentaje }}</strong></td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="6" class="dash-sin-datos">Sin datos en el período.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <script id="datos-dashboard" type="application/json">{{ datos_graficos | tojson }}</script>
