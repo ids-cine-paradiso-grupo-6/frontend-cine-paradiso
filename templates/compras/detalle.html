@@ -89,16 +89,19 @@
         </div>
 
         {% if compra.estado != 'cancelada' %}
-        <p class="ticket-cancelar">
-            <!-- FORMULARIO HTML PURO PARA CANCELAR (SIN JS) -->
-            <form action="{{ url_for('compras.cancelar', id_compra=compra.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('¿Seguro que querés cancelar la compra? Esta acción no se puede deshacer.');">
-                <input type="hidden" name="estado" value="cancelada">
-                <button type="submit" class="link-cancelar" style="background: none; border: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; padding: 0;">
-                    Cancelar entrada
-                </button>
-            </form>
-            <span class="ticket-cancelar-ayuda">Disponible hasta 2 h antes</span>
-        </p>
+            {% if compra.puede_cancelar %}
+            <p class="ticket-cancelar">
+                <form action="{{ url_for('compras.cancelar', id_compra=compra.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('¿Seguro que querés cancelar la compra? Esta acción no se puede deshacer.');">
+                    <input type="hidden" name="estado" value="cancelada">
+                    <button type="submit" class="link-cancelar" style="background: none; border: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; padding: 0;">
+                        Cancelar entrada
+                    </button>
+                </form>
+                <span class="ticket-cancelar-ayuda">Disponible hasta 2 h antes</span>
+            </p>
+            {% else %}
+            <p class="ticket-cancelar-ayuda">Ya no podés cancelar la compra (la cancelación online cierra 2 horas antes de la función).</p>
+            {% endif %}
         {% else %}
         <p class="ticket-cancelada">Esta compra fue cancelada</p>
         {% endif %}
