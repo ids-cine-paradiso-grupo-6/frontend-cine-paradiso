@@ -21,7 +21,7 @@ from src.routes.usuarios_cliente_routes import usuarios_cliente_bp
 from src.routes.usuarios_admin_routes import usuarios_admin_bp
 from src.services.funciones_admin_service import obtener_funciones
 from src.services.peliculas_service import obtener_peliculas
-from src.services.locales_salas_service import obtener_locales
+from src.services.locales_salas_admin_service import obtener_locales
 from src.utils import sacar_iniciales, sacar_mensaje, formatear_numero
 
 app = Flask(__name__)
