@@ -55,6 +55,8 @@ iframe {
 
     header .logo {
         height: 40px;
+        min-width: 0;
+        object-fit: contain;
     }
 
     header button,
@@ -121,5 +123,31 @@ iframe {
         right: 12px;
         width: auto;
         top: 100%;
+    }
+}
+
+/* ---------- Celulares chicos (hasta 430 px) ---------- */
+@media (max-width: 430px) {
+    /* Encabezado más compacto para que entren la campana, el backoffice y el perfil */
+    header {
+        padding: 12px;
+        gap: 6px;
+    }
+
+    header .logo {
+        height: 32px;
+    }
+
+    header button,
+    header .boton-icono {
+        height: 40px;
+    }
+
+    .header-acciones {
+        gap: 6px;
+    }
+
+    .boton-icono {
+        padding: 10px;
     }
 }
