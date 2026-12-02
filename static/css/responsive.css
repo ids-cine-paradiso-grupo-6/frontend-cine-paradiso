@@ -111,4 +111,15 @@ iframe {
         flex-wrap: wrap;
         gap: 10px 20px;
     }
+
+   .notif-public-wrap {
+        position: static;
+    }
+
+    .notif-dropdown {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        top: 100%;
+    }
 }
