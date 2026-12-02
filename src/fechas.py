@@ -1,5 +1,7 @@
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+
+from src.constants import HORAS_ARGENTINA_RESPECTO_UTC
 
 DIAS_DE_LA_SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 MESES = [
@@ -61,8 +63,15 @@ def validar_fecha(texto):
     except ValueError:
         return None
 
+def hora_actual_argentina():
+    zona_argentina = timezone(timedelta(hours=HORAS_ARGENTINA_RESPECTO_UTC))
+    return datetime.now(zona_argentina).replace(tzinfo=None)
+
+def fecha_actual_argentina():
+    return hora_actual_argentina().date()
+
 def texto_de_hoy():
-    hoy = datetime.now()
+    hoy = hora_actual_argentina()
 
     dia = DIAS_DE_LA_SEMANA[hoy.weekday()]
     mes = MESES[hoy.month - 1]

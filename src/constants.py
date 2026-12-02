@@ -16,3 +16,6 @@ CANTIDAD_DIAS_CARTELERA = 7
 # nombres cortos para el calendario, el weekday() de python da 0 para el lunes
 DIAS_CORTOS = ["LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB", "DOM"]
 MESES_CORTOS = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
+
+# argentina esta en UTC-3 todo el año y el servidor de vercel trabaja en UTC
+HORAS_ARGENTINA_RESPECTO_UTC = -3

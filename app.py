@@ -1,8 +1,9 @@
-from datetime import date, timedelta
+from datetime import timedelta
 import json
 
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 
+from src import fechas
 from src.cartelera import armar_cartelera, armar_dias, armar_generos
 from src.constants import CANTIDAD_DIAS_CARTELERA, SECRET_KEY
 from src.routes.auth_admin_routes import auth_admin_bp
@@ -51,7 +52,7 @@ def mostrar_cartelera(tab):
     dia = request.args.get("dia", 0, type=int)
     if dia < 0 or dia >= CANTIDAD_DIAS_CARTELERA:
         dia = 0
-    fecha = date.today() + timedelta(days=dia)
+    fecha = fechas.fecha_actual_argentina() + timedelta(days=dia)
 
     genero = request.args.get("genero", "")
     idioma = request.args.get("idioma", "").strip()
@@ -321,7 +322,7 @@ def proximamente():
             proximas=[],
         )
 
-    _, proximas = armar_cartelera(peliculas, [], date.today(), genero)
+    _, proximas = armar_cartelera(peliculas, [], fechas.fecha_actual_argentina(), genero)
     return render_template(
         "proximamente.html",
         error=None,
