@@ -1,4 +1,4 @@
-from datetime import date, datetime, timedelta
+from datetime import timedelta
 
 from src import fechas
 from src.constants import CANTIDAD_DIAS_CARTELERA, DIAS_CORTOS, MESES_CORTOS
@@ -38,7 +38,7 @@ def armar_dias(dia_elegido):
     dias = []
 
     for i in range(CANTIDAD_DIAS_CARTELERA):
-        fecha = date.today() + timedelta(days=i)
+        fecha = fechas.fecha_actual_argentina() + timedelta(days=i)
 
         dias.append({
             "valor": i,
@@ -55,7 +55,7 @@ def armar_dias(dia_elegido):
 
 def es_proxima(pelicula):
     estreno = fechas.leer_fecha(pelicula.get("fecha_estreno"))
-    return estreno is not None and estreno.date() > date.today()
+    return estreno is not None and estreno.date() > fechas.fecha_actual_argentina()
 
 def nombres_generos(pelicula):
     nombres = []
@@ -97,8 +97,8 @@ def texto_dia(dia):
 
 # las funciones de la peli que todavia no pasaron y entran en el calendario, ordenadas
 def armar_funciones_pelicula(funciones, pelicula_id):
-    ahora = datetime.now()
-    limite = date.today() + timedelta(days=CANTIDAD_DIAS_CARTELERA)
+    ahora = fechas.hora_actual_argentina()
+    limite = fechas.fecha_actual_argentina() + timedelta(days=CANTIDAD_DIAS_CARTELERA)
     resultado = []
 
     for funcion in funciones:

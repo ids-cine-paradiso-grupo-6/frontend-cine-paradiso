@@ -1,6 +1,6 @@
-from datetime import datetime
 import io
 from fpdf import FPDF
+from src import fechas
 from src.utils import a_numero, formatear_numero
 
 
@@ -39,7 +39,7 @@ def generar_pdf_estadisticas(estadisticas: dict, periodo: str) -> io.BytesIO:
     ocupacion_prom = formatear_numero(a_numero(estadisticas.get("ocupacion_promedio_pct")), 1) + "%"
     total_cancel = formatear_numero(a_numero(cancelaciones.get("total_cancelaciones")))
     monto_cancel = "$" + formatear_numero(a_numero(cancelaciones.get("monto_cancelado")))
-    generado_el = datetime.now().strftime("%d/%m/%Y %H:%M")
+    generado_el = fechas.hora_actual_argentina().strftime("%d/%m/%Y %H:%M")
 
     pdf = FPDF(orientation="P", unit="mm", format="A4")
     pdf.set_auto_page_break(auto=True, margin=15)

@@ -1,5 +1,3 @@
-from datetime import datetime
-
 from flask import Blueprint, flash, redirect, render_template, send_file, session, url_for
 
 from src import fechas
@@ -10,7 +8,7 @@ from src.utils import a_numero, formatear_numero, sacar_mensaje, sesion_vencida,
 estadisticas_admin_bp = Blueprint("estadisticas", __name__)
 
 def armar_saludo(nombre_completo):
-    hora = datetime.now().hour
+    hora = fechas.hora_actual_argentina().hour
 
     if hora < 12:
         saludo = "Buenos días"
@@ -246,7 +244,8 @@ def descargar_reporte_pdf():
 
     periodo = armar_periodo(estadisticas)
     pdf_buffer = generar_pdf_estadisticas(estadisticas, periodo)
-    nombre_archivo = f"reporte_ventas_cine_paradiso_{datetime.now().strftime('%Y%m%d')}.pdf"
+    fecha_de_hoy = fechas.hora_actual_argentina().strftime("%Y%m%d")
+    nombre_archivo = f"reporte_ventas_cine_paradiso_{fecha_de_hoy}.pdf"
 
     return send_file(
         pdf_buffer,
