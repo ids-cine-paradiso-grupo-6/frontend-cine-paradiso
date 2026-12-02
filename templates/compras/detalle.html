@@ -31,9 +31,12 @@
         {% if compra.entradas %}
         <div class="ticket-qr">
             {% for e in compra.entradas %}
-            <p class="ticket-qr-codigo">
-                Butaca {{ e.fila }}{{ e.numero }}: {{ e.qr_codigo }}
-            </p>
+            <div class="ticket-qr-item">
+                <img src="{{ url_for('compras.qr_imagen', codigo=e.qr_codigo) }}" alt="QR butaca {{ e.fila }}{{ e.numero }}" class="ticket-qr-img">
+                <p class="ticket-qr-codigo">
+                    Butaca {{ e.fila }}{{ e.numero }}: {{ e.qr_codigo }}
+                </p>
+            </div>
             {% endfor %}
             <p class="ticket-qr-ayuda">
                 Presentá {{ 'este código' if compra.entradas|length == 1 else 'estos códigos' }} al ingresar
@@ -109,5 +112,3 @@
 
 </main>
 {% endblock %}
-
-<!-- Se eliminó el bloque scripts ya que no se usa JS para esta acción -->

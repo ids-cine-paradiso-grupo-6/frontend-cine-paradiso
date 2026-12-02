@@ -1,5 +1,5 @@
-from flask import Blueprint, render_template, request, redirect, url_for, session, flash, send_file, Response, make_response
-
+from flask import Blueprint, render_template, request, redirect, url_for, session, flash, send_file, Response, make_response, send_file
+from src.routes.pdf_entrada import _generar_qr_buffer
 from src.services.compras_service import (
     crear_compra,
     listar_compras,
@@ -150,3 +150,8 @@ def descargar_pdf(id_compra):
     response.headers["Content-Type"] = "application/pdf"
     response.headers["Content-Disposition"] = f"attachment; filename=entrada_{id_compra}.pdf"
     return response
+
+@compras_bp.route("/qr/<codigo>")
+def qr_imagen(codigo):
+    buf = _generar_qr_buffer(codigo)
+    return send_file(buf, mimetype="image/png")
