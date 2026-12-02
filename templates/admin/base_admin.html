@@ -51,12 +51,13 @@
                     <strong class="admin-local-nombre">Panel de Administración</strong>
                 </div>
 
-                <div class="dropdown">
+                <div class="dropdown admin-notif-wrap">
                     <button
                         type="button"
                         id="btnNotificacionesAdmin"
                         class="admin-btn-cuadrado position-relative"
                         data-bs-toggle="dropdown"
+                        data-bs-display="static"
                         aria-expanded="false"
                         aria-label="Notificaciones">
                         <img src="{{ url_for('static', filename='img/campana.svg') }}" alt="" class="admin-icono">
@@ -66,6 +67,8 @@
                             <span class="visually-hidden">Nuevas notificaciones</span>
                         </span>
                     </button>
+
+                    <div class="dropdown-menu dropdown-menu-end shadow-lg p-0 admin-notif-menu">
 
                     <div
                         class="dropdown-menu dropdown-menu-end shadow-lg p-0"
