@@ -104,6 +104,7 @@ nav a {
 .campo-icono {
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
 }
 
 .campo input,
@@ -129,7 +130,20 @@ nav a {
     gap: 5px;
     padding: 12px;
     border: 1px solid white;
+    box-sizing: border-box;
     cursor: pointer;
+    flex-shrink: 0;
+}
+
+.boton-backoffice {
+    border-color: var(--dorado);
+    color: var(--dorado);
+    font-weight: 700;
+}
+
+/* en escritorio el botón muestra solo el texto; el ícono aparece en pantallas chicas */
+.boton-backoffice .campo-icono {
+    display: none;
 }
 /*cuando el ancho de pantalla es menor a 900 muestro el burger btton*/
 
@@ -194,6 +208,10 @@ footer .logo {
 
     .boton-icono {
         margin-left: auto;
+    }
+
+    .boton-backoffice .campo-icono {
+        display: block;
     }
 
     .burgerbutton {

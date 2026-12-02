@@ -197,9 +197,11 @@
             {% if session.get("token") %}
                 {% set usuario_actual = session.get("usuario") or {} %}
                 {% if usuario_actual.get("rol") == "admin" or usuario_actual.get("es_admin") %}
-                <a href="{{ url_for('estadisticas.dashboard') }}" class="boton-icono"
-                    style="border-color: var(--dorado); color: var(--dorado);" aria-label="Backoffice">
-                    <span class="boton-texto" style="display: inline; color: var(--dorado); font-weight: 700;">Backoffice</span>
+                <a href="{{ url_for('estadisticas.dashboard') }}"
+                    class="boton-icono boton-backoffice" aria-label="Backoffice">
+                    <img src="{{ url_for('static', filename='img/dashboard.svg') }}" alt=""
+                        class="campo-icono">
+                    <span class="boton-texto">Backoffice</span>
                 </a>
                 {% endif %}
 
